@@ -1,0 +1,298 @@
+% 第2章 多湖泊长时序水质数据预处理与趋势时空特征分析
+% 内容对应开题报告 3.1（研究方法一），结果来自 E:\mycode\firstparagraf\outputs\ch3_1_Lakedata
+
+\chapter{多湖泊长时序水质数据预处理与趋势时空特征分析}
+\label{chap:trend}
+
+湖泊水质监测数据普遍存在缺失、异常与量纲不一等问题，且水质演变同时具有时间依赖性与空间异质性。本章以全国 372 个湖泊（水库）监测站点 2016—2023 年逐月观测的水温（WT）、溶解氧（DO）、总氮（TN）与总磷（TP）四项指标为对象，按照“数据预处理—非参数趋势检验—空间格局分析—时空联合建模—模式聚类”的流程构建全国湖泊水质长期演变规律的分析框架（图~\ref{fig:flow}）。
+
+\begin{figure}[htbp]
+\centering
+% 源文件：build/fig_flow.html（diagram-design skill，Edge 无头渲染导出）
+\includegraphics[width=11cm]{figs/chapter2/fig_flow.png}
+\caption{多湖泊长时序水质数据预处理与趋势时空特征分析技术流程}
+\label{fig:flow}
+\end{figure}
+
+\section{数据预处理}
+\label{sec:preprocessing}
+
+\subsection{数据源与完整面板构建}
+
+原始监测数据共 26\,490 条记录，字段包括站点名称、经纬度、观测年月与四项水质指标。同一站点同年月存在重复观测，按（站点，年，月）分组并取算术平均，记录数净减少 608 条，得到 25\,882 条记录。以数据自身的时间范围（2016 年 1 月至 2023 年 12 月，共 96 个月）为基准构建完整时间轴，并将各站点序列重索引到该轴上，形成 372 湖 $\times$ 96 月的完整面板，共 35\,712 行、142\,848 个指标单元格。
+
+\subsection{缺失值修复}
+
+完整面板中缺失单元格共 46\,598 个（占 $32.6\%$），既包括零星缺测，也包括部分站点的整段缺测。本章采用时序线性插值与 K 近邻（KNN）插补\cite{troyanskaya2001knn} 相结合的修复策略：先在各站点序列内部进行时序线性插值，残余缺失（384 个，集中于序列端点或整段缺测的站点）再以同期空间上邻近站点的观测进行 KNN 插补（近邻数 5，等权平均）；对个别整列缺失的站点，以同期全部湖泊均值作为最终替代。修复后面板无残余缺失。
+
+\subsection{异常值联合检测与重插补}
+
+水质观测中的异常值可能来自仪器故障或录入错误，直接参与趋势分析会污染结果。本章将 3$\sigma$ 统计准则与孤立森林（Isolation Forest）\cite{liu2008isolation} 算法联合使用：3$\sigma$ 准则逐站点、逐指标计算均值与标准差，按 $|\,x-\mu\,|>3\sigma$ 标记统计异常；孤立森林（contamination 取 0.05）逐站点对四项指标的联合分布识别离群点；二者取并集判定异常。共检出异常单元格 7\,794 个，占全部单元格的 $5.46\%$。检出的异常值置为缺失后，重新执行上述插值—插补流程，最终得到无缺失、异常受控的完整面板。
+
+\subsection{归一化与周期特征提取}
+
+为消除四项指标间的量纲差异，对各指标分别进行 Min-Max 归一化，归一化参数（各指标的最小值与最大值）单独保存，分析结果可随时还原至原始量纲。此外，对归一化后的逐湖逐指标序列进行快速傅里叶变换（FFT）\cite{cooley1965fft}，提取主周期振幅、频率等周期波动特征；在全部 $372\times4=1\,488$ 条序列中，近四成（$38.6\%$）序列以 12 个月为主导周期，季节节律突出。
+
+需要说明的是数据口径的分配：趋势检验与 Sen 斜率估计（第~\ref{sec:mk} 节）、MGWR（第~\ref{sec:mgwr} 节）基于原始量纲的清洗后序列，以保证趋势强度具有物理单位；归一化序列用于 FFT 特征提取、STARIMA 建模（第~\ref{sec:starima} 节）与聚类分析（第~\ref{sec:cluster} 节），以保证跨指标可比性。预处理各环节的统计量汇总于表~\ref{tab:preprocessing}。
+
+\begin{table}[htbp]
+\centering
+\caption{数据预处理各环节统计}
+\label{tab:preprocessing}
+\begin{tabular}{lc}
+\toprule
+环节 & 数量 \\
+\midrule
+原始记录数 & 26\,490 \\
+重复观测合并后记录数 & 25\,882（净减少 608 条） \\
+完整面板规模 & 372 湖 $\times$ 96 月 $=$ 35\,712 行 \\
+初始缺失单元格 & 46\,598（占 $32.6\%$） \\
+线性插值后残余缺失 & 384 \\
+异常单元格（3$\sigma$ 与孤立森林取并集） & 7\,794（占 $5.46\%$） \\
+最终残余缺失 & 0 \\
+以 12 个月为主导周期的序列占比 & $38.6\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{非参数趋势检验与趋势强度量化}
+\label{sec:mk}
+
+\subsection{方法}
+
+Mann-Kendall（MK）检验\cite{mann1945trend,kendall1975rank} 是水文气象长期趋势分析中应用最广泛的非参数方法之一，它不依赖序列的分布假设，对异常值稳健。对序列 $x_1,x_2,\ldots,x_n$，定义统计量
+
+\begin{equation}
+S=\sum_{i=1}^{n-1}\sum_{j=i+1}^{n}\mathrm{sgn}\left(x_j-x_i\right),
+\label{eq:mk_s}
+\end{equation}
+
+\noindent 式中：$\mathrm{sgn}(\cdot)$ 为符号函数。考虑并列值（结值）修正后，$S$ 的方差为
+
+\begin{equation}
+\mathrm{Var}(S)=\frac{n(n-1)(2n+5)-\sum_{p=1}^{g}t_p(t_p-1)(2t_p+5)}{18},
+\label{eq:mk_var}
+\end{equation}
+
+\noindent 式中：$g$ 为结值组数；$t_p$ 为第 $p$ 组中并列观测的个数。在无趋势的原假设下，标准化统计量 $Z=S/\sqrt{\mathrm{Var}(S)}$ 近似服从标准正态分布；显著性水平取 $\alpha=0.05$（双侧判据 $|Z|\geq1.96$，即 $P<0.05$）。本章序列长度 $n=96$，未对 $Z$ 做连续性修正。
+
+逐月水质序列通常存在较强的时间自相关，存在正自相关时直接检验会高估趋势的显著性\cite{yue2002prewhitening}。为此，本章在检验前对序列进行 AR(1) 预白化处理：估计序列的一阶自相关系数 $r_1$，构造去自相关序列
+
+\begin{equation}
+x'_t=x_t-r_1 x_{t-1},
+\label{eq:prewhitening}
+\end{equation}
+
+\noindent 再对 $x'_t$ 执行 MK 检验。需要说明的是，本章采用简单预白化方案（PW），$r_1$ 直接对原序列估计，检验作用于未加回趋势的白化序列。
+
+对全部序列进一步采用 Sen 斜率\cite{sen1968slope} 估计趋势强度：
+
+\begin{equation}
+\beta=\underset{i<j}{\mathrm{median}}\ \frac{x_j-x_i}{j-i},
+\label{eq:sen}
+\end{equation}
+
+\noindent 式中：$\beta$ 为全部时点对的斜率中位数，在原始量纲的未白化序列上估计，单位为指标值/月。Sen 斜率对异常值不敏感，能够稳健地定量刻画湖泊水质的长期升降速率；其统计显著性由上述预白化 MK 检验判定。对 372 个湖泊 $\times$ 4 项指标逐一执行上述流程，形成覆盖全部湖泊的趋势量化矩阵。
+
+\subsection{结果}
+
+四项指标的检验结果汇总于表~\ref{tab:mk}，趋势显著性（上升/下降/不显著）的空间分布与 Sen 斜率的空间分布分别如图~\ref{fig:mk_map}、图~\ref{fig:sen_map} 所示。
+
+\begin{table}[htbp]
+\centering
+\caption{各指标 Mann-Kendall 趋势检验与 Sen 斜率结果汇总（372 湖，显著性水平 0.05）}
+\label{tab:mk}
+\begin{tabular}{lcccc}
+\toprule
+指标 & 显著趋势湖泊数 & 显著上升 & 显著下降 & Sen 斜率范围（/月） \\
+\midrule
+WT & 111（$29.8\%$） & 39 & 72 & $-0.0631 \sim 0.0500$ \\
+DO & 139（$37.4\%$） & 62 & 77 & $-0.0833 \sim 0.0249$ \\
+TN & 187（$50.3\%$） & 65 & 122 & $-0.0041 \sim 0.0016$ \\
+TP & 32（$8.6\%$） & 22 & 10 & $-0.2077 \sim 0.1510$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{figs/chapter2/fig_trend_mk_wt.png}
+  \caption{WT}\label{fig:mk_wt}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{figs/chapter2/fig_trend_mk_do.png}
+  \caption{DO}\label{fig:mk_do}
+\end{subfigure}
+
+\vspace{1ex}
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{figs/chapter2/fig_trend_mk_tn.png}
+  \caption{TN}\label{fig:mk_tn}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{figs/chapter2/fig_trend_mk_tp.png}
+  \caption{TP}\label{fig:mk_tp}
+\end{subfigure}
+\caption{各指标 Mann-Kendall 趋势检验结果空间分布（AR(1) 预白化，显著性水平 0.05；红三角为显著上升，蓝三角为显著下降，灰点为无显著趋势）}
+\label{fig:mk_map}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{figs/chapter2/fig_trend_sen_wt.png}
+  \caption{WT}\label{fig:sen_wt}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{figs/chapter2/fig_trend_sen_do.png}
+  \caption{DO}\label{fig:sen_do}
+\end{subfigure}
+
+\vspace{1ex}
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{figs/chapter2/fig_trend_sen_tn.png}
+  \caption{TN}\label{fig:sen_tn}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{figs/chapter2/fig_trend_sen_tp.png}
+  \caption{TP}\label{fig:sen_tp}
+\end{subfigure}
+\caption{各指标 Sen 斜率空间分布（全部 372 湖，含统计不显著序列；暖色为上升趋势，冷色为下降趋势）}
+\label{fig:sen_map}
+\end{figure}
+
+从检验结果看，四项指标呈现出差异化的趋势格局。TN 的显著趋势湖泊比例最高（$50.3\%$），且以显著下降为主（122 湖下降、65 湖上升），表明 2016—2023 年间全国相当比例湖泊的总氮浓度呈持续下降趋势，与同期全国地表水质量的总体改善一致\cite{ma2020china}。DO 有 $37.4\%$ 的湖泊存在显著趋势，下降略多于上升（77 湖对 62 湖），湖泊溶解氧下降风险值得持续关注。WT 显著趋势占 $29.8\%$，且下降湖泊多于上升湖泊，可能与样本湖泊的区域构成和研究时段有关，其成因留待后续结合气象数据分析。TP 的显著趋势湖泊最少（$8.6\%$），多数湖泊总磷浓度在统计意义上以波动为主。空间上（图~\ref{fig:mk_map}、图~\ref{fig:sen_map}），TN 显著下降的湖泊在东部平原与长江中下游湖区相对集中，而显著上升湖泊散布于东北与西北部分地区，呈现明显的空间分异。
+
+\section{MGWR 空间趋势格局分析}
+\label{sec:mgwr}
+
+\subsection{方法}
+
+MK 检验与 Sen 斜率属于逐湖泊独立分析，难以揭示趋势强度在空间上的连续变化规律。本章进一步引入多尺度地理加权回归（Multiscale Geographically Weighted Regression, MGWR）\cite{fotheringham2017mgwr}，以各湖泊的 Sen 斜率（原始量纲）为因变量、对应指标的多年平均水平（序列均值，入模前标准化）为解释变量构建局部空间回归。与经典 GWR\cite{brunsdon1996gwr,fotheringham2002gwr} 的全局单一带宽不同，MGWR 允许每个回归系数拥有独立的空间带宽：
+
+\begin{equation}
+y_i=\beta_0(u_i,v_i;b_0)+\sum_{k}\beta_k(u_i,v_i;b_k)\,x_{ik}+\varepsilon_i,
+\label{eq:mgwr}
+\end{equation}
+
+\noindent 式中：$(u_i,v_i)$ 为湖泊 $i$ 的经纬度；$\beta_k(u_i,v_i;b_k)$ 为在第 $k$ 个变量专属带宽 $b_k$ 下估计的局部系数；本章模型含一个解释变量（$k=1$），多尺度特性体现于截距与斜率两个带宽的独立估计。核函数取双平方（bi-square）自适应核，距离按球面大圆（haversine）距离计算，带宽以回拟合（back-fitting）算法按修正的赤池信息准则（AICc）逐变量优选。
+
+\subsection{结果}
+
+四项指标的 MGWR 拟合结果见表~\ref{tab:mgwr}，以系数空间变异较明显的 DO 与 TN 为例，其多年平均水平的局部系数空间分布如图~\ref{fig:mgwr_map} 所示。
+
+\begin{table}[htbp]
+\centering
+\caption{各指标 MGWR 拟合结果（带宽单位为最近邻湖泊数）}
+\label{tab:mgwr}
+\begin{tabular}{lccccc}
+\toprule
+指标 & 截距带宽 & 多年均值带宽 & $R^2$ & AICc & 多年均值局部系数范围 \\
+\midrule
+WT & 45 & 111 & 0.365 & $-2199.43$ & $-0.0165 \sim 0.0027$ \\
+DO & 97 & 45 & 0.338 & $-2643.33$ & $-0.0105 \sim 0.0026$ \\
+TN & 171 & 171 & 0.128 & $-4911.46$ & $-9\times10^{-4} \sim 8\times10^{-6}$ \\
+TP & 113 & 200 & 0.329 & $-1367.97$ & $-0.0276 \sim -0.0008$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{figs/chapter2/fig_mgwr_do.png}
+  \caption{DO}\label{fig:mgwr_do}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{figs/chapter2/fig_mgwr_tn.png}
+  \caption{TN}\label{fig:mgwr_tn}
+\end{subfigure}
+\caption{MGWR 多年均值局部回归系数空间分布}
+\label{fig:mgwr_map}
+\end{figure}
+
+从拟合结果看，各指标的局部系数均呈现空间变异，且带宽差异明显（$45\sim200$ 个最近邻），表明趋势与多年平均水平的关系具有多尺度特征：DO 的多年均值系数带宽仅 45，该关系在较小空间尺度上即发生变化；TN 的带宽达 171，关系则相对平缓。TP 的多年均值系数在全部湖泊上为负（$-0.0276\sim-0.0008$），即多年平均总磷越高的湖泊，其总磷下降趋势越强，呈现“高基数—快下降”的收敛特征。需要注意的是，TP 的显著趋势湖泊仅占 $8.6\%$，该规律建立在大量统计不显著的斜率之上，且趋势对水平的回归存在固有的均值回归耦合，上述特征应理解为描述性统计规律。TN 模型的 $R^2$ 仅 0.128，表明总氮趋势的空间格局更多地由多年平均水平以外的区域因素解释，单一水平变量的解释力有限。
+
+\section{STARIMA 时空联合趋势分析}
+\label{sec:starima}
+
+\subsection{方法}
+
+MGWR 刻画的是趋势与多年平均水平关系的空间异质性，无法显式描述湖泊之间水质演变在时间维度上的联动。本章引入时空自回归求和移动平均（Space-Time ARIMA, STARIMA）模型族\cite{pfeifer1980starima} 中不含移动平均与差分项的一阶特例，通过空间邻接权重矩阵将时间自回归结构与空间相关结构联合建模：
+
+\begin{equation}
+\mathbf{y}_t=\Phi_1\,\mathbf{y}_{t-1}+\Theta_1\,\mathbf{W}\mathbf{y}_{t-1}+\boldsymbol{\varepsilon}_t,
+\label{eq:starima}
+\end{equation}
+
+\noindent 式中：$\mathbf{y}_t$ 为全部湖泊第 $t$ 月的归一化指标向量；$\Phi_1$ 为时间自回归系数，刻画水质的时间惯性；$\Theta_1$ 为空间滞后系数，刻画相邻湖泊上月状态与本月的联动强度；$\mathbf{W}$ 为空间权重矩阵，按 $K=5$ 最近邻反距离加权并进行行归一化（距离同样取球面大圆距离）；$\boldsymbol{\varepsilon}_t$ 为误差项。估计时将全部湖泊—月份观测堆叠为回归样本，采用普通最小二乘估计；系数的显著性基于经典 $t$ 检验，未对时空相关修正标准误，显著性结果偏乐观。
+
+\subsection{结果}
+
+各指标估计结果见表~\ref{tab:starima}。
+
+\begin{table}[htbp]
+\centering
+\caption{各指标 STARIMA 模型估计结果}
+\label{tab:starima}
+\begin{tabular}{lccccc}
+\toprule
+指标 & 时间自回归系数 $\Phi_1$ & 空间滞后系数 $\Theta_1$ & 整体 $R^2$ & 逐湖 $R^2$ 中位数 \\
+\midrule
+WT & 0.8250 & 0.0522 & 0.724 & 0.483 \\
+DO & 0.9052 & 0.0554 & 0.862 & 0.354 \\
+TN & 0.9878 & $-0.0270$ & 0.976 & 0.181 \\
+TP & 0.9124 & $-0.0185$ & 0.813 & 0.674 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+从估计结果看，四项指标的时间自回归系数 $\Phi_1$ 均在 0.82 以上（TN 达 0.9878），在堆叠面板意义上表现为强持续性，其中也包含了序列季节节律的贡献（模型未显式设置季节项）。空间滞后系数方面，WT（0.0522）与 DO（0.0554）的 $\Theta_1$ 显著为正（$P<0.001$），表明相邻湖泊上月的水温与溶解氧状态与本月状态正向联动；TN 与 TP 的 $\Theta_1$ 为小幅负值，营养盐指标的空间联动弱于物理类指标且方向相反，其机理有待结合流域连通性数据进一步验证。拟合优度需要区分两种口径理解：整体 $R^2$ 较高（0.72～0.98）主要反映强时间惯性与湖泊间水平差异；逐湖 $R^2$ 中位数（0.18～0.67）则表明模型对单湖逐月动态的解释力因指标而异，TN 单湖逐月波动的可解释部分有限。MGWR 与 STARIMA 在分析层面上形成互补：前者揭示趋势关联关系的空间异质性，后者刻画湖泊间演变过程的时空耦合关系。
+
+\section{湖泊演变模式聚类分析}
+\label{sec:cluster}
+
+\subsection{方法}
+
+在趋势分析基础上，为进一步识别全国湖泊水质演变的类型差异，本章以每个湖泊的四项指标趋势与波动特征构建 20 维特征向量（每项指标 5 个特征 $\times$ 4 项指标）：归一化序列上重新估计的 Sen 斜率（趋势方向与强度）、FFT 年周期振幅（季节节律强度）、月际变化速率的均值与标准差（归一化序列一阶差分的均值与标准差，刻画动态波动），以及残差波动强度（归一化序列经一阶线性去趋势后的残差标准差）。特征经 z-score 标准化后采用 K-Means 聚类\cite{macqueen1967kmeans}，聚类数在 $k=2\sim8$ 范围内按轮廓系数\cite{rousseeuw1987silhouette} 优选。轮廓系数定义为
+
+\begin{equation}
+s(i)=\frac{b(i)-a(i)}{\max\left\{a(i),\,b(i)\right\}},
+\label{eq:silhouette}
+\end{equation}
+
+\noindent 式中：$a(i)$ 为样本 $i$ 与同簇样本的平均距离；$b(i)$ 为样本 $i$ 与最近邻簇样本的平均距离。$s(i)\in[-1,1]$，越接近 1 表明聚类划分越合理。
+
+\subsection{结果}
+
+$k=2$ 时轮廓系数最大（0.303，次优 $k=3$ 为 0.302），故将 372 个湖泊划分为两类演变模式（表~\ref{tab:cluster}），空间分布如图~\ref{fig:cluster_map} 所示。轮廓系数不高，表明两类划分是数据中的主导分异而非截然分离，簇间存在过渡形态。
+
+\begin{table}[htbp]
+\centering
+\caption{湖泊演变模式聚类的簇特征均值对比（归一化口径；月际波动为月际变化速率的标准差）}
+\label{tab:cluster}
+\small
+\begin{tabular}{lccccc}
+\toprule
+簇 & 湖泊数 & WT 月际波动 & DO 月际波动 & WT 年振幅 & TP 年振幅 \\
+\midrule
+簇 0（平稳型） & 226 & 0.0356 & 0.0072 & 0.0306 & 0.1047 \\
+簇 1（高波动型） & 146 & 0.0700 & 0.0197 & 0.0847 & 0.2491 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=11cm]{figs/chapter2/fig_cluster_map.png}
+\caption{湖泊演变模式聚类结果空间分布（绿点为簇 0 平稳型，橙点为簇 1 高波动型）}
+\label{fig:cluster_map}
+\end{figure}
+
+两类模式的差异主要体现在波动强度而非趋势方向上：两簇各指标的 Sen 斜率均值均接近于零，而簇 1 的月际变化速率标准差与年周期振幅约为簇 0 的 $2\sim3$ 倍。空间上，簇 1（高波动型）湖泊相对集中于长江中下游及东部平原湖区，可能与这些区域湖泊水深较浅、流域人类活动强度较大、水质对水文气象扰动响应更敏感有关；簇 0（平稳型）湖泊则在东北、西北及西南地区广泛分布。聚类结果为后续按演变模式分区建模与差异化预测提供了依据。
+
+\section{本章小结}
+\label{sec:trend_summary}
+
+本章对全国 372 个湖泊 2016—2023 年逐月水质数据完成了从预处理到趋势时空特征分析的完整流程。数据预处理环节通过重复观测聚合、线性插值与 KNN 插补相结合、3$\sigma$ 与孤立森林联合异常检测以及 Min-Max 归一化，将完整面板口径下初始缺失率 $32.6\%$、含 $5.46\%$ 异常单元格的数据处理为无缺失、可比的长时序面板。趋势分析环节，AR(1) 预白化的 Mann-Kendall 检验表明 TN 的显著趋势湖泊比例最高（$50.3\%$）且以下降为主，DO 有 $37.4\%$ 的湖泊存在显著趋势，TP 则以波动为主；MGWR 进一步揭示了趋势与多年平均水平关系的多尺度空间异质性，TP 呈现“高基数—快下降”的描述性收敛格局；STARIMA 时空联合建模确认了水质演变在时间上的强持续性（$\Phi_1$ 最高达 0.9878）与 WT、DO 的显著正向空间联动，同时逐湖 $R^2$ 中位数提示单湖逐月动态的解释力因指标而异；K-Means 聚类将全国湖泊划分为平稳型（226 湖）与高波动型（146 湖）两类演变模式，后者集中于长江中下游及东部平原湖区。本章形成的趋势量化矩阵、空间格局图谱与模式分区结果，为后续水质动态速率分析与多模型集成预测提供了时空特征基础。

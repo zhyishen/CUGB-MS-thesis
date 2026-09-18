@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简化的 GB/T 7714 顺序编码制 CSL：正文上标 [n]，文末按引用顺序编号。
+     仅供 pandoc --citeproc 生成 Word 评审稿使用；定稿引用以 Zotero 为准。 -->
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="zh-CN">
+  <info>
+    <title>GB/T 7714 numeric (simplified for pandoc)</title>
+    <id>gbt7714-numeric-simplified</id>
+    <updated>2026-09-03T00:00:00+00:00</updated>
+  </info>
+
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with=". "
+            delimiter=", " delimiter-precedes-last="never"/>
+      <substitute>
+        <text variable="editor"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="year">
+    <date variable="issued" form="numeric" date-parts="year"/>
+  </macro>
+
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout vertical-align="sup" prefix="[" suffix="]" delimiter=",">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <bibliography entry-spacing="0" line-spacing="1.25">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="] "/>
+      <group delimiter=". ">
+        <text macro="author"/>
+        <text variable="title"/>
+        <group delimiter=", ">
+          <text variable="container-title"/>
+          <text variable="publisher"/>
+          <text macro="year"/>
+          <text variable="volume"/>
+          <text variable="page"/>
+        </group>
+      </group>
+    </layout>
+  </bibliography>
+</style>

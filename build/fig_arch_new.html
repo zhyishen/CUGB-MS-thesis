@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>HyCatGWR 模型总体架构</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  svg { display: block; width: 1746px; height: 1022px; }
+  .node-name { font-family: 'Geist', 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 24px; font-weight: 600; fill: #2d3142; }
+  .sublabel  { font-family: 'Instrument Serif', 'Times New Roman', 'Microsoft YaHei', serif; font-style: italic; font-size: 19px; fill: #4f5d75; }
+  .arrow-label { font-family: 'Instrument Serif', 'Times New Roman', serif; font-style: italic; font-size: 19px; fill: #4f5d75; }
+  .accent-text { fill: #2e5aa8; }
+  sup, .sup { font-size: 0.68em; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1164 682" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+  <title id="t">HyCatGWR 模型总体架构</title>
+  <desc id="d">上下文特征经图注意力放大后与拉普拉斯位置编码拼接，由超网络系数解码器生成修正系数，与全局 OLS 系数相乘得到局部回归系数与预测值；空间权重矩阵仅作对照性输出。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0,0 L 10,5 L 0,10 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0,0 L 10,5 L 0,10 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1164" height="682" fill="#ffffff"/>
+
+  <!-- ===== 连接线（先画，压在节点下层） ===== -->
+  <g fill="none" stroke="#4f5d75" stroke-width="1.6">
+    <!-- 输入 -> 处理 -->
+    <path d="M 235,82 H 312" marker-end="url(#arrow)"/>
+    <path d="M 235,302 H 312" marker-end="url(#arrow)"/>
+    <path d="M 235,522 H 312" marker-end="url(#arrow)"/>
+    <!-- GATLayer -> GATWLayer : F′ -->
+    <path d="M 550,82 H 632" marker-end="url(#arrow)"/>
+    <!-- KNN -> GATWLayer : S_w（B2 上边出，绕入 C1 下边） -->
+    <path d="M 460,260 V 180 Q 460,164 476,164 H 739 Q 755,164 755,148 V 132" marker-end="url(#arrow)"/>
+    <!-- GATWLayer -> W（虚线，对照性输出） -->
+    <path d="M 870,82 H 922" stroke-dasharray="5,4" stroke-width="1.2" marker-end="url(#arrow)"/>
+    <!-- KNN -> PE : A -->
+    <path d="M 550,315 H 632" marker-end="url(#arrow)"/>
+    <!-- PE -> 解码器 : 拼接 [F′‖PE] -->
+    <path d="M 755,344 V 432" marker-end="url(#arrow)"/>
+    <!-- GATLayer -> 解码器 : F′ 旁路（B1 下边出，绕 B2 左侧，跨越 A2->B2 处架桥） -->
+    <path d="M 380,124 V 172 Q 380,188 364,188 H 293 Q 277,188 277,204 V 286 a 8,8 0 0,0 0,16 V 479 Q 277,495 293,495 H 632" marker-end="url(#arrow)"/>
+    <!-- OLS -> 局部系数 : β_ols（跨越 PE->解码器 处架桥） -->
+    <path d="M 550,500 H 584 Q 600,500 600,484 V 430 Q 600,422 608,422 H 739 a 8,8 0 0,1 16,0 H 922" marker-end="url(#arrow)"/>
+    <!-- 解码器 -> 局部系数 : C_i -->
+    <path d="M 870,495 H 889 Q 905,495 905,479 V 448 Q 905,440 913,440 H 922" marker-end="url(#arrowAccent)" stroke="#2e5aa8"/>
+    <!-- 局部系数 -> 预测值 : β_i -->
+    <path d="M 1035,464 V 522" marker-end="url(#arrow)"/>
+    <!-- 自变量 -> 预测值 : X（底部绕行） -->
+    <path d="M 130,564 V 624 Q 130,640 146,640 H 1019 Q 1035,640 1035,624 V 622" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- 箭头标注 -->
+  <g class="arrow-label">
+    <text x="591" y="70" text-anchor="middle">F′</text>
+    <text x="468" y="150">S<tspan dy="4" font-size="13">w</tspan></text>
+    <text x="591" y="303" text-anchor="middle">A</text>
+    <text x="770" y="392">拼接 [F′‖PE]</text>
+    <text x="252" y="340">F′ 旁路</text>
+    <text x="612" y="408">β̂<tspan dy="4" font-size="13">ols</tspan></text>
+    <text x="880" y="480" class="accent-text">C<tspan dy="4" font-size="13">i</tspan></text>
+    <text x="1048" y="500">β̂<tspan dy="4" font-size="13">i</tspan></text>
+    <text x="560" y="628">X</text>
+  </g>
+
+  <!-- ===== 节点 ===== -->
+  <!-- 输入列 -->
+  <g>
+    <rect x="25" y="40" width="210" height="84" rx="8" fill="#ececec" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+    <text x="130" y="76" class="node-name" text-anchor="middle">上下文特征</text>
+    <text x="130" y="106" class="sublabel" text-anchor="middle">F ∈ R<tspan dy="-6" font-size="13">N×4</tspan></text>
+
+    <rect x="25" y="260" width="210" height="84" rx="8" fill="#ececec" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+    <text x="130" y="296" class="node-name" text-anchor="middle">空间坐标</text>
+    <text x="130" y="326" class="sublabel" text-anchor="middle">(u<tspan dy="4" font-size="13">i</tspan><tspan dy="-4">, v</tspan><tspan dy="4" font-size="13">i</tspan><tspan dy="-4">)</tspan></text>
+
+    <rect x="25" y="480" width="210" height="84" rx="8" fill="#ececec" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+    <text x="130" y="516" class="node-name" text-anchor="middle">自变量</text>
+    <text x="130" y="546" class="sublabel" text-anchor="middle">X ∈ R<tspan dy="-6" font-size="13">N×(p+1)</tspan></text>
+  </g>
+
+  <!-- 处理列 -->
+  <g>
+    <rect x="320" y="40" width="230" height="84" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.2"/>
+    <text x="435" y="76" class="node-name" text-anchor="middle">上下文特征放大器</text>
+    <text x="435" y="106" class="sublabel" text-anchor="middle" font-style="normal" font-family="'Geist Mono','Consolas',monospace" font-size="17">GATLayer</text>
+
+    <rect x="320" y="260" width="230" height="84" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.2"/>
+    <text x="435" y="296" class="node-name" text-anchor="middle">KNN 图 + 高斯核</text>
+    <text x="435" y="326" class="sublabel" text-anchor="middle">空间权重先验 S<tspan dy="4" font-size="13">w</tspan></text>
+
+    <rect x="320" y="480" width="230" height="84" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.2"/>
+    <text x="435" y="516" class="node-name" text-anchor="middle">全局 OLS 估计</text>
+    <text x="435" y="546" class="sublabel" text-anchor="middle">β̂<tspan dy="4" font-size="13">ols</tspan></text>
+  </g>
+
+  <!-- 第三列 -->
+  <g>
+    <rect x="640" y="40" width="230" height="84" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.2"/>
+    <text x="755" y="76" class="node-name" text-anchor="middle">空间权重生成层</text>
+    <text x="755" y="106" class="sublabel" text-anchor="middle" font-style="normal" font-family="'Geist Mono','Consolas',monospace" font-size="17">GATWLayer</text>
+
+    <rect x="640" y="260" width="230" height="84" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.2"/>
+    <text x="755" y="296" class="node-name" text-anchor="middle">拉普拉斯位置编码</text>
+    <text x="755" y="326" class="sublabel" text-anchor="middle">PE ∈ R<tspan dy="-6" font-size="13">N×16</tspan></text>
+
+    <!-- 焦点：超网络系数解码器 -->
+    <rect x="640" y="440" width="230" height="110" rx="8" fill="rgba(46,90,168,0.08)" stroke="#2e5aa8" stroke-width="1.6"/>
+    <text x="755" y="488" class="node-name accent-text" text-anchor="middle">超网络系数解码器</text>
+    <text x="755" y="520" text-anchor="middle" font-family="'Geist Mono','Consolas',monospace" font-size="17" fill="#2e5aa8">20 → 64 → 10 → 5</text>
+  </g>
+
+  <!-- 输出列 -->
+  <g>
+    <rect x="930" y="40" width="210" height="84" rx="8" fill="#ffffff" stroke="#7a8399" stroke-width="1" stroke-dasharray="5,4"/>
+    <text x="1035" y="76" class="node-name" text-anchor="middle" fill="#4f5d75">空间权重矩阵 W</text>
+    <text x="1035" y="106" class="sublabel" text-anchor="middle" font-style="normal" font-family="'Geist','Microsoft YaHei',sans-serif" font-size="16">对照性输出</text>
+
+    <rect x="930" y="380" width="210" height="84" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.2"/>
+    <text x="1035" y="416" class="node-name" text-anchor="middle">局部回归系数</text>
+    <text x="1035" y="446" class="sublabel" text-anchor="middle">β̂<tspan dy="4" font-size="13">i</tspan><tspan dy="-4"> = C</tspan><tspan dy="4" font-size="13">i</tspan><tspan dy="-4"> ⊙ β̂</tspan><tspan dy="4" font-size="13">ols</tspan></text>
+
+    <rect x="930" y="530" width="210" height="84" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.2"/>
+    <text x="1035" y="566" class="node-name" text-anchor="middle">溶解氧预测值</text>
+    <text x="1035" y="596" class="sublabel" text-anchor="middle">ŷ<tspan dy="4" font-size="13">i</tspan></text>
+  </g>
+</svg>
+</body>
+</html>
