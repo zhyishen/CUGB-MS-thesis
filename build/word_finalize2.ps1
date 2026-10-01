@@ -101,8 +101,7 @@ try {
     }
 
     Write-Output 'step: body hf done'
-    # ---------- 5. 收集图表条目（正文节阿拉伯页码 = 物理页 - 偏移） ----------
-    # 重新定位第一章标题段（排除目录条目）
+    # ---------- 5. 收集图表条目（按 Caption 样式识别，正文节阿拉伯页码 = 物理页 - 偏移） ----------
     $chap1 = $null; $idx = 0; $chapIdx = -1
     foreach ($p in $doc.Paragraphs) {
         $idx++
@@ -117,33 +116,42 @@ try {
 
     $figs = @(); $tabs = @()
     foreach ($p in $doc.Paragraphs) {
+        $sn = ''
+        try { $sn = $p.Style.NameLocal } catch {}
+        if ($sn -ne 'Image Caption' -and $sn -ne 'Table Caption') { continue }
         $t = $p.Range.Text.Trim()
-        if ($t -match '^图2\.\d+') {
-            $figs += ($t + "`t" + ($p.Range.Information($wdActiveEndPageNumber) - $offset))
-        } elseif ($t -match '^表2\.\d+') {
-            $tabs += ($t + "`t" + ($p.Range.Information($wdActiveEndPageNumber) - $offset))
-        }
+        $pg = $p.Range.Information($wdActiveEndPageNumber) - $offset
+        if ($sn -eq 'Image Caption') { $figs += ($t + "`t" + $pg) } else { $tabs += ($t + "`t" + $pg) }
     }
 
     Write-Output ('step: captions collected figs=' + $figs.Count + ' tabs=' + $tabs.Count)
-    # ---------- 6. 在分节符段落之前插入 图清单/表清单 ----------
+    # ---------- 6. 在分节符段落之前插入 图清单/表清单（一次性连续插入，表清单靠 H1 样式的另起页分页） ----------
     $ins = $prePara.Range.Duplicate
     $ins.Collapse(1)  # 段首 -> 内容进入前置节
-    $ins.InsertAfter("图清单`r" + ($figs -join "`r") + "`r")
-    $ins.Collapse(0)  # wdCollapseEnd
-    $ins.InsertBreak($wdPageBreak)
-    $ins.Collapse(0)
-    $ins.InsertAfter("表清单`r" + ($tabs -join "`r") + "`r")
+    $full = "图清单`r" + ($figs -join "`r") + "`r" + "表清单`r" + ($tabs -join "`r") + "`r"
+    $ins.InsertAfter($full)
 
     Write-Output 'step: lists inserted'
-    # ---------- 7. 清单格式：标题=章标题样式；条目=宋体小四、20磅、页码右对齐 ----------
+    # ---------- 7. 清单格式：标题=章标题样式；条目按位置（两标题之间/表清单到第一章之间） ----------
     $h1 = $doc.Styles.Item(-2)
     $body = $doc.Styles.Item(-67)
+    $idx = 0; $iFig = -1; $iTab = -1; $iChap = -1
     foreach ($p in $doc.Paragraphs) {
+        $idx++
         $t = $p.Range.Text.Trim()
-        if ($t -eq '图清单' -or $t -eq '表清单') {
-            $p.Style = $h1
-        } elseif ($t -match '^(图2\.\d+|表2\.\d+).*\t\d+$') {
+        if ($t -eq '图清单') { $iFig = $idx; $p.Style = $h1; continue }
+        if ($t -eq '表清单') { $iTab = $idx; $p.Style = $h1; continue }
+        $sn2 = ''
+        try { $sn2 = $p.Style.NameLocal } catch {}
+        if (($sn2 -eq 'Heading 1' -or $sn2 -eq '标题 1') -and $t.StartsWith('第一章') -and $iChap -lt 0) { $iChap = $idx }
+    }
+    if ($iFig -lt 0 -or $iTab -lt 0 -or $iChap -lt 0) { throw 'list anchors not found' }
+    $idx = 0
+    foreach ($p in $doc.Paragraphs) {
+        $idx++
+        if (($idx -gt $iFig -and $idx -lt $iTab) -or ($idx -gt $iTab -and $idx -lt $iChap)) {
+            $t = $p.Range.Text.Trim()
+            if ($t -eq '') { continue }
             $p.Style = $body
             $p.Range.ParagraphFormat.CharacterUnitFirstLineIndent = 0
             $p.Range.ParagraphFormat.TabStops.ClearAll()

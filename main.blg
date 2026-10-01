@@ -8,44 +8,44 @@ A level-1 auxiliary file: chapters/ack.aux
 A level-1 auxiliary file: chapters/appendix01.aux
 Database file #1: ref/refs.bib
 Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
-You've used 14 entries,
+You've used 16 entries,
             3389 wiz_defined-function locations,
-            862 strings with 7996 characters,
-and the built_in function-call counts, 82300 in all, are:
-= -- 10928
-> -- 7755
-< -- 7820
-+ -- 2850
-- -- 96
-* -- 451
-:= -- 9239
-add.period$ -- 41
-call.type$ -- 14
-change.case$ -- 28
-chr.to.int$ -- 2525
-cite$ -- 14
-duplicate$ -- 301
-empty$ -- 786
-format.name$ -- 154
-if$ -- 24773
+            875 strings with 8320 characters,
+and the built_in function-call counts, 94893 in all, are:
+= -- 12600
+> -- 8954
+< -- 9031
++ -- 3290
+- -- 110
+* -- 511
+:= -- 10643
+add.period$ -- 46
+call.type$ -- 16
+change.case$ -- 32
+chr.to.int$ -- 2916
+cite$ -- 16
+duplicate$ -- 342
+empty$ -- 896
+format.name$ -- 176
+if$ -- 28578
 int.to.chr$ -- 1
-int.to.str$ -- 15
+int.to.str$ -- 17
 missing$ -- 0
-newline$ -- 80
-num.names$ -- 42
-pop$ -- 132
+newline$ -- 90
+num.names$ -- 48
+pop$ -- 149
 preamble$ -- 1
-purify$ -- 14
+purify$ -- 16
 quote$ -- 0
-skip$ -- 10485
+skip$ -- 12108
 stack$ -- 0
-substring$ -- 3036
-swap$ -- 14
-text.length$ -- 125
+substring$ -- 3492
+swap$ -- 16
+text.length$ -- 143
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 180
+type$ -- 203
 warning$ -- 0
-while$ -- 175
+while$ -- 198
 width$ -- 0
-write$ -- 225
+write$ -- 254
