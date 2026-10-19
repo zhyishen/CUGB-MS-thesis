@@ -10,22 +10,22 @@
 \contentsline {section}{\numberline {2.2}研究方法}{2}{section.2.2}%
 \contentsline {subsection}{\numberline {2.2.1}数据来源与预处理}{2}{subsection.2.2.1}%
 \contentsline {subsection}{\numberline {2.2.2}非参数趋势检验与趋势强度量化}{3}{subsection.2.2.2}%
-\contentsline {subsection}{\numberline {2.2.3}MGWR 空间趋势格局分析}{4}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.3}MGWR 空间趋势格局分析}{5}{subsection.2.2.3}%
 \contentsline {subsection}{\numberline {2.2.4}STARIMA 时空联合趋势分析}{5}{subsection.2.2.4}%
-\contentsline {subsection}{\numberline {2.2.5}湖泊演变模式聚类分析}{5}{subsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.2.5}湖泊演变模式聚类分析}{6}{subsection.2.2.5}%
 \contentsline {section}{\numberline {2.3}结果}{6}{section.2.3}%
 \contentsline {subsection}{\numberline {2.3.1}数据预处理结果}{6}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}水质指标的时间变化与时空耦合特征}{6}{subsection.2.3.2}%
-\contentsline {subsection}{\numberline {2.3.3}趋势显著性与趋势强度的空间格局}{8}{subsection.2.3.3}%
-\contentsline {subsection}{\numberline {2.3.4}趋势与多年平均水平关系的空间异质性}{10}{subsection.2.3.4}%
-\contentsline {subsection}{\numberline {2.3.5}湖泊水质演变的时空联动特征}{11}{subsection.2.3.5}%
-\contentsline {subsection}{\numberline {2.3.6}湖泊水质演变模式的空间分区}{11}{subsection.2.3.6}%
-\contentsline {section}{\numberline {2.4}讨论}{12}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}全国湖泊水质演变的时空分异规律}{12}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}不同分析方法的互补性与适用性}{13}{subsection.2.4.2}%
-\contentsline {subsection}{\numberline {2.4.3}本章的局限}{13}{subsection.2.4.3}%
-\contentsline {section}{\numberline {2.5}本章小结}{14}{section.2.5}%
-\contentsline {chapter}{参考文献}{15}{section*.18}%
-\contentsline {chapter}{致\hspace {1em}谢}{16}{section*.20}%
-\contentsline {chapter}{声\hspace {1em}明}{17}{section*.22}%
-\contentsline {chapter}{\numberline {附录 A}补充材料}{18}{appendix.A}%
+\contentsline {subsection}{\numberline {2.3.2}水质指标的时间变化特征}{7}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}趋势显著性与趋势强度的空间格局}{7}{subsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.3.4}趋势与多年平均水平关系的空间异质性}{13}{subsection.2.3.4}%
+\contentsline {subsection}{\numberline {2.3.5}湖泊水质演变的时空联动特征}{14}{subsection.2.3.5}%
+\contentsline {subsection}{\numberline {2.3.6}湖泊水质演变模式的空间分区}{18}{subsection.2.3.6}%
+\contentsline {subsection}{\numberline {2.3.7}不同建模方法的同标尺对比}{20}{subsection.2.3.7}%
+\contentsline {section}{\numberline {2.4}讨论}{24}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}全国湖泊水质演变的时空分异规律}{24}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}不同分析方法的互补性与适用性}{24}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}本章的局限}{24}{subsection.2.4.3}%
+\contentsline {section}{\numberline {2.5}本章小结}{25}{section.2.5}%
+\contentsline {chapter}{致\hspace {1em}谢}{26}{section*.41}%
+\contentsline {chapter}{声\hspace {1em}明}{27}{section*.43}%
+\contentsline {chapter}{\numberline {附录 A}补充材料}{28}{appendix.A}%

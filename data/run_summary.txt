@@ -1,0 +1,108 @@
+开题报告 3.1：多湖泊长时序水质数据预处理与趋势时空特征分析
+数据集: Lakedata.csv | 路径: Lakedata.csv | 编码: gb18030 | 输出目录: outputs\ch3_1_Lakedata
+
+================================================================
+(1) 多湖泊长时序水质数据预处理
+================================================================
+原始记录 26490 条（编码 gb18030），按 (Site,Year,Month) 聚合后 25882 条，合并重复观测 608 条
+时间轴（数据推导）：2016-01 ~ 2023-12，共 96 个月
+完整面板：372 湖 × 96 月 = 35712 行；构建完整时间轴后缺失单元格 46598 个
+[第一轮插补] 线性插值后残余缺失 384 个，KNN 插补后残余 384 个（整列缺失由同期跨湖均值兜底填补），最终缺失 0 个
+异常值联合检测（3σ ∪ IsolationForest，并集判定）：异常单元格 7794 个，占 5.46%
+[异常剔除后重插补] 线性插值后残余缺失 0 个，KNN 插补后残余 0 个（整列缺失由同期跨湖均值兜底填补），最终缺失 0 个
+Min-Max 归一化（按指标全局）： {'WT': '[0.100, 20.800]', 'DO': '[0.020, 24.400]', 'TN': '[0.001, 2.220]', 'TP': '[-0.200, 41.300]'}
+FFT 周期特征已提取（1488 条 = 湖数 × 4 指标），主周期为 12 个月（年周期）的序列占 38.6%
+已输出: standardized_long_dataset.csv, fft_features.csv, minmax_scalers.csv, missing_report.csv, outliers_log.csv
+湖泊数: 372 | 时间范围: 2016-01 ~ 2023-12（96 个月）
+
+================================================================
+(2) 非参数趋势检验（AR(1) 预白化 + Mann-Kendall + Sen 斜率）
+================================================================
+趋势量化矩阵：1488 行（372 湖 × 4 指标）
+  WT: 显著 111/372（上升 39，下降 72），Sen 斜率范围 [-0.0631, 0.0500] /月
+  DO: 显著 139/372（上升 62，下降 77），Sen 斜率范围 [-0.0833, 0.0249] /月
+  TN: 显著 187/372（上升 65，下降 122），Sen 斜率范围 [-0.0041, 0.0016] /月
+  TP: 显著 32/372（上升 22，下降 10），Sen 斜率范围 [-0.2077, 0.1510] /月
+已输出: trend_matrix.csv, 各指标 Sen 斜率空间分布图
+已输出: 各指标 MK 趋势结果地图（fig2b×4）
+
+================================================================
+(3) MGWR 空间趋势格局分析（多尺度地理加权回归，mgwr 官方包 back-fitting）
+================================================================
+  WT: 警告——协变量 type 零方差（如 Type 全为 Lake），已从本指标 MGWR 模型中剔除
+  WT: 带宽(最近邻数) intercept=45, baseline_mean=111 | R²=0.365, AICc=-2199.43
+    local_intercept: mean=1.5525e-03, range=[-8.4014e-03, 1.5086e-02], bw=45
+    local_baseline_mean: mean=-6.8078e-03, range=[-1.6484e-02, 2.6688e-03], bw=111
+  DO: 警告——协变量 type 零方差（如 Type 全为 Lake），已从本指标 MGWR 模型中剔除
+  DO: 带宽(最近邻数) intercept=97, baseline_mean=45 | R²=0.338, AICc=-2643.33
+    local_intercept: mean=3.1921e-04, range=[-4.4835e-03, 4.0506e-03], bw=97
+    local_baseline_mean: mean=-9.8190e-04, range=[-1.0471e-02, 2.5509e-03], bw=45
+  TN: 警告——协变量 type 零方差（如 Type 全为 Lake），已从本指标 MGWR 模型中剔除
+  TN: 带宽(最近邻数) intercept=171, baseline_mean=171 | R²=0.128, AICc=-4911.46
+    local_intercept: mean=-7.3805e-05, range=[-1.7240e-04, 1.1165e-05], bw=171
+    local_baseline_mean: mean=-2.2825e-04, range=[-9.0347e-04, 7.7627e-06], bw=171
+  TP: 警告——协变量 type 零方差（如 Type 全为 Lake），已从本指标 MGWR 模型中剔除
+  TP: 带宽(最近邻数) intercept=113, baseline_mean=200 | R²=0.329, AICc=-1367.97
+    local_intercept: mean=2.4753e-02, range=[-3.6472e-02, 5.6253e-02], bw=113
+    local_baseline_mean: mean=-1.6897e-02, range=[-2.7610e-02, -7.7600e-04], bw=200
+已输出: mgwr_results.csv, mgwr_summary.csv, MGWR 局部系数地图（fig3_mgwr×8）
+
+================================================================
+(4) STARIMA 时空联合趋势分析（时间滞后1阶 + 空间滞后1阶）
+================================================================
+空间权重矩阵 W：372×372，k=5 近邻 + 反距离权重 + 行归一化
+  WT: Φ1=0.8250(p=0.00e+00), Θ1=0.0522(p=0.00e+00), R²=0.7236
+  DO: Φ1=0.9052(p=0.00e+00), Θ1=0.0554(p=0.00e+00), R²=0.8619
+  TN: Φ1=0.9878(p=0.00e+00), Θ1=-0.0270(p=0.00e+00), R²=0.9760
+  TP: Φ1=0.9124(p=0.00e+00), Θ1=-0.0185(p=6.13e-06), R²=0.8126
+  逐湖一步拟合 R² 中位数： {'WT': 0.483, 'DO': 0.354, 'TN': 0.181, 'TP': 0.674}
+已输出: starima_coefficients.csv, spatial_W_knn5.csv, starima_fitted.csv, starima_r2_by_lake.csv
+  解释：Θ1 显著为正表明湖泊水质变化存在正向空间联动（邻近湖泊上月状态会传导至本月）；Φ1 刻画时间惯性。
+
+================================================================
+(5) K-Means 湖泊模式聚类
+================================================================
+各候选 k 的轮廓系数： {2: 0.303, 3: 0.302, 4: 0.229, 5: 0.16, 6: 0.154, 7: 0.146, 8: 0.174}
+最优簇数 k=2（轮廓系数 0.303）
+各簇规模： {0: 226, 1: 146}
+已输出: cluster_results.csv（含 dist_to_center）, cluster_features.csv, cluster_k_selection.csv, 聚类空间分布图
+
+================================================================
+全部流程执行完毕
+================================================================
+结果目录: outputs\ch3_1_Lakedata/ （CSV）与 outputs\ch3_1_Lakedata\figures/ （PNG）
+数据文件清单：
+  cluster_features.csv
+  cluster_k_selection.csv
+  cluster_results.csv
+  fft_features.csv
+  mgwr_results.csv
+  mgwr_summary.csv
+  minmax_scalers.csv
+  missing_report.csv
+  outliers_log.csv
+  run_summary.txt
+  spatial_W_knn5.csv
+  standardized_long_dataset.csv
+  starima_coefficients.csv
+  starima_fitted.csv
+  starima_r2_by_lake.csv
+  trend_matrix.csv
+图件清单：
+  figures/fig2_sen_slope_map_DO.png
+  figures/fig2_sen_slope_map_TN.png
+  figures/fig2_sen_slope_map_TP.png
+  figures/fig2_sen_slope_map_WT.png
+  figures/fig2b_mk_trend_map_DO.png
+  figures/fig2b_mk_trend_map_TN.png
+  figures/fig2b_mk_trend_map_TP.png
+  figures/fig2b_mk_trend_map_WT.png
+  figures/fig3_mgwr_coef_DO_baseline_mean.png
+  figures/fig3_mgwr_coef_DO_intercept.png
+  figures/fig3_mgwr_coef_TN_baseline_mean.png
+  figures/fig3_mgwr_coef_TN_intercept.png
+  figures/fig3_mgwr_coef_TP_baseline_mean.png
+  figures/fig3_mgwr_coef_TP_intercept.png
+  figures/fig3_mgwr_coef_WT_baseline_mean.png
+  figures/fig3_mgwr_coef_WT_intercept.png
+  figures/fig4_cluster_map.png

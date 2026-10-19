@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2024.1.6)  19 SEP 2026 01:00
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2024.1.6)  19 OCT 2026 21:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1843,6 +1843,64 @@ Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 8.0pt
  -> c:/texlive/2023/texmf-dist/fonts/opentype/public/newtx/TeXGyreTermesX-Regul
 ar.otf
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
+(Font)              scaled to size 8.0pt on input line 11.
+Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+t
+num;+lnum;mapping=tex-text;" at 8.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/opentype/public/newtx/TeXGyreTermesX-Bold.
+otf
+
+Package natbib Warning: Citation `ma2020china' on page 2 undefined on input lin
+e 11.
+
+
+Package natbib Warning: Citation `gilarranz2022lakes' on page 2 undefined on in
+put line 11.
+
+
+Package natbib Warning: Citation `mann1945trend' on page 2 undefined on input l
+ine 13.
+
+
+Package natbib Warning: Citation `kendall1975rank' on page 2 undefined on input
+ line 13.
+
+
+Package natbib Warning: Citation `sen1968slope' on page 2 undefined on input li
+ne 13.
+
+
+Package natbib Warning: Citation `hounslow2018wq' on page 2 undefined on input 
+line 13.
+
+
+Package natbib Warning: Citation `yue2002prewhitening' on page 2 undefined on i
+nput line 13.
+
+
+Package natbib Warning: Citation `brunsdon1996gwr' on page 2 undefined on input
+ line 13.
+
+
+Package natbib Warning: Citation `fotheringham2002gwr' on page 2 undefined on i
+nput line 13.
+
+
+Package natbib Warning: Citation `fotheringham2017mgwr' on page 2 undefined on 
+input line 13.
+
+
+Package natbib Warning: Citation `pfeifer1980starima' on page 2 undefined on in
+put line 13.
+
+
+Package natbib Warning: Citation `macqueen1967kmeans' on page 2 undefined on in
+put line 13.
+
+
+Package natbib Warning: Citation `rousseeuw1987silhouette' on page 2 undefined 
+on input line 13.
+
 File: figs/chapter2/fig_flow.png Graphic file (type bmp)
 <figs/chapter2/fig_flow.png>
 Requested font "SimSun/OT:script=hani;language=dflt;" at 10.53937pt
@@ -1861,9 +1919,30 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 
 
 ]
-Package hyperref Info: bookmark level for unknown equation defaults to 0 on inp
-ut line 45.
 
+Package natbib Warning: Citation `troyanskaya2001knn' on page 3 undefined on in
+put line 33.
+
+
+Package natbib Warning: Citation `liu2008isolation' on page 3 undefined on inpu
+t line 33.
+
+
+Package natbib Warning: Citation `cooley1965fft' on page 3 undefined on input l
+ine 33.
+
+File: figs/chapter2/fig_sites.png Graphic file (type bmp)
+<figs/chapter2/fig_sites.png>
+
+Package natbib Warning: Citation `mann1945trend' on page 3 undefined on input l
+ine 47.
+
+
+Package natbib Warning: Citation `kendall1975rank' on page 3 undefined on input
+ line 47.
+
+Package hyperref Info: bookmark level for unknown equation defaults to 0 on inp
+ut line 52.
 
 Package fancyhdr Warning: \headheight is too small (14.22636pt): 
 (fancyhdr)                Make it at least 20.07498pt, for example:
@@ -1874,6 +1953,14 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 
 [3]
 
+Package natbib Warning: Citation `yue2002prewhitening' on page 4 undefined on i
+nput line 63.
+
+
+Package natbib Warning: Citation `sen1968slope' on page 4 undefined on input li
+ne 72.
+
+
 Package fancyhdr Warning: \headheight is too small (14.22636pt): 
 (fancyhdr)                Make it at least 20.07498pt, for example:
 (fancyhdr)                \setlength{\headheight}{20.07498pt}.
@@ -1882,6 +1969,22 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 (fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
 
 [4]
+
+Package natbib Warning: Citation `fotheringham2017mgwr' on page 5 undefined on 
+input line 84.
+
+
+Package natbib Warning: Citation `brunsdon1996gwr' on page 5 undefined on input
+ line 84.
+
+
+Package natbib Warning: Citation `fotheringham2002gwr' on page 5 undefined on i
+nput line 84.
+
+
+Package natbib Warning: Citation `pfeifer1980starima' on page 5 undefined on in
+put line 96.
+
 Requested font "ntx-Bold-tlf-ot1" at 12.045pt
  -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntx-Bold-tlf-ot1.tfm
 Requested font "ntx-Bold-tlf-ot1" at 8.0pt
@@ -1931,7 +2034,6 @@ Requested font "ntxbexa" at 8.0pt
 Requested font "ntxbexa" at 6.0pt
  -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxbexa.tfm
 
-
 Package fancyhdr Warning: \headheight is too small (14.22636pt): 
 (fancyhdr)                Make it at least 20.07498pt, for example:
 (fancyhdr)                \setlength{\headheight}{20.07498pt}.
@@ -1940,14 +2042,22 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 (fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
 
 [5]
+
+Package natbib Warning: Citation `macqueen1967kmeans' on page 6 undefined on in
+put line 108.
+
+
+Package natbib Warning: Citation `rousseeuw1987silhouette' on page 6 undefined 
+on input line 108.
+
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 11.04124pt on input line 122.
+(Font)              scaled to size 11.04124pt on input line 129.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 11.04124pt
  -> c:/texlive/2023/texmf-dist/fonts/opentype/public/newtx/TeXGyreTermesX-Regul
 ar.otf
 LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 12
-2.
+9.
 Requested font "ntx-Regular-tlf-ot1" at 11.04124pt
  -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntx-Regular-tlf-ot1.tfm
 Requested font "ntx-Regular-tlf-ot1" at 8.06006pt
@@ -2004,11 +2114,9 @@ Requested font "ntxexa" at 6.07271pt
  -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxexa.tfm
 Requested font "SimSun/OT:script=hani;language=dflt;" at 11.04124pt
  -> C:/Windows/fonts/simsun.ttc
-File: figs/chapter2/fig_time_series.png Graphic file (type bmp)
-<figs/chapter2/fig_time_series.png>
-File: figs/chapter2/fig_spacetime.png Graphic file (type bmp)
-<figs/chapter2/fig_spacetime.png>
+File: figs/chapter2/step1_preprocess/fig_preprocess.png Graphic file (type bmp)
 
+<figs/chapter2/step1_preprocess/fig_preprocess.png>
 
 Package fancyhdr Warning: \headheight is too small (14.22636pt): 
 (fancyhdr)                Make it at least 20.07498pt, for example:
@@ -2018,6 +2126,35 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 (fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
 
 [6]
+File: figs/chapter2/step2_trend/fig_ts_WT.png Graphic file (type bmp)
+<figs/chapter2/step2_trend/fig_ts_WT.png>
+File: figs/chapter2/step2_trend/fig_ts_DO.png Graphic file (type bmp)
+<figs/chapter2/step2_trend/fig_ts_DO.png>
+File: figs/chapter2/step2_trend/fig_ts_TN.png Graphic file (type bmp)
+<figs/chapter2/step2_trend/fig_ts_TN.png>
+File: figs/chapter2/step2_trend/fig_ts_TP.png Graphic file (type bmp)
+<figs/chapter2/step2_trend/fig_ts_TP.png>
+File: figs/chapter2/step2_trend/fig_mk_WT.png Graphic file (type bmp)
+<figs/chapter2/step2_trend/fig_mk_WT.png>
+File: figs/chapter2/step2_trend/fig_mk_DO.png Graphic file (type bmp)
+<figs/chapter2/step2_trend/fig_mk_DO.png>
+File: figs/chapter2/step2_trend/fig_mk_TN.png Graphic file (type bmp)
+<figs/chapter2/step2_trend/fig_mk_TN.png>
+File: figs/chapter2/step2_trend/fig_mk_TP.png Graphic file (type bmp)
+<figs/chapter2/step2_trend/fig_mk_TP.png>
+File: figs/chapter2/step2_trend/fig_sen_WT.png Graphic file (type bmp)
+<figs/chapter2/step2_trend/fig_sen_WT.png>
+File: figs/chapter2/step2_trend/fig_sen_DO.png Graphic file (type bmp)
+<figs/chapter2/step2_trend/fig_sen_DO.png>
+File: figs/chapter2/step2_trend/fig_sen_TN.png Graphic file (type bmp)
+<figs/chapter2/step2_trend/fig_sen_TN.png>
+File: figs/chapter2/step2_trend/fig_sen_TP.png Graphic file (type bmp)
+<figs/chapter2/step2_trend/fig_sen_TP.png>
+
+
+Package natbib Warning: Citation `ma2020china' on page 7 undefined on input lin
+e 267.
+
 
 Package fancyhdr Warning: \headheight is too small (14.22636pt): 
 (fancyhdr)                Make it at least 20.07498pt, for example:
@@ -2027,13 +2164,6 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 (fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
 
 [7]
-File: figs/chapter2/fig_year_compare.png Graphic file (type bmp)
-<figs/chapter2/fig_year_compare.png>
-File: figs/chapter2/fig_trend_mk_cn.png Graphic file (type bmp)
-<figs/chapter2/fig_trend_mk_cn.png>
-File: figs/chapter2/fig_trend_sen_cn.png Graphic file (type bmp)
-<figs/chapter2/fig_trend_sen_cn.png>
-
 
 Package fancyhdr Warning: \headheight is too small (14.22636pt): 
 (fancyhdr)                Make it at least 20.07498pt, for example:
@@ -2052,9 +2182,6 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 (fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
 
 [9]
-File: figs/chapter2/fig_mgwr_cn.png Graphic file (type bmp)
-<figs/chapter2/fig_mgwr_cn.png>
-
 
 Package fancyhdr Warning: \headheight is too small (14.22636pt): 
 (fancyhdr)                Make it at least 20.07498pt, for example:
@@ -2064,9 +2191,6 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 (fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
 
 [10]
-File: figs/chapter2/fig_cluster_cn.png Graphic file (type bmp)
-<figs/chapter2/fig_cluster_cn.png>
-
 
 Package fancyhdr Warning: \headheight is too small (14.22636pt): 
 (fancyhdr)                Make it at least 20.07498pt, for example:
@@ -2085,17 +2209,194 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 (fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
 
 [12]
-Underfull \hbox (badness 1325) in paragraph at lines 308--308
+File: figs/chapter2/step3_mgwr/fig_mgwr_WT.png Graphic file (type bmp)
+<figs/chapter2/step3_mgwr/fig_mgwr_WT.png>
+Requested font "ntx-Regular-tlf-ot1" at 7.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntx-Regular-tlf-ot1.tfm
+Requested font "ntx-Regular-tlf-ot1" at 5.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntx-Regular-tlf-ot1.tfm
+Requested font "ntxmi7" at 7.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxmi7.tfm
+Requested font "ntxmi5" at 5.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxmi5.tfm
+Requested font "ntxsy7" at 7.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxsy7.tfm
+Requested font "ntxsy5" at 5.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxsy5.tfm
+Requested font "ntxexx" at 7.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxexx.tfm
+Requested font "ntxexx" at 5.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxexx.tfm
+Requested font "ntx-Bold-tlf-ot1" at 10.53937pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntx-Bold-tlf-ot1.tfm
+Requested font "ntx-Bold-tlf-ot1" at 7.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntx-Bold-tlf-ot1.tfm
+Requested font "ntx-Bold-tlf-ot1" at 5.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntx-Bold-tlf-ot1.tfm
+Requested font "ntxmia" at 7.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxmia.tfm
+Requested font "ntxmia" at 5.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxmia.tfm
+Requested font "ntxsym" at 7.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxsym.tfm
+Requested font "ntxsym" at 5.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxsym.tfm
+Requested font "ntxsyc" at 7.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxsyc.tfm
+Requested font "ntxsyc" at 5.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxsyc.tfm
+Requested font "ntxexa" at 7.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxexa.tfm
+Requested font "ntxexa" at 5.0pt
+ -> c:/texlive/2023/texmf-dist/fonts/tfm/public/newtx/ntxexa.tfm
+
+
+Package fancyhdr Warning: \headheight is too small (14.22636pt): 
+(fancyhdr)                Make it at least 20.07498pt, for example:
+(fancyhdr)                \setlength{\headheight}{20.07498pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
+
+[13]
+File: figs/chapter2/step3_mgwr/fig_mgwr_DO.png Graphic file (type bmp)
+<figs/chapter2/step3_mgwr/fig_mgwr_DO.png>
+File: figs/chapter2/step3_mgwr/fig_mgwr_TN.png Graphic file (type bmp)
+<figs/chapter2/step3_mgwr/fig_mgwr_TN.png>
+File: figs/chapter2/step3_mgwr/fig_mgwr_TP.png Graphic file (type bmp)
+<figs/chapter2/step3_mgwr/fig_mgwr_TP.png>
+File: figs/chapter2/step4_starima/fig_starima_WT.png Graphic file (type bmp)
+<figs/chapter2/step4_starima/fig_starima_WT.png>
+File: figs/chapter2/step4_starima/fig_starima_DO.png Graphic file (type bmp)
+<figs/chapter2/step4_starima/fig_starima_DO.png>
+File: figs/chapter2/step4_starima/fig_starima_TN.png Graphic file (type bmp)
+<figs/chapter2/step4_starima/fig_starima_TN.png>
+File: figs/chapter2/step4_starima/fig_starima_TP.png Graphic file (type bmp)
+<figs/chapter2/step4_starima/fig_starima_TP.png>
+
+
+Package fancyhdr Warning: \headheight is too small (14.22636pt): 
+(fancyhdr)                Make it at least 20.07498pt, for example:
+(fancyhdr)                \setlength{\headheight}{20.07498pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
+
+[14]
+
+Package fancyhdr Warning: \headheight is too small (14.22636pt): 
+(fancyhdr)                Make it at least 20.07498pt, for example:
+(fancyhdr)                \setlength{\headheight}{20.07498pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
+
+[15]
+
+Package fancyhdr Warning: \headheight is too small (14.22636pt): 
+(fancyhdr)                Make it at least 20.07498pt, for example:
+(fancyhdr)                \setlength{\headheight}{20.07498pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
+
+[16]
+
+Package fancyhdr Warning: \headheight is too small (14.22636pt): 
+(fancyhdr)                Make it at least 20.07498pt, for example:
+(fancyhdr)                \setlength{\headheight}{20.07498pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
+
+[17]
+File: figs/chapter2/step4_starima/fig_starima_example.png Graphic file (type bm
+p)
+<figs/chapter2/step4_starima/fig_starima_example.png>
+File: figs/chapter2/step5_cluster/fig_cluster_mapbox.png Graphic file (type bmp
+)
+<figs/chapter2/step5_cluster/fig_cluster_mapbox.png>
+File: figs/chapter2/step5_cluster/fig_cluster_series.png Graphic file (type bmp
+)
+<figs/chapter2/step5_cluster/fig_cluster_series.png>
+File: figs/chapter2/step5_cluster/fig_cluster_seasonal.png Graphic file (type b
+mp)
+<figs/chapter2/step5_cluster/fig_cluster_seasonal.png>
+File: figs/chapter2/step5_cluster/fig_cluster_scatter.png Graphic file (type bm
+p)
+<figs/chapter2/step5_cluster/fig_cluster_scatter.png>
+
+
+Package fancyhdr Warning: \headheight is too small (14.22636pt): 
+(fancyhdr)                Make it at least 20.07498pt, for example:
+(fancyhdr)                \setlength{\headheight}{20.07498pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
+
+[18]
+
+Package fancyhdr Warning: \headheight is too small (14.22636pt): 
+(fancyhdr)                Make it at least 20.07498pt, for example:
+(fancyhdr)                \setlength{\headheight}{20.07498pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
+
+[19]
+
+Package fancyhdr Warning: \headheight is too small (14.22636pt): 
+(fancyhdr)                Make it at least 20.07498pt, for example:
+(fancyhdr)                \setlength{\headheight}{20.07498pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
+
+[20]
+Overfull \hbox (2.4594pt too wide) in paragraph at lines 467--484
+ [][] 
+ []
+
+File: figs/chapter2/fig_model_cmp.png Graphic file (type bmp)
+<figs/chapter2/fig_model_cmp.png>
+
+Package fancyhdr Warning: \headheight is too small (14.22636pt): 
+(fancyhdr)                Make it at least 20.07498pt, for example:
+(fancyhdr)                \setlength{\headheight}{20.07498pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
+
+[21]
+
+Package fancyhdr Warning: \headheight is too small (14.22636pt): 
+(fancyhdr)                Make it at least 20.07498pt, for example:
+(fancyhdr)                \setlength{\headheight}{20.07498pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
+
+[22]
+
+Package fancyhdr Warning: \headheight is too small (14.22636pt): 
+(fancyhdr)                Make it at least 20.07498pt, for example:
+(fancyhdr)                \setlength{\headheight}{20.07498pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
+
+[23]
+Underfull \hbox (badness 1325) in paragraph at lines 518--518
 []|\TU/SimSun(0)/m/n/11.04124 趋 势 关 联 关 系 的 空
  []
 
 
-Underfull \hbox (badness 1325) in paragraph at lines 309--309
+Underfull \hbox (badness 1325) in paragraph at lines 519--519
 []|\TU/SimSun(0)/m/n/11.04124 演 变 的 时 空 联 动 与
  []
 
 
-Underfull \hbox (badness 1325) in paragraph at lines 310--310
+Underfull \hbox (badness 1325) in paragraph at lines 520--520
 []|\TU/SimSun(0)/m/n/11.04124 演 变 模 式 的 归 纳 与
  []
 
@@ -2107,7 +2408,7 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
 
-[13])
+[24])
 
 Package fancyhdr Warning: \headheight is too small (14.22636pt): 
 (fancyhdr)                Make it at least 20.07498pt, for example:
@@ -2116,25 +2417,11 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
 
-[14] (./main.bbl)
-
-Package fancyhdr Warning: \headheight is too small (14.22636pt): 
-(fancyhdr)                Make it at least 20.07498pt, for example:
-(fancyhdr)                \setlength{\headheight}{20.07498pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
-
-[15
-
-
-
-
-
-]
+[25]
+No file main.bbl.
 \openout2 = `chapters/ack.aux'.
 
- (./chapters/ack.tex
+(./chapters/ack.tex
 
 Package fancyhdr Warning: \headheight is too small (14.22636pt): 
 (fancyhdr)                Make it at least 20.07498pt, for example:
@@ -2143,7 +2430,10 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
 
-[16
+[26
+
+
+
 
 
 
@@ -2156,7 +2446,7 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
 
-[17
+[27
 
 
 ]
@@ -2173,7 +2463,7 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-5.84862pt}.
 
-[18
+[28
 
 
 
@@ -2182,18 +2472,22 @@ Package fancyhdr Warning: \headheight is too small (14.22636pt):
 \tf@thm=\write6
 \openout6 = `main.thm'.
 
- (./main.aux (./chapters/chap01.aux) (./chapters/chap02.aux)
-(./chapters/ack.aux) (./chapters/appendix01.aux))
+
+
+Package natbib Warning: There were undefined citations.
+
+(./main.aux (./chapters/chap01.aux) (./chapters/chap02.aux) (./chapters/ack.aux
+) (./chapters/appendix01.aux))
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 9A6DD637BEDB13F3394AA99BD784001F;4876.
+(rerunfilecheck)             Checksum: 664857CF1330DB9BAAC0CBCCC8203F62;4941.
  ) 
 Here is how much of TeX's memory you used:
- 37875 strings out of 476683
- 808429 string characters out of 5807576
- 1873012 words of memory out of 5000000
- 57412 multiletter control sequences out of 15000+600000
- 568130 words of font info for 196 fonts, out of 8000000 for 9000
+ 38130 strings out of 476683
+ 820269 string characters out of 5807576
+ 1882012 words of memory out of 5000000
+ 57627 multiletter control sequences out of 15000+600000
+ 577931 words of font info for 216 fonts, out of 8000000 for 9000
  1349 hyphenation exceptions out of 8191
- 103i,13n,145p,3279b,619s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 103i,13n,145p,3279b,627s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (31 pages).
+Output written on main.pdf (41 pages).

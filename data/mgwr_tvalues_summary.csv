@@ -1,0 +1,5 @@
+﻿indicator,var_names,R2,AICc,bw_intercept,bw_baseline_mean
+WT,intercept|baseline_mean,0.3646453128173387,-2199.4332010991775,45.0,111.0
+DO,intercept|baseline_mean,0.3377671558524744,-2643.332255179747,97.0,45.0
+TN,intercept|baseline_mean,0.12828137789389804,-4911.459975504036,171.0,171.0
+TP,intercept|baseline_mean,0.32885253557840066,-1367.9724184801635,113.0,200.0
