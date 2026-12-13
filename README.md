@@ -1,53 +1,40 @@
-# 硕士学位论文（中国地质大学·武汉，cugthesis 模板）
+# CUGB-MS-thesis（硕士学位论文 · 第二章）
 
-基于多模型比较的湖泊水质时空演变分析与预测研究。
+中国地质大学（武汉）硕士专业学位论文（cugthesis 模板）工作目录。当前内容为第二章《湖泊水质演变趋势的时空特征分析》及相关材料。
 
 ## 目录结构
 
 ```
-├── main.tex / main_conv.tex   主文件（main_conv 为 Word 转换用副本）
-├── main.pdf                   编译产物（xelatex 两遍）
-├── 第二章.docx                Word 终稿（pandoc + 后处理流水线生成）
-├── cugthesis.cls/.cfg/.sty/.bst、figures/   学校模板文件（编译必需，勿动）
-├── chapters/                  章节源文件（chap01.tex、chap02.tex 等）
-├── figs/                      定稿图片
-│   └── chapter2/              第二章图件，按分析步骤分子文件夹
-│       ├── step1_preprocess/  数据预处理
-│       ├── step2_trend/       MK 显著趋势 + Sen 斜率
-│       ├── step3_mgwr/        MGWR 局部系数
-│       ├── step4_starima/     STARIMA 逐湖 R² + 拟合示例
-│       └── step5_cluster/     聚类分区（4 张）
-├── data/                      分析数据（372 湖 × 4 指标 × 96 月的全部结果表）
-│                              规范来源：E:\mycode\firstparagraf\outputs\ch3_1_Lakedata\
-├── code/
-│   ├── plotting/              全部出图脚本（plot_*.py 等）+ china.json（地图底图）
-│   ├── pipeline/              Word 转换流水线脚本 + gbt7714.csl + venv
-│   └── tools/                 一次性工具脚本
-├── ref/refs.bib               参考文献库
-├── 参考资料/                  格式规范、开题报告、导师修订稿、参照论文等
-└── 存档/                      历史版本压缩包
+data/                分析用数据（湖泊水质面板、趋势/聚类/模型比较结果等）
+chapters/            论文章节 LaTeX 源文件（chap01/chap02/ack/appendix01）
+figs/                论文插图（PNG，共 84 张）
+figures/             校徽矢量图
+code/plotting/       论文插图生成代码（出图脚本，保留）
+ref/                 参考文献 BibTeX（refs.bib）
+deliverables/        与 AI 协作产出的成果（审阅意见、修复记录、格式核对、讲稿、开题报告等）
+参考资料/、引用文献/  写作参考与引用的文献 PDF/Word
+inputs/              开题报告素材与文献 PDF（原 PPT 处理脚本已清理）
+存档/                旧版备份
+working files/       开题报告配图与 Pages 工作稿
+
+main.tex             论文主文件（LaTeX）
+main.pdf             论文 LaTeX 版 PDF
+main_第二章返修稿.pdf  第二章返修稿 PDF
+第二章.docx         第二章 Word 版终稿（按地大格式规范排版）
+cugthesis*.cls/.sty/.cfg/.bst  论文模板文件（编译 main.tex 所需）
 ```
 
-## 重新编译 PDF
+## 编译 LaTeX 版
 
 ```bash
-xelatex -interaction=nonstopmode main.tex
-xelatex -interaction=nonstopmode main.tex
+xelatex main.tex
+bibtex main
+xelatex main.tex
+xelatex main.tex
 ```
 
-## 重新生成 Word（第二章.docx）
+## 说明（2026-12 清理）
 
-```bash
-mkdir -p build
-latexpand main_conv.tex > build/flat.tex
-python code/pipeline/preprocess.py
-pandoc build/flat_pandoc.tex -o build/ms_draft.docx --toc --toc-depth=3 \
-  --number-sections --citeproc --csl=code/pipeline/gbt7714.csl --bibliography=ref/refs.bib
-code/pipeline/venv/Scripts/python.exe code/pipeline/postprocess.py
-code/pipeline/venv/Scripts/python.exe code/pipeline/postprocess2.py
-cp build/ms_final.docx build/ms_finalB.docx
-pwsh -NoProfile -File code/pipeline/word_finalize2.ps1
-```
+按作者要求，已删除所有**流程性文件**：Word 转换流水线（原 `code/pipeline/`，含 preprocess/postprocess/cug_format/word_finalize 等脚本及虚拟环境）、生成讲稿/PPT 的脚本（原 `scripts/`）、构建中间产物（原 `build/`、`tmp/`、`work/`）以及 LaTeX 编译中间文件。**论文插图生成代码（`code/plotting/`）保留**。
 
-`build/` 为临时目录，可随时删除，流水线会自动重建其中的中间文件。
-出图脚本运行环境：`C:\ProgramData\anaconda3\envs\benchmark\python.exe`。
+数据、论文章节、图片、文献、AI 协作成果（`deliverables/`）及最终文档（`main.pdf`、`第二章.docx`）均保留。若需重新生成 Word 版，可从 git 历史恢复原流水线脚本。
