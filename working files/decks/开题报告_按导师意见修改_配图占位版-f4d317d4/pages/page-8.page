@@ -1,0 +1,161 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 然而，现有湖泊水质研究仍主要集中于单一湖泊或局部区域尺度。同时，不同模型在湖泊水质趋势分析、动态变化识别及未来预测中的适用性差异尚缺乏统一比较研究。本页仅将原文拆分为研究尺度和模型比较两个方面，不补充其他研究不足。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  01 研究背景</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">现有研究：尺度有限，缺乏统一比较</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">08 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: research-gap-lead
+    elementType: text
+    bounds: [56, 126, 848, 62]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">已有研究多聚焦单一湖泊或局部区域，全国尺度多湖泊统一比较仍不足；不同模型在趋势分析、动态识别与预测中的适用性差异也有待系统评估（Gilarranz et al., 2022; Yin et al., 2024; Ma et al., 2020）。</p>
+      wrap: true
+      fontSize: 15
+      style: $text17
+  - elementId: gap-divider
+    elementType: line
+    bounds: [480, 216, 1, 224]
+    viewBox:
+      - 1
+      - 1
+    points: 0.5,0 0.5,1
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: gap-label-0
+    elementType: text
+    bounds: [56, 222, 360, 28]
+    content:
+      text: |-
+        <p>研究尺度</p>
+      wrap: false
+      style: $text2
+  - elementId: gap-main-0
+    elementType: text
+    bounds: [56, 268, 370, 72]
+    content:
+      text: |-
+        <p style="line-height: 1.45;">单一湖泊
+        或局部区域尺度</p>
+      wrap: true
+      style: $text18
+  - elementId: gap-label-1
+    elementType: text
+    bounds: [526, 222, 360, 28]
+    content:
+      text: |-
+        <p>模型比较</p>
+      wrap: false
+      style: $text2
+  - elementId: gap-main-1
+    elementType: text
+    bounds: [526, 268, 378, 72]
+    content:
+      text: |-
+        <p style="line-height: 1.45;">趋势分析 · 动态变化识别
+        未来预测</p>
+      wrap: true
+      style: $text18
+  - elementId: gap-rule-0
+    elementType: line
+    bounds: [56, 362, 370, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: gap-rule-1
+    elementType: line
+    bounds: [526, 362, 378, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: gap-result
+    elementType: text
+    bounds: [56, 400, 848, 64]
+    content:
+      text: |-
+        <p style="text-align: center;">研究缺口：统一数据、统一任务与统一评价下的多模型比较仍然不足。</p>
+      wrap: true
+      align:
+        - center
+        - middle
+      style: $text2

@@ -1,0 +1,354 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 湖泊是维持区域生态安全与水资源供给的重要生态系统，其水质状况直接关系到饮用水安全、流域生态稳定及社会经济可持续发展。近年来，受气候变化、城市扩张及流域人类活动增强等多重因素影响，全国部分湖泊呈现富营养化加剧、溶解氧下降及藻华频发等问题。湖泊水质变化过程具有显著的非线性、时变性与空间异质性特征，不同湖泊之间在水质演变方向、变化速率及动态波动特征方面存在明显差异。因此，需要从长时序监测数据中识别湖泊水质演变规律，并实现未来变化趋势的有效预测。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  04 研究方法</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">实验数据概况：372 个湖泊 × 96 个月 × 4 项指标</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">16 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: 文本框 27
+    elementType: text
+    bounds: [56, 119, 848, 21.8]
+    content:
+      text: |-
+        <p>全国多湖泊连续逐月监测为统一趋势分析、动态建模与预测比较提供数据基础。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text20
+  - elementId: 矩形 28
+    elementType: shape
+    bounds: [56, 165, 182, 68]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F3F6F8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 文本框 29
+    elementType: text
+    bounds: [68, 174, 158, 21.8]
+    content:
+      text: |-
+        <p style="text-align: right;">372</p>
+      wrap: true
+      align:
+        - right
+        - top
+      style: $text21
+  - elementId: 文本框 30
+    elementType: text
+    bounds: [68, 207, 158, 21.8]
+    content:
+      text: |-
+        <p style="text-align: right;">代表性湖泊</p>
+      wrap: true
+      align:
+        - right
+        - top
+      style: $text22
+  - elementId: 矩形 31
+    elementType: shape
+    bounds: [278, 165, 182, 68]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F3F6F8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 文本框 32
+    elementType: text
+    bounds: [290, 174, 158, 21.8]
+    content:
+      text: |-
+        <p style="text-align: right;">96</p>
+      wrap: true
+      align:
+        - right
+        - top
+      style: $text21
+  - elementId: 文本框 33
+    elementType: text
+    bounds: [290, 207, 158, 21.8]
+    content:
+      text: |-
+        <p style="text-align: right;">连续逐月观测</p>
+      wrap: true
+      align:
+        - right
+        - top
+      style: $text22
+  - elementId: 矩形 34
+    elementType: shape
+    bounds: [500, 165, 182, 68]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F3F6F8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 文本框 35
+    elementType: text
+    bounds: [512, 174, 158, 21.8]
+    content:
+      text: |-
+        <p style="text-align: right;">8 年</p>
+      wrap: true
+      align:
+        - right
+        - top
+      style: $text21
+  - elementId: 文本框 36
+    elementType: text
+    bounds: [512, 207, 158, 21.8]
+    content:
+      text: |-
+        <p style="text-align: right;">时间跨度</p>
+      wrap: true
+      align:
+        - right
+        - top
+      style: $text22
+  - elementId: 矩形 37
+    elementType: shape
+    bounds: [722, 165, 182, 68]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F3F6F8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 文本框 38
+    elementType: text
+    bounds: [734, 174, 158, 21.8]
+    content:
+      text: |-
+        <p style="text-align: right;">4 项</p>
+      wrap: true
+      align:
+        - right
+        - top
+      style: $text21
+  - elementId: 文本框 39
+    elementType: text
+    bounds: [734, 207, 158, 21.8]
+    content:
+      text: |-
+        <p style="text-align: right;">核心水质指标</p>
+      wrap: true
+      align:
+        - right
+        - top
+      style: $text22
+  - elementId: lake-site-map
+    elementType: image
+    bounds: [56, 247, 440, 230]
+    src: media/lake_site_map.png
+    fit:
+      mode: contain
+  - elementId: 文本框 43
+    elementType: text
+    bounds: [522, 255, 382, 21.8]
+    content:
+      text: |-
+        <p>四项核心指标</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text25
+  - elementId: 文本框 44
+    elementType: text
+    bounds: [522, 292, 116, 21.8]
+    content:
+      text: |-
+        <p>WT｜水温</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text26
+  - elementId: 文本框 45
+    elementType: text
+    bounds: [642, 292, 262, 21.8]
+    content:
+      text: |-
+        <p>反映热力条件与季节变化</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text15
+  - elementId: 直接连接符 46
+    elementType: shape
+    bounds: [522, 325, 382, 1]
+    shapeName: straightConnector1
+    border:
+      style: solid
+      width: 0.7
+      color: "#D7E0E7"
+  - elementId: 文本框 47
+    elementType: text
+    bounds: [522, 334, 116, 21.8]
+    content:
+      text: |-
+        <p>DO｜溶解氧</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text26
+  - elementId: 文本框 48
+    elementType: text
+    bounds: [642, 334, 262, 21.8]
+    content:
+      text: |-
+        <p>表征水体含氧状态与缺氧风险</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text15
+  - elementId: 直接连接符 49
+    elementType: shape
+    bounds: [522, 367, 382, 1]
+    shapeName: straightConnector1
+    border:
+      style: solid
+      width: 0.7
+      color: "#D7E0E7"
+  - elementId: 文本框 50
+    elementType: text
+    bounds: [522, 376, 116, 21.8]
+    content:
+      text: |-
+        <p>TN｜总氮</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text26
+  - elementId: 文本框 51
+    elementType: text
+    bounds: [642, 376, 262, 21.8]
+    content:
+      text: |-
+        <p>表征氮营养盐负荷</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text15
+  - elementId: 直接连接符 52
+    elementType: shape
+    bounds: [522, 409, 382, 1]
+    shapeName: straightConnector1
+    border:
+      style: solid
+      width: 0.7
+      color: "#D7E0E7"
+  - elementId: 文本框 53
+    elementType: text
+    bounds: [522, 418, 116, 21.8]
+    content:
+      text: |-
+        <p>TP｜总磷</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text26
+  - elementId: 文本框 54
+    elementType: text
+    bounds: [642, 418, 262, 21.8]
+    content:
+      text: |-
+        <p>表征磷营养盐负荷</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text15
+  - elementId: 文本框 55
+    elementType: text
+    bounds: [522, 457, 382, 21.8]
+    content:
+      text: |-
+        <p>监测时段：2016.01—2023.12（96 个月）</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text13

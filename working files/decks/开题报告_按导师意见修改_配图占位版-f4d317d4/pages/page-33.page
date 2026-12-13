@@ -1,0 +1,241 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 湖泊是维持区域生态安全与水资源供给的重要生态系统，其水质状况直接关系到饮用水安全、流域生态稳定及社会经济可持续发展。近年来，受气候变化、城市扩张及流域人类活动增强等多重因素影响，全国部分湖泊呈现富营养化加剧、溶解氧下降及藻华频发等问题。湖泊水质变化过程具有显著的非线性、时变性与空间异质性特征，不同湖泊之间在水质演变方向、变化速率及动态波动特征方面存在明显差异。因此，需要从长时序监测数据中识别湖泊水质演变规律，并实现未来变化趋势的有效预测。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  05 研究进展</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">研究进展（5/5）：阶段性小结与后续衔接</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">33 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: 文本框 27
+    elementType: text
+    bounds: [56, 119, 848, 21.8]
+    content:
+      text: |-
+        <p>现阶段已完成“数据—方法—结果—初稿”的基础闭环，为后续模型比较与集成预测奠定基础。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text20
+  - elementId: 矩形 28
+    elementType: shape
+    bounds: [56, 170, 264, 148]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#EAF4FA"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 矩形 29
+    elementType: shape
+    bounds: [56, 170, 5, 148]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0879B8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#0879B8"
+  - elementId: 文本框 30
+    elementType: text
+    bounds: [74, 184, 232, 21.8]
+    content:
+      text: |-
+        <p>数据基础</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text25
+  - elementId: 文本框 31
+    elementType: text
+    bounds: [74, 218, 232, 21.8]
+    content:
+      text: |-
+        <p>已获得 372 个湖泊 8 年逐月数据，涵盖 WT、DO、TN、TP 四项指标。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text31
+  - elementId: 矩形 32
+    elementType: shape
+    bounds: [348, 170, 264, 148]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#EAF5F2"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 矩形 33
+    elementType: shape
+    bounds: [348, 170, 5, 148]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#2D8C88"
+    border:
+      style: solid
+      width: 0.8
+      color: "#2D8C88"
+  - elementId: 文本框 34
+    elementType: text
+    bounds: [366, 184, 232, 21.8]
+    content:
+      text: |-
+        <p>方法与结果</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text25
+  - elementId: 文本框 35
+    elementType: text
+    bounds: [366, 218, 232, 21.8]
+    content:
+      text: |-
+        <p>趋势时空分析程序运行完成，已获得趋势分析结果数据。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text31
+  - elementId: 矩形 36
+    elementType: shape
+    bounds: [640, 170, 264, 148]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F7F2E8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 矩形 37
+    elementType: shape
+    bounds: [640, 170, 5, 148]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#B9975B"
+    border:
+      style: solid
+      width: 0.8
+      color: "#B9975B"
+  - elementId: 文本框 38
+    elementType: text
+    bounds: [658, 184, 232, 21.8]
+    content:
+      text: |-
+        <p>论文材料</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text25
+  - elementId: 文本框 39
+    elementType: text
+    bounds: [658, 218, 232, 21.8]
+    content:
+      text: |-
+        <p>趋势时空分析部分初稿已完成，核心方法已调研并初步实现。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text31
+  - elementId: 文本框 40
+    elementType: text
+    bounds: [56, 351, 848, 21.8]
+    content:
+      text: |-
+        <p style="text-align: right;">趋势特征与湖泊类型  →  速率波动分析  →  多模型比较与 Stacking 集成</p>
+      color: "#163A5F"
+      fontSize: 16
+      bold: true
+      fontFamily: 微软雅黑, 微软雅黑
+      wrap: true
+      align:
+        - right
+        - top
+  - elementId: 文本框 41
+    elementType: text
+    bounds: [120, 403, 720, 21.8]
+    content:
+      text: |-
+        <p style="text-align: right;">后续工作沿用统一数据与评价口径，重点完成速率特征构建、深度模型比较及预测结果解释。</p>
+      color: "#5C6B78"
+      fontSize: 13
+      fontFamily: 微软雅黑, 微软雅黑
+      wrap: true
+      align:
+        - right
+        - top

@@ -1,0 +1,2453 @@
+
+
+===== Best - 2019 - Anthropogenic stresses on the world’s big rivers.pdf =====
+[页数：15]
+
+--- PDF 第 1 页 ---
+Review AR ticle
+https:/ / doi.org/10.1038/s41561-018-0262-x
+Departments of Geology, Geography and Geographic Information Science, Mechanical Science and Engineering and Ven T e Chow Hydrosystems 
+Laboratory, University of Illinois at Urbana-Champaign, Urbana, IL, USA. e-mail: jimbest@illinois.edu
+T
+he world’s great rivers have been foci for the origin and 
+growth of human culture1–5, support huge populations6 (Fig. 1;  
+Supplementary Table 1) and constitute some of the most 
+diverse ecosystems on the surface of the globe 7,8. These big riv -
+ers (Fig. 1, see definition; Supplementary Information) are largely 
+transboundary
+9,10, and can help promote both regional collabora -
+tions and conflicts11–17. Standing on the riverbanks at the mouth of 
+a big river gives a sense of spatial connections — in the water, sedi -
+ment, ecology and cultures that the river unites — as well as tempo -
+ral corridors into the evolution of the landscape, linked ecosystems 
+and human civilization. The world’s big rivers hold huge societal 
+importance in the benefits they bring through food production, 
+hydropower generation and providing trade routes. For instance, 
+hydropower provides 16% of the world’s total electricity and 70% 
+of renewable electricity
+18. In addition, the annual use of freshwater 
+from surface and ground waters of the world’s artificial reservoirs, 
+for the purposes of hydropower generation, irrigation, industrial 
+and domestic water supply, flood protection, fishing and recreation, 
+is valued at US$265 ×  10
+9 per year19. The economic importance of 
+big rivers is shown by evaluation of economic dependence and risk 
+for transboundary rivers
+9 as a function of urban and agricultural 
+(irrigation) activity (Supplementary Table 1). Such analysis shows 
+that 15 (Congo, Nile, La Plata, Niger, Volga, Zambezi, Ganges-
+Brahmaputra, Orinoco, Tigris, Indus, Danube, Mekong, Ganges, 
+Irrawaddy and Rhine) of the 24 transboundary river basins consid
+-
+ered herein have a very high or high economic dependence on these 
+waterways, with the Amazon and Mississippi rivers possessing a 
+moderate dependence
+9. However, population growth, and the rising 
+demand for water, power, food and land, have generated increas -
+ing stresses on the world’s great waterways9,17, and we have reached 
+a time when the integrity of many of the world’s largest rivers is 
+being irrevocably threatened by a combination of anthropogenic 
+stressors
+20–23. At the downstream termination of many big rivers, 
+the world’s great deltas are home to 500 million people 1,24, but are 
+threatened by relative sea-level rise, due to a combination of ris -
+ing sea level, land subsidence through groundwater abstraction and 
+upstream water and sediment starvation1,24.
+The large-scale controls on the location, morphology and eco -
+systems of big rivers centre around their plate tectonic setting and 
+relationship to topographic gradients, geology, controlling climatic 
+factors and the influence of relative sea level
+25,26. Some researchers 
+have proposed that big rivers possess distinctly different character-
+istics from smaller channels27, and perhaps adopt an anabranching 
+channel pattern that is the end-member adjustment for large fluvial 
+systems
+28. Such large channels also display considerable complexity 
+in their planform and floodplain-channel connectivity 29. The mor-
+phology of, and sediment flux from, the world’s great rivers have 
+changed radically over periods of thousands to millions of years, 
+with the sea-level minimum at the Last Glacial Maximum having 
+extended channel networks, especially in Southeast Asia
+30. Such 
+long-term changes have also had an indelible imprint on biologi -
+cal evolution, creating a direct link between species differentiation 
+and large river basin development31–33. On a shorter timescale, river 
+channel migration has been shown to be responsive to the imposed 
+water discharge and sediment flux
+34. For example, the 1950 Assam 
+earthquake introduced c. 45 ×  109 m3 of sediment into the Jamuna–
+Padma–Meghna river system35. This sediment pulse has been argued 
+to have created a wave of bed-load material, with a celerity between 
+16 and 32 km yr
+−1, which caused channel widening, and associated 
+societal and engineering pressures, over the succeeding 50 years 35. 
+However, anthropogenic change is enforcing more rapid, and more 
+long-lasting, radical changes on the world’s great freshwater corri
+-
+dors. This paper provides a review of aspects of the world’s big riv-
+ers (see Fig. 1 and Supplementary Table 1 for details of the world’s 
+32 largest rivers) and details the principal anthropogenic stressors. 
+This synthesis reveals that unless concerted and truly multidisci
+-
+plinary and intergovernmental efforts are forwarded rapidly, several 
+of these river basins will suffer immense change within decades and 
+from which there will be no recovery.
+Damming
+The last two decades have witnessed a resurgence in the plans for, 
+and construction of, new hydroelectric power schemes and ‘mega
+-
+dams’36–38 (Fig. 1; Supplementary Table 1; megadams are those with 
+a height > 15 m (ref. 37); dams depicted in Fig. 1 have a maximum 
+design capacity of 1 MW or greater38), with the worldwide installed 
+GW hydropower capacity having increased 55% from 2000 to 
+2015 (ref. 
+39). Such growth has been fostered by energy demands to  
+Anthropogenic stresses on the world’s big rivers
+Jim Best
+The world’s big rivers and their floodplains were central to development of civilization and are now home to c. 2.7 billion peo-
+ple. They are economically vital whilst also constituting some of the most diverse habitats on Earth. However, a number of 
+anthropogenic stressors, including large-scale damming, hydrological change, pollution, introduction of non-native species and 
+sediment mining, challenge their integrity and future, as never before. The rapidity and extent of such change is so great that 
+large-scale, and potentially irreparable, transformations may ensue in periods of years to decades, with ecosystem collapse 
+being possible in some big rivers. Prioritizing the fate of the world’s great river corridors on an international political stage is 
+imperative. Future sustainable management, and establishment of environmental flow requirements for the world’s big riv -
+ers, must be supported through co-ordinated international funding, and trans-continental political agreement to monitor these 
+rivers, finance their continual upkeep and help ameliorate increasing anthropogenic pressures. T o have any effect, all of these 
+must be set within an inclusive governance framework across scales, organizations and local populace.
+NAture GeoscieNce | www.nature.com/ naturegeoscience
+--- PDF 第 2 页 ---
+Review AR ticle NaTurE GEosciENcE
+0 5,000
+km
+30
+29
+15
+14
+28
+27
+26
+25
+24
+23
+22
+21
+20
+19
+18
+17
+16
+31
+32
+12
+11
+13
+3
+4
+2
+1
+5
+6
+7 8
+10
+9
+30 Salween
+Irrawadday
+Magdalena
+Rhine
+29
+31
+32
+Brahmaputra
+Columbia
+São Francisco
+Zhujiang (Pearl)
+25
+26
+27
+28
+Yukon
+Danube
+Huang He (Yellow)
+Mekong
+21
+22
+24
+23
+Ganges
+Indus
+Tigris-Euphrates
+Orinoco
+17
+20
+19
+18
+Murray–Darling
+Zambezi
+Volga
+St. Lawrence
+15
+14
+13
+16Mackenzie
+Changjiang (Yangtze)
+Amur
+Niger
+12
+11
+10
+9Nile
+Paraná (La Plata)
+Yenisey
+Lena
+5
+6
+7
+8
+Amazon
+Congo
+Mississippi
+Ob-Irsytch
+3
+4
+2
+1
+No data
+/uni226410
+11–25
+26–100
+>100
+Planned/under
+construction dams
+0°
+10° N
+10° W
+10° S
+10° E
+0°
+109
+108
+107
+106
+109
+1010
+108
+107
+106
+105
+106
+105
+104
+103
+102
+106
+105
+104
+103
+102
+101
+104
+103
+102
+101
+100
+104
+103
+102
+101
+10–1
+100
+Population
+20 3022 24 26 28 32
+12
+14 16 1842 6
+8
+10
+21
+2523 27 29 311511 13 17 1931 5 7 9
+Mean and max. discharge
+Mean discharge No dataMax. discharge
+20 3022 24 26 28 3212 14 16 1842 6 8 10 21 2523 27 29 311511 13 17 1931 5 7 9
+Flood recurrence interval
+20 3022 24 2 28 3212 14 16 1842 6 8 10 21 2523 27 29 311511 13 17 1931 5 7 9
+1242 6 8 10 11
+13
+20 3022 24 26 28 3214 16 18 21 2523 27 29 3115 17 1931
+5
+7 9
+Plastics load
+No data
+20 3022 24
+26
+28 3212 14 16 1842 6 8 10 21 2523 27 29 311511 13 17 1931 5 7 9
+Population 
+Flow discharge
+(m3 s–1)
+Recurrence of
+C20th 1:100 yr
+ﬂood by end
+of C21st (yrs)
+Sediment ﬂux
+(tonnes yr–1)
+Total plastics load
+(tonnes yr–1)
+Number of
+ﬁsh species
+Fish species
+Fish species Endemic fish species No data
+20 3022 24 26 28 3212 14 16 1842 6 8 10 21 2523 27 29 311511 13 17 1931 5 7 9
+Sediment flux
+Fig. 1 | Map of the world’s 32 largest rivers, listed in order of drainage basin area, and their principal tributaries. The colour shading for each river basin 
+shows the number of planned or under construction dams38. Histograms display summary data for human population, mean annual and historic maximum 
+water discharge, predicted recurrence of the twentieth century 1:100-year flood by the end of twenty-first century (values > 100 years shaded in grey), 
+mean annual sediment flux and plastics load, and the total number of fish and endemic fish species for each river basin. Map projection is Winkel tripel. 
+Data and data sources, together with additional data on these rivers (refs. 
+243–263), are given in Supplementary T able 1. ‘Big’ is defined herein as those rivers 
+with a basin area greater than 0.164 million km2, a mean annual water discharge in excess of 2,400 m3 s–1 (except for the Murray–Darling River) and a 
+length greater than 1,400 km.
+NAture GeoscieNce | www.nature.com/ naturegeoscience
+--- PDF 第 3 页 ---
+Review AR ticleNaTurE GEosciENcE
+support population and sustain industrial and urban growth, and a 
+contention that as a power source hydropower may reduce carbon 
+emissions. At present, only c. 22% of the world’s technically feasible 
+hydropower is being harnessed
+38. Large dams may also be multipur-
+pose, and not exclusively for energy generation, with uses in irriga-
+tion, flood control and provision of drinking water38,39.
+Construction of megadams, located largely on the world’s 
+big rivers 38 (Fig. 1; Supplementary Table 1), also poses consid -
+erable risks, such as ecosystem fragmentation 39,40 (see section 
+‘Fragmentation’), habitat changes, hydrologic alteration of the quan-
+tity and timing of river flow, downstream sediment starvation 39–41, 
+downstream changes in water and food security 42,43, relocation of 
+animal and human populations, species extinctions 44 and release 
+of greenhouse gases from decaying vegetation 36,45–47. Existing and 
+potential damming of the Amazon (Box 1, see figure) and Mekong 
+(Supplementary Fig. 1) rivers provides an indication of such large-
+scale environmental threats.
+The hydrological, morphological and ecological impact of large 
+dams can be dramatic, as exemplified by the Huang He (Y ellow) 
+River, China — a river that pre-impoundment had the highest total 
+sediment flux of any river on Earth (Fig. 2; Supplementary Table 1). 
+Such ‘hyperconcentrations’ of fine sediment were probably a product 
+Box 1 | t he Amazon river: just dammed or doomed?
+In the world’s largest river basin, recent work 235 has stressed 
+the enormous potential impact of damming, and highlighted 
+how individual tributary basins must be assessed to reveal the 
+full impact of hydropower construction. The potential effects 
+of damming may be felt in reductions in downstream sediment 
+and nutrient supply, changes to the annual flood pulse and fish 
+yields, reservoir siltation, the emission of greenhouse gases and 
+mercury contamination
+236. Latrubesse et al. 235 advocate use of a 
+Dam Environmental Vulnerability Index (DEVI) as a method 
+for assessing the likely impacts of damming, which combines  
+measures of basin integrity due to land use changes, fluvial  
+dynamics driven by sediment transport changes, and impacts 
+due to dam construction. These results highlight the extreme 
+ 
+fragility of the Amazon Basin, and especially the Madeira,  
+Tapajos, Ucayali and Maranon sub-basins that face immense 
+potential changes. This work
+235 stresses how an integrated  
+management approach, involving governmental agencies, the 
+power sector, scientific research and the user community, is a 
+prerequisite to foster a sustainable future for this most diverse 
+riverine ecosystem.
+1,000+
+30–1,000
+0–30 (MW)
+Planned
+Existing and under
+construction
+Fish species
+Dams
+Ta
+Uc
+Mn
+Md
+Ne
+Xi
+Pu
+Ca
+Ju
+Tr
+Jv
+Pt
+Jt
+Np
+Jr
+Ua
+aP Cu
+Ma
+665
+525
+337
+813
+1,304
+581
+700
+719
+423
+80–100
+60–80
+40–60
+20–40
+0–20 
+DEVI
+N0 500 km
+DeVi235 for sub-basins within the Amazon basin, with higher DeVi values indicating a greater risk. Dots indicate location and MW size of existing 
+and proposed dams. Andean foreland rivers: Mn, Marañon; Uc, Ucayali; Np, Napo; Pt, Putumayo; Ca, Caqueta-Japura. Cratonic rivers: Jr, Jari; Pa, Paru; 
+Cu, Curuapenema; Ma, Maricurua; T a, T apajós; Xi, Xingu (see Supplemetary Fig. 2 for images illustrating the effects of construction of the Belo Monte 
+Dam); T r, T rombetas; Ne, Negro; Ua, Uatumã. Mixed-terrain river: Md, Madeira. Lowland rivers: Ju, Juruá; Pu, Purús; Jt, Jutaí; Jv, Javari. Number of fish 
+species in Amazon sub-basins taken from ref. 
+237.
+NAture GeoscieNce | www.nature.com/ naturegeoscience
+
+===== Creed 等 - 2017 - Enhancing protection for vulnerable waters.pdf =====
+[页数：7]
+
+--- PDF 第 1 页 ---
+NATURE GEOSCIENCE | ADVANCE ONLINE PUBLICATION | www.nature.com/ naturegeoscience 1
+PERSPECTIVE
+PUBLISHED ONLINE: 2 OCTOBER 2017 | DOI: 10.1038/NGEO3041
+V
+ulnerable waters are defined as wetlands outside of flood -
+plains and as ephemeral, intermittent and seasonally flowing 
+streams. These waters are frequently unmapped and poorly 
+protected, and are hence susceptible to degradation or destruction. 
+In the US, the Clean Water Act (CW A) has been the main federal 
+tool for protecting vulnerable waters. However, there have been 
+longstanding cases and controversies about which vulnerable waters 
+are protected under the CW A, as evidenced by the 2001 SW ANCC 
+(Solid Waste Agency of Northern Cook County) and 2006 Rapanos 
+US Supreme Court decisions (for a brief overview of US legislative 
+and judicial history affecting CW A scope, including protection of 
+vulnerable waters, see Supplementary Section 1). The 2015 issu -
+ance of the Clean Water Rule (CWR) was intended to address this 
+uncertainty and clarify which waterbodies were subject to regula -
+tion under the CW A. However, the CWR was challenged and then 
+stayed by US federal courts. Subsequently, the new administration 
+Enhancing protection for vulnerable waters
+Irena F. Creed1*†, Charles R. Lane2, Jacqueline N. Serran3, Laurie C. Alexander4, Nandita B. Basu5, 
+Aram J. K. Calhoun6, Jay R. Christensen7, Matthew J. Cohen8, Christopher Craft9, Ellen D’ Amico10, 
+Edward DeKeyser11, Laurie Fowler12, Heather E. Golden13, James W. Jawitz14, Peter Kalla15, 
+L. Katherine Kirkman16, Megan Lang17, Scott G. Leibowitz18, David B. Lewis19, John Marton20, 
+Daniel L. McLaughlin21, Hadas Raanan-Kiperwas22, Mark C. Rains23, Kai C. Rains24 and Lora Smith25
+Governments worldwide do not adequately protect their limited freshwater systems and therefore place freshwater functions 
+and attendant ecosystem services at risk. The best available scientific evidence compels enhanced protections for freshwater 
+systems, especially for impermanent streams and wetlands outside of floodplains that are particularly vulnerable to alteration 
+or destruction. New approaches to freshwater sustainability — implemented through scientifically informed adaptive manage -
+ment — are required to protect freshwater systems through periods of changing societal needs. One such approach introduced 
+in the US in 2015 is the Clean Water Rule, which clarified the jurisdictional scope for federally protected waters. However, 
+within hours of its implementation litigants convinced the US Court of Appeals for the Sixth Circuit to stay the rule, and the 
+subsequently elected administration has now placed it under review for potential revision or rescission. Regardless of its out -
+come at the federal level, policy and management discussions initiated by the propagation of this rare rulemaking event have 
+potential far-reaching implications at all levels of government across the US and worldwide. At this timely juncture, we provide 
+a scientific rationale and three policy options for all levels of government to meaningfully enhance protection of these vulner -
+able waters. A fourth option, a ‘do-nothing’ approach, is wholly inconsistent with the well-established scientific evidence of the 
+importance of these vulnerable waters.
+issued an executive order on 28 February 2017, for the CWR to be 
+reviewed and either rescinded or revised. Thus, for the time being, 
+the question of which vulnerable waters are subject to regulation 
+under the CW A is still not resolved and may continue to be in flux 
+for some time. Given this continuing uncertainty in US federal 
+protection, now is a prudent time to consider protection options 
+that other management bodies (for example, state and local regula-
+tory agencies) could implement to protect vulnerable waters and, 
+critically, the myriad functions that they provide.
+Significance, extent and value of vulnerable waters
+Vulnerable waters are important elements of healthy watersheds, 
+providing hydrological, chemical and biological functions integral 
+to sustaining both ecological and human well-being 1–3. As current 
+research suggests, these waters control the partitioning, timing, 
+duration, magnitude and frequency of surface and subsurface flows 
+1Department of Biology, Western University, London, ON N6A 5B7, Canada. 2US Environmental Protection Agency (US EPA) Office of Research and 
+Development, National Exposure Research Laboratory, Cincinnati, Ohio 45268, USA. 3Department of Biology, Western University, London, ON N6A 5B7, 
+Canada. 4US EPA Office of Research and Development, Washington, DC 20460, USA. 5Department of Earth and Environmental Sciences, University of 
+Waterloo, Waterloo, ON N2L 3G1, Canada. 6Department of Wildlife, Fisheries, and Conservation Biology, University of Maine, Orono, Maine 04469, USA. 
+7US EPA Office of Research and Development, National Exposure Research Laboratory, Las Vegas, Nevada 89119, USA. 8School of Forest Resources and 
+Conservation, University of Florida, Gainesville, Florida 32611, USA. 9School of Public and Environmental Affairs, Indiana University, Bloomington, Indiana 
+47405, USA. 10CSS-Dynamac, Cincinnati, Ohio 45268, USA. 11School of Natural Resource Sciences, North Dakota State University, Fargo, North Dakota 
+58102, USA. 12Odum School of Ecology, The University of Georgia, Athens, Georgia 30602, USA. 13US EPA Office of Research and Development, National 
+Exposure Research Laboratory, Cincinnati, Ohio 45268, USA. 14Soil and Water Science Department, University of Florida, Gainesville, Florida 32611, USA. 15US 
+EPA Region 4 Laboratory, Athens, Georgia 30605, USA. 16Joseph W. Jones Ecological Research Center, Newton, Georgia 39870, USA. 17US Fish and Wildlife 
+Service, Falls Church, Virginia 22041, USA. 18US EPA National Health and Environmental Effects Research Laboratory, Western Ecology Division, Corvallis, 
+Oregon 97333, USA. 19Department of Integrative Biology, University of South Florida, T ampa, Florida 33620, USA. 20CDM Smith, Inc., Indianapolis, Indiana 
+46204, USA. 21Department of Forest Resources and Environmental Conservation, Virginia T ech, Blacksburg, Virginia 24061, USA. 22ORISE Fellow, US EPA 
+Office of Wetlands, Oceans, and Watersheds, Washington, DC 20460, USA. 23School of Geosciences, University of South Florida, T ampa, Florida 33620, USA. 
+24School of Geosciences, University of South Florida, T ampa, Florida 33620, USA. 25Joseph W. Jones Ecological Research Center, Newton, Georgia 39870, USA. 
+†Present address: School of Environment and Sustainability, University of Saskatchewan, Saskatoon SK S7N 5C8, Canada. *e-mail: icreed@uwo.ca
+©
+ 
+2017
+ 
+Mac mill an
+ 
+Publishers
+ 
+Li mited,
+ 
+part
+ 
+of
+ 
+Spri nger
+ 
+Nature.
+ 
+All
+ 
+ri ghts
+ 
+reserved.
+--- PDF 第 2 页 ---
+2 NATURE GEOSCIENCE | ADVANCE ONLINE PUBLICATION | www.nature.com/ naturegeoscience
+PERSPECTIVE
+NATURE GEOSCIENCE  DOI: 10.1038/NGEO3041
+throughout watersheds4–6. These waters are often the first landscape 
+features to interact with terrestrial solute and particle fluxes 7, and 
+support significantly enhanced physical, chemical and biological 
+reactivity8. Vulnerable waters facilitate longer water residence times 
+within watersheds and their drainage networks 9 and thus enable 
+reduction in sediment and nutrient loads and elevate dissolved 
+organic matter loads in exported water 3. Furthermore, vulnerable 
+waters contribute immensely to landscape biodiversity, principally 
+because they offer unique hydrological regimes required by count -
+less species for significant life stages 10–13. Clear and unambiguous 
+protection is required to ensure vulnerable waters continue to 
+support these important watershed functions14.
+Vulnerable waters are extensive in number and area. For exam -
+ple, in the US, 16% of freshwater wetland area and up to 60% of 
+stream length may be considered vulnerable waters 15,16. However, 
+inventories of wetland and stream abundance typically under -
+represent them. These waters are small or intermittently flooded, 
+and thus often poorly detected using traditional mapping tech -
+niques (for example, visual interpretation of aerial photography), 
+or mapping protocols that impose a targeted mapping unit greater 
+than the size of these waters. Regional inventories implemented with 
+more rigorous mapping methods and advanced source data suggest 
+that vulnerable waters dominate both the total stream length, and 
+the number of wetlands and lakes within watersheds 17,18. Despite 
+technological advancements that have resulted in such improved 
+detection at local and regional scales, these methods have not been 
+applied nationally and most countries lack inventories of vulnerable 
+waters. This illustrates an urgent technical need — for if govern -
+ments and stakeholders do not map vulnerable waters, they will not 
+be able to effectively manage them.
+Vulnerable waters are economically valuable (Box 1). An estimate 
+for the conterminous US of ecosystem services provided by headwa-
+ter streams, including water supply, water purification (for example, 
+via nitrogen transformation and phosphorus sequestration), and 
+climate regulation (for example, via carbon sequestration), indicates 
+an average annual economic value of $14,400 ha –1 yr–1 (2015 USD, 
+here and throughout) 19. This value represents an average of 
+$5.40 million km–1
+ yr–1 and a total of $15.7 trillion yr–1 in ecosystem 
+services for the estimated 2.90 million km of vulnerable streams in 
+the conterminous US and Hawai‘i20. Similarly, an estimate of ecosys-
+tem services from wetlands outside of the floodplain — including 
+water supply, water purification, flood control and recreation — is 
+$102,000  ha –1
+ yr–1 (ref. 21), yielding an economic value totalling 
+$673 billion yr–1 for the estimated 6.59 million hectares of wetlands 
+outside of floodplains in the conterminous US 16. Indeed, a global 
+meta-analysis suggests ecosystem services per unit area are highest 
+from the smallest wetlands 22 (Supplementary Section 2). However, 
+the monetized ecosystem service values from vulnerable waters are 
+rarely, if ever, incorporated into the economy.
+It follows, then, that in comparison to other water bodies, vul -
+nerable waters and their functions have been disproportionately 
+degraded or destroyed in response to a variety of human activi -
+ties23,24. Those waters that remain are increasingly at risk from 
+the cumulative effects of changing climate, land use (for example, 
+urban expansion, agricultural intensification, mining), invasive 
+species and large-scale water withdrawal 25. Warmer temperatures 
+and altered precipitation resulting from global climate change — 
+together with increasing commodity prices incentivizing farming 
+on agriculturally marginal lands — are likely to accelerate wetland 
+loss26. These global pressures underscore the urgent need for com -
+prehensive scientific-evidence-based guidance on where, when and 
+how to protect vulnerable waters and their attendant functions.
+Enhancing protection of vulnerable waters
+Scientific evidence supports protecting vulnerable waters. An 
+exhaustive synthesis of the peer-reviewed literature determined that 
+all waters in riparian and floodplain areas are physically, chemically 
+and biologically integrated with their river networks14. The synthesis 
+also recognized that many non-floodplain waters, even when lack -
+ing apparent surface water connections, nevertheless provide physi-
+cal, chemical and biological functions that could markedly affect the 
+integrity of downstream waters. Y et, the continued loss of vulnerable 
+waters suggests a gaping disconnect between frequently stated policy 
+goals to protect water resources and resultant policy outcomes. The 
+level of protection being afforded to vulnerable waters is not sufficient 
+to sustainably maintain their functions and attendant ecosystem ser-
+vices. For example, wetland losses across the globe have continued 
+in recent decades (>30% areal losses since 1970 27; Fig.1), and while 
+estimates do not exist for stream losses, we expect them to be similar 
+given the large-scale human modifications of headwater reaches28–30. 
+Protection policies for vulnerable waters should be grounded in sci-
+entific evidence and therefore include floodplain and non-floodplain 
+waters, though we recognize that protection may in fact vary from 
+preservation (that is, no modifications permitted) to wisely managed 
+protection (that is, conservation or loss followed by mitigation).
+Vulnerable waters include headwater streams and wetlands out-
+side of floodplains.
+Headwater streams. Headwater streams are defined as small, 
+intermittent streams and creeks that carry water from the upper 
+reaches of a watershed downstream.
+Wetlands outside of floodplains. Wetlands outside of flood -
+plains do not have a permanent surface inflow or outflow and are 
+not directly abutting rivers.
+In the US, vulnerable waters provide substantial ecosystem ser -
+vices to society. This valuation of ecosystem services (below) 
+is conservative, as it is based on ecosystem services for which 
+dollar estimates were provided, and is not an exhaustive list (see 
+Supplementary Section 2).
+Box 1 | Definition and valuation of vulnerable waters.
+Valuation of ecosystem services provided by headwater streams and 
+wetlands outside of floodplains in the US. 
+2.90 million kilometres of headwater
+streams provide $15.7 trillion per year
+6.59 million hectares of wetlands outside
+of ﬂoodplains provide $673 billion per year
+©
+ 
+2017
+ 
+Mac mill an
+ 
+Publishers
+ 
+Li mited,
+ 
+part
+ 
+of
+ 
+Spri nger
+ 
+Nature.
+ 
+All
+ 
+ri ghts
+ 
+reserved. ©
+ 
+2017
+ 
+Mac mill an
+ 
+Publishers
+ 
+Li mited,
+ 
+part
+ 
+of
+ 
+Spri nger
+ 
+Nature.
+ 
+All
+ 
+ri ghts
+ 
+reserved.
+--- PDF 第 3 页 ---
+NATURE GEOSCIENCE | ADVANCE ONLINE PUBLICATION | www.nature.com/ naturegeoscience 3
+PERSPECTIVE
+NATURE GEOSCIENCE  DOI: 10.1038/NGEO3041
+In the US, local, state and tribal governments are required at the 
+least to uphold federal environmental laws and regulations. Recent 
+executive action necessitates additional efforts from these govern -
+ments to sustainably maintain functions and services provided by 
+vulnerable waters. We propose three scientific-evidence-based strat-
+egies that local, state and tribal decision-makers may wisely select 
+to ensure long-term protections for, and benefits from, vulnerable 
+waters. These strategies for effective vulnerable-water management 
+were borne of the emergent uncertainty in the US, and are hence 
+more germane to the system of federalism therein. They are, how -
+ever, applicable for decision-makers at all levels of government 
+worldwide. The options range from the most protective of vulnerable 
+waters, which requires the fewest resources for monitoring and adap-
+tively managing, to the least protective of vulnerable water extent 
+that will require the greatest expenditure of resources to ensure the 
+provisioning of societally determined functions and services.
+A protection strategy (Option 1). Option 1 protects all vulner -
+able waters. Scientific evidence suggests that vulnerable waters 
+provide services at local scales and perform important hydro -
+logical, biogeochemical and ecological functions at watershed 
+scales14,31. Although destruction of a single wetland or stream reach 
+is unlikely to be detectable or remarkable at the watershed scale, 
+adopters of Option 1 recognize the limits of scientific evidence in 
+determining loss thresholds that may lead to significant changes in 
+watershed functions32,33. For example, scientists are often unable to 
+parsimoniously and precisely ascribe functional contributions of 
+individual vulnerable waters because of the beguiling complexity 
+and varying scales of controlling processes. There is clear scientific 
+rationale to support this option — maintaining vulnerable waters 
+on the landscape maximizes the sustainable delivery of functions 
+and services far into the future. Furthermore, scientific uncer -
+tainties associated with selection of this option hinge solely on 
+operational definitions and the inventorying of vulnerable waters. 
+Therefore, societal resources required to enact this option — that 
+is, the the time and money required — are quite limited, though 
+we recognize the opportunity costs to individual landowners may 
+be substantial. In the US, some states have already exercised this 
+option (Supplementary Section 4). 
+An effects strategy (Option 2).  Scientific evidence suggests that 
+all waters have a substantive and quantifiable connection to other 
+surface waters3. The cumulative effects of losing vulnerable waters 
+from a watershed are conclusive and remarkable 1,19–22,34. However, 
+governments may decide to forego a simple and effective choice 
+in protecting all waters, and instead protect only those vulnerable 
+waters with demonstrable effects to hydrological, chemical and bio-
+logical integrity of downstream waters. Therefore, Option 2 protects 
+those vulnerable waters with quantifiable effects on downstream 
+waters. The state of the science on available and effective tools to 
+do so (and recommendations for enhancing and integrating these 
+tools in resource management) has been recently reviewed by 
+Golden et al.35. There is great promise for the emergence of practi -
+cal methods to assess hydrological, chemical and biological effects, 
+including geographic information systems36, remote sensing37, mod-
+els38,39 and tracers 40. However, tools to operationalize Option 2 are 
+generally not yet fully available. Consequently, resource-intensive, 
+site- or watershed-specific determinations are probably the current 
+norm for entities adopting Option 2.
+A functions strategy (Option 3). Scientific evidence has estab -
+lished that vulnerable waters provide an emerging suite or portfolio 
+of functions affecting downstream waters 3. As functional proper -
+ties of vulnerable waters are increasingly measured, mapped and 
+modelled across regions, the contributions of individual vulnerable 
+waters to cumulative functions will become increasingly quantifi -
+able at the watershed-scale. Therefore, Option 3 protects a portfolio 
+of hydrological, chemical and biological functions that vulnerable 
+waters provide to downstream waters.
+The enacted Option 3 enhances long-term protection of most 
+(but not all) vulnerable waters. It identifies and prioritizes sets of 
+vulnerable waters for protection above and beyond federally man -
+dated minimum protections for an evidence-based goal of main -
+taining a complete portfolio of functions at the watershed scale. This 
+38%
+62%
+89%
+11%
+65%
+35%
+70%
+30%
+70%
+30%
+82%
+18%
+Figure 1 | Estimated loss of wetland areas in different continents of the world. Estimates of losses in wetland area after 1900 are shown in orange, with 
+remaining wetland area in blue. Human developmental pressures, including urban and agricultural expansion, have resulted in substantive wetland losses 
+across the globe, and climate change has exacerbated wetland loss in some continents. These losses have significant societal consequences, including 
+increased floods, impaired water supplies and loss of biodiversity (data derived from refs 49,50, see Supplementary Section 3).
+©
+ 
+2017
+ 
+Mac mill an
+ 
+Publishers
+ 
+Li mited,
+ 
+part
+ 
+of
+ 
+Spri nger
+ 
+Nature.
+ 
+All
+ 
+ri ghts
+ 
+reserved. ©
+ 
+2017
+ 
+Mac mill an
+ 
+Publishers
+ 
+Li mited,
+ 
+part
+ 
+of
+ 
+Spri nger
+ 
+Nature.
+ 
+All
+ 
+ri ghts
+ 
+reserved.
+
+===== Diamond 等 - 2023 - Hypoxia is common in temperate headwaters and driven by hydrological extremes.pdf =====
+[页数：12]
+
+--- PDF 第 1 页 ---
+Ecological Indicators 147 (2023) 109987
+Available online 10 February 2023
+1470-160X/© 2023 The Author(s). Published by Elsevier Ltd. This is an open access article under the CC BY-NC-ND license ( http://creativecommons.org/licenses/by-
+nc-nd/4.0/).
+Hypoxia is common in temperate headwaters and driven by 
+hydrological extremes 
+Jacob S. Diamond
+a , *
+, Florentina Moatar
+a
+, R ´emi Recoura-Massaquant
+a
+, Arnaud Chaumot
+a
+, 
+Jay Zarnetske
+b
+, Laurent Valette
+a
+, Gilles Pinay
+c 
+a
+RiverLy, INRAE, Centre de Lyon-Grenoble Auvergne-Rh ˆone-Alpes, 69100, France 
+b
+Department of Earth and Environmental Sciences, Michigan State University, East Lansing, MI, USA 
+c
+Environnement, Ville & Soci ´et ´e (EVS UMR5600), Centre National de la Recherche Scientifique (CNRS), Lyon, France   
+ARTICLE INFO  
+Keywords: 
+Drought 
+Hypoxic 
+Drying 
+Storms 
+Rewetting 
+Dissolved oxygen 
+Temperature 
+ABSTRACT  
+Hypoxia, or dissolved oxygen (DO) at low enough levels to impair organisms, is a particularly useful indicator of 
+the health of freshwater ecosystems. However, due to limited sampling in headwater networks, the degree, 
+distribution, and timing of hypoxia events are not known across the vast majority of most river networks. We 
+thus sought to clarify the extent of hypoxia in headwater networks through three years of instrumentation of 78 
+sites across eight temperate, agricultural watersheds. We observed broadly distributed hypoxia, occurring 4 % of 
+the time across 51 of the 78 sites over 20 months. The hypoxia was driven by three mechanisms: storm events, 
+drying, and rewetting, with drying as the most common driver of hypoxia (55 % of all hypoxic event types). 
+Drying induced hypoxia was most severe in smaller streams (Strahler orders ≤ 3), whereas storm events pref -
+erentially induced hypoxia in the larger streams (Strahler orders 3 – 5). A large diversity in DO trajectories to -
+wards hypoxia depended on hydrologic event type, with subsequent expected differences in mortality profiles of 
+a sensitive species. Predictive models showed the most vulnerable sites to hypoxia were small streams with low 
+slope, particularly during hot, low discharge periods. Despite variation among hypoxic events, there was 
+remarkable similarity in the rate of DO drawdown during hypoxia events (ca. 1 mg O
+2 
+L
+ 1 
+d
+ 1
+). This drawdown 
+similarity may be a useful rule-of-thumb for managers, and we hypothesize that it is either a signal of increasing 
+lateral inflow of low DO water or a signal of increasing downstream oxygen demand. Overall, we posit that 
+hypoxia is likely a common feature of most headwater networks that often goes undetected. Headwater hypoxia 
+may become more common under increasingly dry conditions associated with climate and water resource 
+management changes, with important implications for biological communities and biogeochemical processes.   
+1. Introduction 
+Low oxygen concentrations in fresh and salt waters are common and 
+increasing in both spatial and temporal extent around the world 
+( Breitburg et al., 2018; Jenny et al., 2016 ). While mechanisms driving 
+low oxygen concentrations, or hypoxia, are well documented in lakes 
+and coastal areas, it is less well documented or understood in river 
+networks that are often assumed to be oxic. Hypoxia is known to lead to 
+mortality ( Rabalais et al., 2010 and references therein), mobilize 
+chemically reduced contaminants into the water column ( Saup et al., 
+2017 ), and exacerbate greenhouse gas emissions ( Bastviken et al., 
+2004 ). Sparked both by these growing environmental concerns and by a 
+proliferation of rather inexpensive, accurate, and rugged dissolved 
+oxygen sensor technology ( Rode et al., 2016 ), interest is mounting to 
+understand the spatiotemporal distributions of hypoxia in river waters 
+( Dutton et al., 2018; Garvey et al., 2007 ). Yet, of these river systems, 
+headwater stream hypoxia dynamics are still the least understood 
+( Blaszczak et al., 2019; Carter et al., 2021; G ´omez-Gener et al., 2020; 
+Pardo and García, 2016 ). 
+Hypoxia in river systems can arise from a number of interacting 
+processes linked to high levels of respiratory or reductive processes 
+somewhere in the hydrologic network. Broadly speaking, we can define 
+five underlying drivers of hypoxia, each of which is associated with a 
+dominance of respiratory processes in the oxygen budget. In no partic -
+ular order, there are: 1) excess N and P input leading to eutrophication, 
+particularly in lakes/estuaries ( Breitburg et al., 2018; Smith and 
+* Corresponding author at: RiverLy, INRAE, 5 rue de la Doua, Villeurbanne, 69100, France. 
+E-mail address: jacob.diamond@inrae.fr (J.S. Diamond).  
+Contents lists available at ScienceDirect 
+Ecological Indicators 
+journal homep age: www. elsevier.com/ locate/eco lind 
+https://doi.org/10.1016/j.ecolind.2023.109987 
+Received 27 November 2022; Received in revised form 12 January 2023; Accepted 4 February 2023   
+--- PDF 第 2 页 ---
+Ecological Indicators 147 (2023) 109987
+2
+Schindler, 2009 ), 2) point source pollution ( Mallin et al., 2006; 
+McConnell, 1980 ), 3) storms, which can bring in low O
+2 
+groundwater 
+( Carter et al., 2021 ) or oxygen demanding substances ( Dutton et al., 
+2018; Kerr et al., 2013; Whitworth et al., 2012 ), 4) drying ( Pardo and 
+García, 2016; Tramer, 1977 ), and 5) rewetting, which may stimulate 
+microbial activity ( Acu ˜na et al., 2005 ). These varied drivers, in partic -
+ular storms, drying, and rewetting, may have distinct hypoxic signatures 
+that are important for the survival of biota. 
+The low primary productivity relative to respiratory processes 
+( Diamond et al., 2021; Vannote et al., 1980 ) and increased likelihood for 
+drying of headwater streams ( Godsey and Kirchner, 2014 ) suggests their 
+trends towards longer and more frequent hypoxia events. Still, most 
+studies on stream hypoxia focus on humid climate streams and rivers 
+larger than Strahler order 2; less is known regarding the smaller order 
+streams of headwater networks ( Bishop et al., 2008 ) that typically 
+experience greater flow intermittence ( G ´omez-Gener et al., 2020 ). These 
+headwaters are the network capillaries connecting land to the river 
+network and they physically dominate total stream length and benthic 
+area of river networks ( Benstead and Leigh, 2012; Strahler, 1957 ). By 
+not studying this dominant portion of river networks, there may be a 
+large underestimation of the total extent of freshwater hypoxia. 
+Hypoxic episodes may become more common in headwaters under 
+increased climate-driven drought frequency and intensity ( Dai, 2013; 
+Samaniego et al., 2018 ), especially in agricultural areas already expe -
+riencing irrigation-induced water deficits ( Elliott et al., 2014 ). The link 
+between hydrologic extremes and hypoxia further suggests that head -
+waters may exhibit disproportionately more hypoxia than downstream 
+reaches, as they typically have greater hydrologic responses to climate 
+and land use change ( Penn et al., 2016 ). Moreover, small stream drying 
+patterns typically lead to a predictable series of increasingly discon -
+nected aquatic states ( Stanley et al., 1997; Gallart et al. 2012; Godsey 
+and Kirchner, 2014 ) with understudied effects on subsequent hetero -
+geneity in oxygen. Importantly, hypoxia and its spatiotemporal hetero -
+geneity likely plays an important, but as of yet unknown role in 
+community physiological effects and species mortality. 
+We addressed these research gaps by studying the oxygen regimes in 
+Fig. 1. Map of instrumented study sites with points indicating sensor placement and monitoring duration.  
+J.S. Diamond et al.                                                                                                                                                                                                                             
+--- PDF 第 3 页 ---
+Ecological Indicators 147 (2023) 109987
+3
+agricultural headwater rivers to assess the environmental conditions 
+leading to headwater hypoxia, and the subsequent degree of hypoxia 
+throughout the networks. We hypothesized that hypoxic events would 
+arise under drying, storm, and rewetting conditions, but that hypoxia 
+would be greatest and most common in the smallest streams due to their 
+increased risk for drying and pooling. We further evaluated the potential 
+impact of hypoxia on aquatic animal communities using the modeled 
+mortality response of the amphipod Gammarus fossarum, a sentinel or -
+ganism of water quality in stream ecosystems ( Chaumot et al., 2015; 
+Kunz et al., 2010 ) known for its sensitivity to dissolved oxygen ( Hervant 
+and Mathieu, 1995; Maltby, 1995; Meijering, 1991 ). We hypothesized 
+that the model organisms would exhibit a mortality threshold response 
+to lower DO, which we could use as a way to set an ecologically relevant 
+definition of hypoxia in our stream networks. 
+2. Methods 
+2.1. Study area 
+We instrumented 78 sites, spanning Strahler orders 1 – 5 across eight 
+catchments in France: 1) Coise, 2) Loise, 3) Toranche, 4) Mare, 5) 
+Lignon, 6) Ardi `eres, 7) Vauxonne, and 8) Yzeron ( Fig. 1 , Table 1 ). We 
+monitored these catchments monitored for hypoxia from 3 July 2019 to 
+15 October 2021 (except winters from November 1 – February 28). 
+Overall, we sampled 6, 14, 29, 21, and 8 sites in Strahler orders 1 – 5, 
+respectively. All sites are predominately shaded in the growing season 
+(May – September) by riparian trees ( Diamond et al., 2021; Diamond 
+et al., 2022 ), and aquatic primary production is dominated by benthic 
+algae that experience maximal productivity in April just before riparian 
+leaf-out ( Diamond et al., 2021 ). Indeed, these headwater sites are het -
+erotrophic, with ecosystem respiration (ca.  3 g O
+2 
+m
+ 2 
+d
+ 1
+) generally 
+an order of magnitude greater than gross primary productivity (ca. 0.3 g 
+O
+2 
+m
+ 2 
+d
+ 1
+; Diamond et al., 2021 ). 
+The first five catchments (Coise – Lignon) are primarily agricultural 
+headwater catchments of the Loire River basin, and were instrumented 
+from July 2019 – October 2020, with 4, 11, 15, 8, and 3 sites in orders 
+1 – 5, respectively. In these catchments, granite and gneiss lithology at 
+upper catchment boundaries gradually gives way to thick alluvium with 
+clay and sand at catchment outlets in a flat basin known as the Forez 
+plain. The geology in the upper reaches prevents substantial aquifer 
+storage leading to regular drying. Topography is characterised by rolling 
+hills with successions of plateaus separated by steep slopes. Climate in 
+these catchments is continental, with mean annual temperature of 11 
+◦
+C 
+(range during measurement period = 0.0 – 34.3 
+◦
+C) and mean annual 
+precipitation of 800 mm. 
+The Ardi `eres and Vauxonne catchments are adjacent, but just across 
+the regional drainage divide and are tributaries of the S ˆaone River, 
+which itself is a tributary of the Rh ˆone River. From 8 March 2021 to 14 
+October 2021, we instrumented 2, 6, 8, and 3 sites of Strahler order 2, 3, 
+4, and 5 respectively. These two catchments drain a hilly landscape of 
+vineyards (32 % land cover) exposed to pesticides ( Montuelle et al., 
+2010 ). Soil is sandy loam on a shallow Hercynian crystalline bedrock. 
+Climate is temperate with a mean annual air temperature of 17.1 
+◦
+C 
+(  2.1 – 35.2 
+◦
+C) and mean annual precipitation is 940 mm, with intense 
+summer thunderstorms. The combination of climate, soil and steep 
+slopes (up to > 30 %) is conducive to infiltration and sub-surface lateral 
+flow ( Gouy et al., 2021 ). 
+The last catchment, the Yzeron, is a direct tributary of the Rh ˆone 
+River, draining a steep agricultural and forested landscape composed of 
+magmatic and metamorphic (granite, gneiss, schist) bedrock that leads 
+downstream to a semi-urban/urban zone with Quaternary fluvio-glacial 
+and glacial deposits. From 08 March 2021 to 15 October 2021, we 
+instrumented 2, 3, 6, 6, and 1 sites from Strahler orders 1 – 5, respec -
+tively. The climate is a mix of continental/Mediterranean with mean 
+annual temperature 13.8 
+◦
+C (-5.5 – 28.1 
+◦
+C) and mean annual rainfall 
+800 mm ( Gnouma, 2006 ), which predominately occurs in spring and 
+autumn. The hydrological regime is pluvial with low flows in summer 
+and floods in autumn and spring. Road and storm sewages designed for 
+flood mitigation allow rapid transport of urban runoff to downstream 
+channels of the Yzeron. 
+2.2. Data collection and processing 
+We monitored the sites for dissolved oxygen (DO; mg L
+ 1
+) and 
+stream temperature (
+◦
+C) for variable periods between July 2019 and 
+October 2021, but not during winter (November – February; Fig. 1 ). At 
+each site, DO and stream temperature were measured every 15 min with 
+an in-situ sensor (HOBO U26-001, Onset Computer Corporation, Mas -
+sachusetts, USA) instrumented with a copper anti-biofouling guard. At 
+12 sites in 2020 and 18 sites in 2021, we installed conductivity sensors 
+(HOBO U24-001, Onset Computer Corporation, Massachusetts, USA). 
+We cleaned DO and conductivity sensors with a toothbrush every-two 
+weeks to remove biofouling. Prior to deployment, we lab-calibrated 
+DO sensors with both 100 % water-saturated air and with sodium sul -
+phite for 0 % saturation. Conductivity sensors were calibrated based on 
+field measurements obtained with a calibrated handheld probe (Pro 
+Plus, YSI Inc., Ohio, USA) at the beginning and end of each two-week 
+measurement period per manufacturer instructions. We also measured 
+DO and temperature with the calibrated handheld probe at each field 
+visit to check for sensor drift and develop corrections as needed. We 
+Table 1 
+Characteristics of the Loire and Rh ˆone tributaries ’ catchments and summary of their hydrochemistry from grab samples, mean ± sd (n).  
+Variable Loire Rh ˆone 
+Coise Loise Toranche Mare Lignon Ardi `eres Vauxonne Yzeron 
+N sites 11 20 3 4 4 15 3 18 
+Area (km
+2
+) 6.1 – 350 0.8 – 132 54.7 – 76.1 61.9 – 233 62.1 – 664 3.6 – 142 6.6 – 46.0 0.8 – 59.4 
+Alt.
+†
+(m) 344 – 619 337 – 627 338 – 377 352 – 422 330 – 360 199 – 389 227 – 228 197 – 731 
+Q * (m
+3 
+s
+ 1
+) 0.17 0.13 0.06 0.34 1.11 0.59 0.19 0.10 
+pH 7.8 ± 0.2 (40) 7.5 ± 0.4 (1 2 3) 7.7 ± 0.4 (27) 7.8 ± 0.2 (35) 7.6 ± 0.3 (43) 7.5 ± 0.1 (91) 7.8 ± 0.1 (17) 7.6 ± 0.3 (1 0 7) 
+SpC
+** 
+( µ S cm
+ 1
+) 296 ± 129 (71) 315 ± 255 (1 5 6) 320 ± 82 (33) 193 ± 79 (49) 136 ± 57 (59) 145 ± 45 (1 6 6) 238 ± 59 (32) 322 ± 124 (1 9 5) 
+DOC
+††
+(mg L
+ 1
+) 4.6 ± 1.1 (24) 4.3 ± 1.6 (73) 7.0 ± 1.4 (13) 7.0 ± 1.6 (20) 5.1 ± 1.6 (26) 3.3 ± 0.9 (1 2 5) ND 6.7 ± 2.9 (78) 
+NO
+3
+– N (mg L
+ 1
+) 2.3 ± 1.9 (24) 2.2 ± 2.1 (73) 2.4 ± 2.3 (13) 1.2 ± 0.6 (20) 0.9 ± 0.6 (26) 2.2 ± 1.8 (88) 2.0 ± 1.6 (17) 2.1 ± 1.3 (78) 
+PO
+4
+3 
+– P (mg L
+ 1
+) 0.12 ± 0.12 (24) 0.07 ± 0.07 (73) 0.11 ± 0.1 (13) 0.08 ± 0.05 (20) 0.08 ± 0.06 (26) 0.1 ± 0.1
+‡
+(45) ND 0.08 ± 0.07 (78) 
+ND = no data. 
+Note: Overall, we sampled 6, 14, 29, 21, and 8 sites in Strahler orders 1 – 5, respectively. 
+†
+altitude in meters above NGF IGN69 datum. 
+*
+interannual median at the outlet during sampling period. 
+**
+specific conductance at 25 
+◦
+C. 
+††
+dissolved organic carbon. 
+‡
+estimated from Montuelle et al. (2010) . 
+J.S. Diamond et al.                                                                                                                                                                                                                             
+
+===== Gilarranz 等 - 2022 - Regime shifts, trends, and variability of lake productivity at a global scale.pdf =====
+[页数：6]
+
+--- PDF 第 1 页 ---
+Regime shifts, trends, and variability of lake productivity at a
+global scale
+Luis J. Gilarranz a,1 , Anita Narwani a, Daniel Odermatt b , Rosi Siber c, and Vasilis Dakos d
+Edited by Alan Hastings, University of California Davis, Davis, CA; received September 7, 2021; accepted June 28, 2022
+Lakes are often described as sentinels of global change. Phenomena like lake eutrophica-
+tion, algal blooms, or reorganization in community composition belong to the most
+studied ecosystem regime shifts. However, although regime shifts have been well docu-
+mented in several lakes, a global assessment of the prevalence of regime shifts is still
+missing, and, more in general, of the factors altering stability in lake status, is missing.
+Here, we provide a ﬁrst global assessment of regime shifts and stability in the productiv-
+ity of 1,015 lakes worldwide using trophic state index (TSI) time series derived from
+satellite imagery. We ﬁnd that 12.8% of the lakes studied show regime shifts whose sig-
+natures are compatible with tipping points, while the number of detected regime shifts
+from low to high TSI has increased over time. Although our results suggest an overall
+stable picture for global lake dynamics, the limited instability signatures do not mean
+that lakes are insensitive to global change. Modeling the interaction between lake cli-
+matic, geophysical, and socioeconomic features and their stability properties, we ﬁnd
+that the probability of a lake experiencing a tipping point increases with human popula-
+tion density in its catchment, while it decreases as the gross domestic product of that
+population increases. Our results show how quantifying lake productivity dynamics at a
+global scale highlights socioeconomic inequalities in conserving natural environments.
+regime shift j remote sensing j ecological stability j global change j trophic state index
+Ecosystems differ greatly in their dynamics and stability over time, with some display-
+ing relative constancy, others varying predictably over seasons, and yet others changing
+nonlinearly or unpredictably over longer time periods (1 –3). A great deal has been writ-
+ten about the potential for lakes and ponds to display dramatic instabilities, including
+nonlinear dynamics and regime shifts in response to environmental drivers (4, 5). In
+particular, regime shifts triggered by anthropogenic stressors (e.g., warming or eutro-
+phication) capture both public and scienti ﬁc attention because of the severity and
+potential irreversibility of the incurred changes. Although regime shifts have been well
+documented in a number of lakes (6), the prevalence of regime shifts in lakes on a
+global scale remains unknown. With human water security, aquatic food security, and
+freshwater biodiversity at stake (7), we ignore to what extent the dynamics of lake pro-
+ductivity around the globe are changing. Here, we characterize regime shifts in produc-
+tivity in lakes worldwide in order to quantify their prevalence. We also quantify the
+coefﬁcient of variation and trend in the variability of lake productivity over time as
+metrics of lake stability. Finally, we test how these characteristics of lake productivity
+dynamics change as a result of global change drivers, such as climate change, human
+population density, and economic activity, to identify which drivers of lake productiv-
+ity dynamics are crucial for understanding lake responses in a changing world.
+Remote sensing allows the consistent and reproducible assessment of water quality in
+thousands of lakes worldwide (8). Remotely sensed data have been used to identify
+alternative trophic states in South American shallow lakes (9). In large lakes, remotely
+sensed phytoplankton biomass has been shown to respond to climate warming depend-
+ing on the lake ’s trophic status (10). Although remote sensing avoids human biases
+when selecting study systems (11), there are limitations on the size of lakes that can be
+studied ( SI Appendix , Fig. S1 ). Multispectral satellite images can quantify a lake ’s tro-
+phic state index (TSI) based on phytoplankton abundance. TSI can be used as a proxy
+of lake productivity, a metric typically associated with ecosystem functioning and lake
+dynamics (12). Whereas most work so far has focused on measuring primary produc-
+tion and water quality parameters for characterizing the trophic state of a lake (13 –15),
+TSI allows a comprehensive assessment of changes in the dynamics of lake productivity
+that are still missing at a global scale.
+Lake trophic state can respond gradually or abruptly to global change. Prolonged
+seasonal strati ﬁcation in deep lakes due to climate warming can induce gradual long-
+term changes in lake productivity (16). Smooth or sharp peaks in seasonal or interannual
+Signiﬁcance
+Lakes can change dramatically
+following a slow change in
+conditions. They can abruptly shift
+from being oligotrophic to
+eutrophic or vice versa, in what is
+called a regime shift. Despite the
+important consequences for
+ecosystems and human activities
+of abrupt shifts, we do not know
+how frequent they are or how
+they are distributed globally.
+To answer these questions, we
+analyze lake productivity dynamics
+of 1,015 lakes worldwide. Our
+results show few experienced
+regime shifts, yet the occurrence
+of observed regime shifts is
+increasing over time. Our analysis’
+global scope allows us to better
+understand the occurrence of
+regime shifts and the
+socioeconomic drivers associated
+with them. This knowledge will
+help manage lakes’ response to
+global change.
+Author af ﬁliations: aDepartment of Aquatic Ecology,
+EAWAG (Swiss Federal Institute of Aquatic Science
+and Technology), 8600 D €ubendorf, ZH, Switzerland;
+bDepartment of Surface Waters - Research and
+Management, EAWAG (Swiss Federal Institute of Aquatic
+Science and Technology), 8600 D €ubendorf, ZH,
+Switzerland;
+cDepartment of Systems Analysis, Integrated
+Assessment, and Modelling, EAWAG (Swiss Federal
+Institute of Aquatic Science and Technology), 8600
+D€ubendorf, ZH, Switzerland; and
+dInstitute des Sciences
+de l ’Evolution, Universit /C19e de Montpellier, CNRS, IRD,
+EPHE, Montpellier, 34095, France
+Author contributions: L.J.G., A.N., D.O., and V.D.
+designed research; L.J.G., A.N., and D.O. performed
+research; L.J.G., A.N., D.O., and R.S. analyzed data; and
+L.J.G. and V.D. wrote the paper.
+The authors declare no competing interest.
+This article is a PNAS Direct Submission.
+Copyright © 2022 the Author(s). Published by PNAS.
+This open access article is distributed under Creative
+Commons Attribution License 4.0 (CC BY) .
+1To whom correspondence may be addressed. Email:
+luis.gilarranz@eawag.ch.
+This article contains supporting information online at
+http://www.pnas.org/lookup/suppl/doi:10.1073/pnas.
+2116413119/-/DCSupplemental.
+Published August 22, 2022.PNAS 2022 Vol. 119 No. 35 e2116413119 https://doi.org/10.1073/pnas.2116413119 1o f6
+RESEARCH ARTICLE | ECOLOGY OPEN ACCESS
+Downloaded from https://www.pnas.org by 45.67.201.150 on May 20, 2026 from IP address 45.67.201.150.
+
+--- PDF 第 2 页 ---
+productivity patterns are observed in lakes. The occurrence and
+duration of algal blooms appear to be increasing (17), and envi-
+ronmental change favors changes in plankton composition (18).
+Shallow lakes can undergo abrupt shifts to a turbid eutrophic
+state following the loss of aquatic macrophytes caused by an
+increase in nutrient loading (4). Such regime shifts can be related
+to a tipping point response (5). If that is the case, an increase in
+variance over time is a telltale sign, as it is associated with a dete-
+rioration in the stability of a lake and potentially with tipping
+points between alternative stable states (19).
+Here, we assess lake productivity dynamics at a global scale.
+We investigate how TSI dynamics are changing over time, both
+in terms of temporal trends in the mean and variability of TSI
+through the study period, as well as in terms of the occurrence
+of regime shifts and tipping points. We use methodologically
+consistent water quality data of 1,015 lakes worldwide (8) to
+assess their trophic state based on lake TSI. From 2002 until
+the end of its mission in 2012, the MERIS sensor on board the
+Envisat satellite provided images of the Earth ’s surface at 300
+m spatial resolution. The de-trended TSI time series allows us
+to compare lakes with different seasonal patterns (see Materials
+and Methods ). Moreover, we obtain environmental and socio-
+economic covariates to understand how climate (20), human
+activity in the catchments, and lake geological and geographical
+characteristics (21) affect global trends in lake stability, as well
+as the occurrence of regime shifts.
+Given that aquatic ecosystems are currently affected by envi-
+ronmental change across the globe (20, 22–25), and that they are
+sensitive to extreme events (26), it is reasonable to expect that
+lakes are becoming less stable over time and have a higher chance
+of undergoing regime shifts —related or not to alternative stable
+states. Unfortunately, it is currently logistically impossible to con-
+duct hundreds of whole-lake studies to estimate their ecological
+stability and assess whether a lake has experienced a regime shift.
+Instead, we can derive proxies of lake stability by measuring
+changes in variability (coef ﬁcient of variation and trend in vari-
+ance) and by identifying abrupt changes in the pattern of ﬂuctua-
+tions of the lake trophic state. While our approach has numerous
+advantages for its global scope and cost-effectiveness, the data and
+techniques have intrinsic limitations ( SI Appendix ). Current
+remote sensing sensors have resolution limits that constrain our
+analysis to large lakes ( >6k m
+2, SI Appendix,F i g .S 1). At the
+same time, pure observational data cannot conclusively determine
+whether a regime shift is related to shifts between alternative sta-
+ble states (27, 28). Therefore, we refer to the abrupt changes
+observed as candidate regime shifts, and candidate tipping points,
+as we identify signals compatible with these processes ( Materials
+and Methods ). De ﬁning true alternative states in the examined
+lakes would require additional evidence (28–30).
+Results
+While a lake ’s TSI has been used to classify lakes as potentially
+eutrophic or oligotrophic (12), ﬂuctuations of a lake ’s TSI in
+time could re ﬂect how lake TSI is responding to short-term
+perturbations and long-term stressors ( SI Appendix, Fig. S2 and
+Table S5). High temporal variability in the dynamics of an eco-
+system re ﬂects increases in the intensity and/or the number of
+stressors and disturbances affecting the ecosystem (2, 31). At
+the same time, high temporal variability is a signature of low
+ecological stability (32 –34). Less stable ecosystems tend to
+show higher temporal variability measured as increased variance
+or coef ﬁcient of variation (35, 36). Moreover, an increase in
+variance over time is regarded as an indication of loss of
+stability due to slowly changing conditions (37) that may serve
+as an early warning of a nearby regime shift (19). The coef ﬁ-
+cient of variation over the entire study period measured the
+lake’s average stability (Fig. 1 A), while the trend in variance
+provided a measure of stability change (Fig. 1 B). We found
+that the coefﬁcient of variation was predominantly low, it followed
+a log-normal distribution (mean = 0.178, variance = 0.009),
+with most lakes being rather stable (Fig. 1 A).
+We identi ﬁed candidate regime shifts in lake dynamics by
+ﬁrst analyzing if lake TSI abruptly changed at a point in time
+by comparing whether the mean TSI before and after the
+change was signi ﬁcantly different (Fig. 2 B and Materials and
+Methods). Then, to ﬁnd which candidate regime shifts might
+result from a tipping point between alternative stable states, we
+tested whether the TSI variance also increased before the candi-
+date regime shift (Fig. 2 B and Materials and Methods ). Such a
+pattern in variance trend re ﬂects a progressive loss of resilience
+that has been shown to occur before regime shifts to alternative
+stable states (19, 38).
+As a whole we found 130 lakes with candidate tipping points,
+which represented 12.8% of the 1,015 studied lakes (Fig. 2 A).
+Lakes that shifted from low to high TSI were more numerous
+than lakes that shifted from high to low TSI (94 vs. 73). Also,
+37 lakes shifted twice during the observation period. The rela-
+tively low reported incidence of candidate tipping points might
+also be linked to the stringent criteria we applied here to identify
+abrupt changes that could be linked to alternative states
+A
+Coefficient of variation
+0.2 0.40
+50
+100
+150
+200Frequency
+0.60 0.1 0.35 0.6
+Coefficient of variation
+B
+Trend in variance TSI
+-1 -0.5 00
+20
+40
+60
+80
+100Frequency
+0.5
+ -1 -0.5 0 0.5 1
+Trend in TSI variance
+Fig. 1. Stability of global lake productivity. Each circle represents one of
+the 1,015 lakes and the color represents their long-term stability, measured
+as the coef ﬁcient of variation in the TSI time series ( A), and the temporal
+trend in stability, measured as trend in TSI variance (calculated as the
+Spearman rank correlation between TSI variance and time) ( B). In each
+map, the insert histogram shows the distribution of measured values.
+2o f6 https://doi.org/10.1073/pnas.2116413119 pnas.org
+Downloaded from https://www.pnas.org by 45.67.201.150 on May 20, 2026 from IP address 45.67.201.150.
+
+--- PDF 第 3 页 ---
+potentially caused by internal mechanisms (39). When relaxing
+this condition, only looking at regime shifts that would only
+leave the signature in the mean without in ﬂuencing the variance,
+we ﬁnd that 28% of lakes show regime shifts that could
+be caused by strong external stressors (e.g., storms, nutrient pol-
+lution, warming events). We found candidate regime shifts
+and tipping points were scattered across all kinds of biomes
+(Fig. 2A).
+More interestingly, while we found candidate regime shifts
+only in 28% of the lakes during the study period, the occur-
+rence of candidate regime shifts from low to high trophic states
+increased over time (Fig. 2 C and Spearman ρ between 0.47 and
+0.79, SI Appendix , Fig. S3 ). These results combined raise ques-
+tions about the factors contributing to potential instabilities in
+lake phytoplankton biomass dynamics.
+By controlling for a number of climatic, socioeconomic, and
+geophysical variables ( SI Appendix , Table S1 ), we found that
+the probability of a lake experiencing a candidate regime shift
+was negatively related to its latitude, with lakes closer to the
+equator being less likely to experience regime shifts. We also
+found that candidate regime shifts were positively related to the
+variance trend and the coef ﬁcient of variation (Fig. 3 A and SI
+Appendix, Table S2 ). At the same time, the coef ﬁcient of varia-
+tion was found to be positively correlated with the lake ’s lati-
+tude and depth but negatively correlated with the average gross
+domestic product (GDP) of the human population within the
+catchment. In other words, wealthier populations tend to be
+associated with more stable lakes, which therefore have a lower
+probability of experiencing a regime shift. (Fig. 3 A and SI
+Appendix, Tables S2 and S3 ).
+The probability of a lake experiencing a candidate tipping
+point—when controlling for the same aforementioned variables—
+was also found to be negatively related to latitude. Still, the
+greatest explanatory power came from socioeconomic factors.
+While human density in the catchment increased the probability
+of a lake experiencing a candidate regime shift, that population ’s
+GDP decreased that probability by a similar amount (Fig. 3 B
+and SI Appendix,T a b l eS 4).
+Discussion
+Our work provides a ﬁrst-ever assessment of the stability of lake
+productivity on a global scale. By analyzing dynamical patterns
+of lake TSI in remotely sensed time series from 1,015 lakes
+Candidate tipping points
+Low to High TSI
+High to Low TSI
+A
+Year
+-10
+0
+10
+20
+30Detrended TSI
+Candidate T.P .
+Year
+0
+10
+20
+30
+Number of candidate 
+low-to-high regime shifts
+10
+30
+50
+70
+Variance in TSI
+BC
+Fig. 2. Candidate tipping points in lake productivity globally. ( A) Each circle represents one of the 1,015 lakes. Empty circles show lakes without signs of can-
+didate tipping points, while ﬁlled circles represent lakes that shifted from high to low TSI (blue) and lakes that shifted from low to high TSI (red) at some
+point in time during the study period. For each lake, we obtain the TSI time series in the period from March 2002 to April 2012, over which we calculate TSI
+mean (blue line) and TSI variance (red line) inside a 1-y moving window. A change-point analysis then breaks the time series when an abrupt change occur s
+in the mean value of TSI (see Materials and Methods ). To be quali ﬁed as a candidate tipping point, trend in TSI variance before the change point has to be
+positive and signi ﬁcant. Moreover, we do not consider change points 2 y at the beginning and at the end of the time series. ( B) The particular example of
+the change-point analysis and regime shift detection for Therthar Lake in Iraq, whose location is indicated by the arrow in ( A). TSI values are indicated by the
+blue time series, while variance is indicated by the red time series. Change points in TSI mean are indicated by dotted vertical lines, but only the seco nd
+one meets all the requirements to qualify as a candidate tipping point. The average TSI value between the change points is shown by horizontal orange
+lines. ( C) The occurrence of candidate regime shifts is increasing over time. The yellow line shows the linear ﬁt as a visual aide. To calculate the number of
+candidate regime shifts over time, the time period is discretized in bins. A sensitivity analysis shows that this trend is independent of the width of t he time
+window over which occurrence was calculated, ( SI Appendix , Fig. S3 ).
+PNAS 2022 Vol. 119 No. 35 e2116413119 https://doi.org/10.1073/pnas.2116413119 3o f6
+Downloaded from https://www.pnas.org by 45.67.201.150 on May 20, 2026 from IP address 45.67.201.150.
+
+
+===== Ma 等 - 2020 - China’s improving inland surface water quality since 2003.pdf =====
+[页数：11]
+
+--- PDF 第 1 页 ---
+Ma et al., Sci. Adv. 2020; 6 : eaau3798     3 January 2020
+SCIENCE ADVANCES |  RESEARCH ARTICLE
+1 of 10
+ENVIRONMENTAL STUDIES
+China’s improving inland surface water quality  
+since 2003
+Ting Ma1,2,3*, Na Zhao1,2† , Yong Ni4† , Jiawei Yi1,2† , John P. Wilson1,2,5, Lihuan He4, Yunyan Du1,2, 
+Tao Pei1,2, Chenghu Zhou1,2*, Ci Song1,2, Weiming Cheng1,2
+Increased human activity threatens inland water quality in China. Major efforts have been made to alleviate water 
+pollution since 2001. Understanding how water quality responds to these forces can help to guide future efforts 
+to maintain water security and sustainability. We here analyzed the nationwide variability of inland water quality 
+across China from 2003 to 2017 and its responses to anthropogenic discharges. We show that water quality has 
+been improved markedly or was maintained at favorable levels over the country because of reduced discharges 
+in the industrial, rural, and urban residential sectors. However, growing discharges from the agricultural sector 
+threaten these gains. Moreover, the present status of water pollution is relatively severe in north and northeast 
+China. Our findings suggest that China’s water quality would further benefit from more flexible strategies for 
+mitigation measures, which respond to regional differences in the factors that influence water pollution levels in 
+specific regions.
+INTRODUCTION
+Over the past several decades, China’s rapid economic development 
+has taken place at the expense of the environment (1–8). The wide-
+spread deterioration of surface water quality in inland water bodies 
+represents one of the most serious environmental threats to human 
+health and ecosystem services (9–21). Large investments have been 
+made in wastewater discharge standards and pollution control strategies 
+to address the water pollution crisis and to promote eco-environment 
+restoration (22–25), especially since 2001 [as summarized in (25)], 
+the start of the 10th National Five-Year Plan.
+China’s inland surface water quality presently faces both escalating 
+anthropogenic disturbance, particularly from urban domestic waste-
+water discharge and agricultural non-point source pollution, and 
+growing environmental efforts, mainly concentrating on the treatment 
+of point source pollution and the provision of urban environmental 
+infrastructure (fig. S1). Several assessments have documented declines 
+in pollutant concentrations at monitoring sites in inland lakes, indi-
+vidual rivers, and local basins due to these national policies (25–29). 
+The impacts of different factors including socioeconomic activities, 
+environmental processes, and land-use change on inland water pol-
+lution have also been elucidated by numerous studies (30–35), reports, 
+and statistical bulletins (36–38). These investigations, however, have 
+usually focused on temporal changes in pollutant concentrations for 
+specified water bodies or local regions and lack of direct linkages to 
+anthropogenic pollution sources. They therefore might not reflect 
+the comprehensive relationship between inland water quality and 
+the driving forces across the whole country over time, which plays a 
+key role for understanding the nationwide dynamics in water pollution 
+with regionally varying conditions and diverse human activities.
+The work to investigate the effectiveness of past efforts and current 
+regional variations in China’s inland water quality is crucially im-
+portant in helping to identify pollution control and water quality 
+improvement policies and practices that would improve water security 
+and ecosystem sustainability across all of China’s diverse regions. 
+Here, we report the most nationally representative investigations to 
+date of how three typical water quality parameters—the chemical 
+oxygen demand (COD; the permanganate index, an indicative measure 
+of pollutant loading), ammonium nitrogen (  NH 4  +  -N), and dissolved 
+oxygen (DO) in China’s inland surface waters—have changed over space 
+and time due to dynamics in multiple anthropogenic pollution sources.
+We compiled time series of monthly mean concentrations of COD, 
+  NH 4  +  -N, and DO derived from site-level measurements a cross the 
+whole country and 10 major river basins for the period 2003–2017 
+(Fig. 1, A to C, and table S1). Considering intersite variations in water 
+quality data for a given region and toward a comprehensive estimate of 
+inland water quality changes in China, we jointly analyzed the trends in 
+six different time series of annual mean observed concentrations: Q1 
+(composed of the annually averaged first quartile of the regional as-
+semblage of site-level monthly measurements), Q2 (the median), Q3 
+(the third quartile), Qm (the maximum after removing upper outliers), 
+Qa (the average of all measurements), and the observed proportion of 
+water quality superior to level IV in each target region. Seasonal fluctuations 
+in observed concentrations have been removed from the time series to 
+eliminate the effect of seasonal variations in streamflow and other influ-
+encing factors, because here we are mainly interested in the long-term 
+trends in inland surface water quality. Correspondingly, we assembled 
+a dataset of anthropogenic pollution discharges for the industrial, 
+rural, and urban residential and agricultural sectors from multiple 
+data sources to examine and compare region-scale anthropogenic 
+influences on water quality. Detailed information about data sources, 
+data processing, and analysis methods used in this study were provided 
+in Materials and Methods and Supplementary Text.
+RESULTS AND DISCUSSION
+Trends in COD,   NH 4  +
+  -N, and DO concentrations
+Our results show that the mean monthly concentrations of site-  
+level COD and   NH 4  +  -N across the country have declined from 9.28  
+1State Key Laboratory of Resources and Environmental Information System, Institute of 
+Geographical Sciences and Natural Resources Research, Chinese Academy of Sciences, 
+Beijing 100101, China. 2College of Resources and Environment, University of Chinese 
+Academy of Sciences, Beijing 100049, China. 3Jiangsu Center for Collaborative 
+Innovation in Geographical Information Resource Development and Application, 
+Nanjing 210023, China. 4China National Environmental Monitoring Center, Beijing 
+100012, China. 5College of Letters, Arts and Sciences, University of Southern California, 
+Los Angeles, CA 90089, USA.
+*Corresponding author. Email: mting@lreis.ac.cn (T.M.); zhouch@lreis.ac.cn (C.Z.)
+†These authors contributed equally to this work.
+Copyright © 2020 
+The Authors, some 
+rights reserved; 
+exclusive licensee 
+American Association 
+for the Advancement 
+of Science. No claim to 
+original U.S. Government 
+Works. Distributed 
+under a Creative 
+Commons Attribution 
+NonCommercial 
+License 4.0 (CC BY-NC).
+Downloaded from https://www.science.org on May 06, 2026
+
+--- PDF 第 2 页 ---
+Ma et al., Sci. Adv. 2020; 6 : eaau3798     3 January 2020
+SCIENCE ADVANCES |  RESEARCH ARTICLE
+2 of 10
+(8.53 to 10.12, the 95% confidence interval, hereinafter) and 2.70 
+(2.50 to 2.91) mg liter −1  in 2003 to 3.44 (3.41 to 3.47) and 0.59 
+(0.57 to 0.61) mg liter −1  in 2017, respectively, and DO concentra-
+tion has increased concurrently from 6.94 (6.85 to 7.03) to 8.03 
+(8.01 to 8.05) mg liter −1  (Fig. 1D). Our country-level estimates of 
+changes in time series of annual COD,   NH 4  +  -N, and DO concentra-
+tions further sugg est a marked improvement in China’s inland 
+surface water quality over the past 15 years. Significant linear trends 
+(P < 0.001) toward decreased concentrations of both COD and 
+  NH 4  +  -N have been found across all nationwide time series 
+(Fig. 2, A and B, and table S2). The concentration of DO shows a 
+notable increase (P < 0.001) for Q1, Q2, and Qa series (Fig. 2C and 
+table S2). Turning next to the national average (Qa series), annual 
+mean monthly COD and   NH 4  +  -N concentrations have declined 
+from 9.78 and 2.82 mg liter −1  in 2003 to 3.53 and 0.64 mg liter −1  in 
+2017, respectively, at significant linear rates of 0.38 (P < 0.001) and 
+0.16 (P < 0.001) mg liter−1  per year. In the meantime, annual mean 
+monthly DO concentration has increased from 7.09 to 8.09 mg 
+liter−1  by 0.071 mg liter−1  per year. Similarly, both time series of Qm 
+exhibit a sharp decline in annual mean monthly maximum COD 
+(from 13.85 to 8.41 mg liter −1 ) and   NH 4  +  -N (from 4.19 to 1.19 mg 
+liter −1 ) concentrations over the period of records, representing 
+linear declines of 0.39 (P < 0.001) and 0.23 (P < 0.001) mg liter−1  per 
+year, respectively. Accordingly, the annual percentage of water 
+quality at levels I + II + III increases notably by 1.77% (P < 0.001) for 
+COD, 1.83% (P  < 0.001) for   NH 4  +  -N, and 1.45% for DO per year 
+(Fig. 2, D to F, and table S3).
+Most of the observed time series of COD (38 of 50 samples), 
+  NH 4  +  -N (32), and DO (35) across the 10 major river basins exhibit 
+significant (P  < 0.05) or marginally significant (P  < 0.1) trends 
+toward decreased (for COD and   NH 4  +  -N) and increased (for DO) 
+concentrations during the period 2003–2017 (fig. S2 and table S2). 
+The rate of change in concentration, however, varied considerably 
+among basins. Hai River (HaR) has a much higher rate of decline 
+than others for almost all COD and   NH 4  +  -N concentration series 
+(except Q1 in   NH 4  +  -N). Four basins [Songhua River (SoR), Liao River 
+(LiR), Huai River (HuR), and Yellow River (YeR)] show relatively 
+fast rates of decline in concentrations of both COD and   NH 4  +  -N and 
+especially for the Q3, Qm, and Qa series. Slight negative linear 
+trends in COD concentrations (except Qm) have likely occurred in 
+Fig. 1. Geographical distributions of major river basins and site-level quality of inland surface waters in China. Different colors overlaid on the sampling sites (dots, 
+n = 2630) indicate regionally varying quality levels of annual mean concentrations of water quality parameters in 2017. (A ) COD. (B )   NH 4  +  -N. (C) DO. Levels I, II, a nd III 
+generally signify protected potable water sources (50). Detailed information regarding 10 target basins is summarized in table S1. (D ) Probability density of site-level 
+monthly mean concentrations of three water quality indicators in 2003 (green), 2010 (blue), and 2017 (red). Dashed lines represent the arithmetic mean values.
+Downloaded from https://www.science.org on May 06, 2026
+
+--- PDF 第 3 页 ---
+Ma et al., Sci. Adv. 2020; 6 : eaau3798     3 January 2020
+SCIENCE ADVANCES |  RESEARCH ARTICLE
+3 of 10
+the Northwest River (NwR) and Southwest River (SwR) basins. 
+Marked increases in the percentage of water quality superior to level 
+IV are found in most basins except SwR and Pearl River (PeR) 
+(fig. S3 and table S3), in which water quality is likely maintained in 
+a consistently favorable level with no or slight changes in the three 
+water quality indicators.
+Responses of water quality to changed human pressures
+We used the generalized linear model (GLM) to examine the quantita-
+tive response of observed inland surface water quality (here for both Qa 
+and Qm time series of COD and   NH 4  +  -N, see Fig. 2, A and B) to 
+dynamics in multiple anthropogenic pollution sources (Fig. 3, A and B; 
+measured by the sectoral volumes of COD and   NH 4  +  -N, respectively) 
+during the observational period (see Materials and Methods). At 
+the country level, analysis of variance for GLM results shows that a 
+compilation of discharge sources [using the principal components 
+analysis (PCA)] can totally explain 98.48% (F  = 1076.33, df = 1, 
+P < 0.001) and 96.89% (F = 416.65, df = 1, P < 0.001) for Qm and 
+Qa, respectively, of the interannual variances in observed COD 
+concentration of surface water, and 98.09% (F  = 1250.66, df = 1, 
+P < 0.001) and 96.61% (F = 902.57, df = 1, P < 0.001) for Qm and Qa, 
+respectively, of the interannual variance in   NH 4  +  -N concentration. 
+On the whole, the improvement of the country-level inland water 
+quality is likely attributed to markedly reduced pollution discharges 
+in the industrial and both the rural and urban residential sectors 
+(Fig. 3, C and D) over the past 15 years. Note that the escalating 
+pollution emissions measured by COD from livestock farming is an 
+increasing challenge for country-level water quality (Fig. 3A), and 
+both the rural and urban residential sectors are still the two largest 
+sources of   NH 4  +  -N (Fig. 3B), although their magnitudes have gradually 
+decreased since 2003.
+Changes in the spatial pattern of anthropogenic pollution dis-
+charges reveal the nationwide prevalence and regional differences 
+in the reductions in human pressures on inland water quality (Fig. 4). 
+On the national scale, our estimates indicate that the annual dis-
+charge of pollution per 100 km2 has been reduced by 0.34 Gg (~27% 
+for 2003, n  = 51773) and 0.02 Gg (~23% for 2003, n  = 59731) for 
+measurements of COD and   NH 4  +  -N, respectively, between 2003 and 
+2015. The most visible alleviation occurred in northern China, mainly 
+covering the basins of HaR and HuR in which pollution discharges 
+per 100 km 2 have been reduced by 0.90 and 1.03 Gg (both for COD 
+measurement) and by 0.06 and 0.07 Gg for   NH 4  +  -N, respectively. By 
+contrast, the western region (NwR and SwR) and SoR basin show a 
+slight decrease in spatially averaged pollution discharges, except for 
+the   NH 4  +  -N discharge in NwR, where a minor increase was observed.
+Regional-level alterations and interregional variations in human 
+pressures from various sectors can be jointly connected to observed 
+dynamics and regional differences in surface water quality (Fig. 1 
+and figs. S2, A and B, and S4). Except for west (NwR and SwR) and 
+south (PeR and SeR) China, which generally showed favorable water 
+quality throughout the observation period, the associated changes 
+in anthropogenic pollution discharges from diverse sectors can 
+explain most of the annual variation in both COD and   NH 4  +  -N con-
+centrations (table S4; here, examinations were performed for both 
+Qm and Qa). Notwithstanding differences in human activity among 
+the regions (table S1), the other six basins show similar patterns in 
+terms of the effects of changed anthropogenic pollution discharges on 
+improving regional-level water quality during the period 2003–2017. 
+In these basins, reduced pollution emissions from both the industrial 
+and urban residential sectors are generally the main drivers for the 
+declines in both regional-level COD and   NH 4  +  -N concentrations. 
+The rural sector also contributed to the improving water quality, 
+1
+4
+7
+10
+13COD (mg liter )
+A Q1*** Q2*** Q3*** Qm*** Qa***
+0
+1
+2
+3
+4
+NH4
++−N (mg liter )
+B Q1*** Q2*** Q3*** Qm*** Qa***
+5
+7
+9
+11
+13DO (mg liter )
+C
+Q1*** Q2*** Q3 Qm*** Qa***
+2003 2006 2009 2012 2015 2017
+0
+25
+50
+75
+100
+Year
+Percentage (%)
+D
+COD
+***
+2003 2006 2009 2012 2015 2017
+0
+25
+50
+75
+100
+Year
+Percentage (%)
+E
+NH4
++−N
+***
+I
+II
+III
+IV
+V
+Inferior to V
+2003 2006 2009 2012 2015 2017
+0
+25
+50
+75
+100
+Year
+Percentage (%)
+F
+DO
+***
+Fig. 2. Country-level trends in annual estimates of water quality measurements and quality levels of inland surface water in China from 2003 to 2017.  
+(A to C ) Country-level trends in five time series of COD,   NH 4  +  -N, and DO concentrat ions. (D  to F ) Interannual variability in percentages of five water quality levels 
+(as defined in Fig. 1) limited by site-level records of COD,   NH 4  +  -N, and DO concentrat ions, respectively. Solid lines represent estimated linear trends in concentra-
+tions in (A) to (C) and the summed percentage of water quality levels I + II + III in (D) to (F), respectively. *** stands for statistical significance at the 0.01 level. 
+Detailed statistical results for (A) to (F) are summarized in tables S2 and S3.
+Downloaded from https://www.science.org on May 06, 2026
+
+
+===== Paerl 等 - 2018 - Mitigating the Expansion of Harmful Algal Blooms Across the Freshwater-to-Marine Continuum.pdf =====
+[页数：11]
+
+--- PDF 第 1 页 ---
+Mitigating the Expansion of Harmful Algal Blooms Across the
+Freshwater-to-Marine Continuum
+Hans W. Paerl, *,† Timothy G. Otten, ‡ and Raphael Kudela §
+†Institute of Marine Sciences, University of North Carolina at Chapel Hill, 3431 Arendell Street, Morehead City, North Carolina
+28557, United States
+‡Bend Genetics, 87 Scripps Drive, Ste. 108, Sacramento, California 95825, United States
+§Ocean Sciences & Institute for Marine Sciences, University of California Santa Cruz, 1156 High Street, Santa Cruz, California 95064,
+United States
+ABSTRACT: Anthropogenic nutrient overenrichment, coupled
+with rising temperatures, and an increasing frequency of extreme
+hydrologic events (storms and droughts) are accelerating eutrophi-
+cation and promoting the expansion of harmful algal blooms (HABs)
+across the freshwater-to-marine continuum. All HABs with a focus
+here on cyanobacterial blooms pose serious consequences for
+water supplies, ﬁsheries, recreational uses, tourism, and property
+values. As nutrient loads grow in watersheds, they begin to
+compound the e ﬀects of legacy stores. This has led to a paradigm
+shift in our understanding of how nutrients control eutrophication
+and blooms. Phosphorus (P) reductions have been traditionally
+prescribed exclusively for freshwater systems, while nitrogen (N)
+reductions were mainly stressed for brackish and coastal waters.
+However, because most systems are hydrologically interconnected, single nutrient (e.g., P only) reductions upstream may not
+necessarily reduce HAB impacts downstream. Reducing both N and P inputs is the only viable nutrient management solution for
+long-term control of HABs along the continuum. This article highlights where paired physical, chemical, or biological controls
+may improve bene ﬁcial uses in the short term, and o ﬀers management strategies that should be enacted across watershed scales
+to combat the global expansion of HABs across geographically broad freshwater-to-marine continua.
+■ INTRODUCTION
+Phytoplankton are key primary producers (photoautotrophs)
+that support biogeochemical cycling, food web structure, and
+the sustainability of aquatic ecosystems spanning the
+continuum from upstream headwaters to the coastal ocean.
+Human population growth, along with its associated agricul-
+tural, urban and industrial development, have led to nutrient
+inputs exceeding levels needed to sustain adequate primary
+productivity along this continuum. The resulting nutrient
+overenrichment and excessive production of organic matter at
+the base of the food web, termed “cultural eutrophication ”, has
+led to a suite of undesirable biogeochemical and ecological
+consequencesthe most obvious and troublesome being the
+overgrowth of noxious phytoplankton (i.e., “blooms”)( Figures
+1 and 2).
+The connection between excess nutrient inputs and HABs
+has been broadly recognized in European and North American
+waters impacted by large-scale agriculture, industrialization, and
+urbanization. This troubling trend is now rapidly expanding in
+developing regions of Asia, Central and South America, Africa,
+Australia−New Zealand, and the Paci ﬁc Basin.
+1−4 Impacts vary
+depending on the relationship of drainage basin and airshed
+areas to the size and volume of receiving waters.
+5 Most obvious
+are relatively small water bodies in urban, industrial, and
+agricultural watersheds. However, large lakes, estuaries, and
+coastal waters are also impacted by accelerating eutrophication,
+expanding HABs and their toxins. Human hydrologic
+modiﬁcations, including water withdrawls, diversions and
+dams, have additionally altered the ﬂow paths of water and
+nutrients entering aquatic ecosystems.
+Climate change poses an additional challenge in predicting
+changes in HAB frequency, intensity, and proliferation.
+6−9
+Global warming, altered precipitation patterns, and sea level
+rise, accompanied by changes in ocean and lake circulation,
+stratiﬁcation, and upwelling, wind speed, and cyclone frequency
+and intensity, play increasingly important roles in modulating
+HAB dynamics.10 Hydrologic modiﬁcations and climate change
+enable HABs to reach larger magnitudes and persist longer
+when accompanied by excessive nutrient loading.
+3,11
+Contemporary HAB problems must be addressed on land −
+water−air interactive scales that link watersheds to the coastal
+ocean, since it is increasingly recognized that in order to
+combat these threats, we need to treat the freshwater-to-marine
+continuum as one interconnected system rather than a series of
+individual water bodies and management districts.
+Published: April 16, 2018
+Feature
+pubs.acs.org/estCite This: Environ. Sci. Technol. 2018, 52, 5519 −5529
+© 2018 American Chemical Society 5519 DOI: 10.1021/acs.est.7b05950
+Environ. Sci. Technol. 2018, 52, 5519 −5529
+Downloaded via 140.235.143.60 on May 7, 2026 at 15:16:46 (UTC).
+See https://pubs.acs.org/sharingguidelines for options on how to legitimately share published articles.
+
+--- PDF 第 2 页 ---
+Here, we discuss the evolving knowledge of factors
+controlling HAB development and persistence, and o ﬀer
+insights into management strategies that can be implemented
+across the freshwater-to-marine continuum in geographically
+diverse regions.
+■ THE FRESHWATER −MARINE CONTINUUM
+Two key takeaways of this article are ﬁrst, to reinforce how
+management principles can and should be applied across
+watershed gradients, and second, to recognize that seemingly
+simple problems (blooms) and solutions (local control of N or
+P) are modulated by sometimes complex interactions with the
+environment. It is common knowledge that aquatic ecosystems
+are interconnected; they span from inland mountain streams,
+down to rivers, lakes and reservoirs, estuaries, and coastal
+margins. However, most management responses to eutrophi-
+cation issues involve interventions aimed at treating individual
+segments of the freshwater-marine continuum and frequently
+focus on the problem (blooms) rather than the underlying
+causes that often take place upstream of the bloom itself.
+Unfortunately, it is the hydrologic interconnectedness that
+makes management outcomes not a black-and-white situation.
+For example, in Upper Klamath Lake (OR, USA) dense blooms
+of the N
+2-ﬁxing cyanobacterium Aphanizomenon f los-aquae
+proliferate for much of the year and are even harvested and sold
+as nutritional supplements. However, a sizable portion of these
+cells gets exported down the Klamath River where they are
+lysed during transit through a series of hydroelectric dams.
+These organically enriched waters ﬂow into two large,
+stratifying reservoirs (Copco and Iron Gate) located approx-
+imately 120 km downstream from the lake, where large blooms
+of toxin-producing Microcystis sp. (a non-N
+2-ﬁxer) persist. 12
+The Microcystis sp. blooms and its toxins (microcystins) are
+subsequently exported another 300 km down to the Paci ﬁc
+Ocean, impairing ﬁsheries and water quality all along the way.
+What is the solution? Some may argue that the A. f los-aquae
+bloomsthat ultimately sustain the downstream Microcystis sp.
+bloomsare a natural part of the system due to their ability to
+ﬁx atmospheric nitrogen and the high concentration of
+naturally occurring geogenic phosphorus. However, investiga-
+tions of akinetes from lake water and sediment samples clearly
+show that there has been a substantial increase in A. f los-aquae
+since the late 1800s, corresponding to when the basin was
+settled by pioneers.
+13
+This observation provides a strong indication that human
+activities have enabled these blooms to become more proli ﬁc.
+The lessons are that (1) cultural eutrophication via habitat
+alteration (e.g., wetland removal and deforestation) and
+increased nutrient loads (both N & P) entering into Upper
+Klamath Lake have turned a naturally eutrophic system into a
+hypertrophic one; (2) it makes little sense to attempt nutrient
+control in the downstream reservoirs without ﬁrst addressing
+the predominant source coming from the headwaters; and (3)
+watersheds are connected and should be managed across local-
+to-regional scales. Presently, the situation along the Klamath
+River remains unresolved; however, a broad coalition is now
+actively trying to solve it by reducing nutrient inputs, restoring
+wetlands and by moving forward on a series of dam removals
+that will be the largest such project in U.S. history.
+Unfortunately, this situation is often repeated elsewhere since
+most watersheds are experiencing accelerating anthropogenic
+impacts and most of these impaired rivers around the world
+have been dammed, thus the situation along the Klamath River
+is far from unique.
+In the following sections we will envision following a parcel
+of water originating from a headwater source as it moves down
+through higher order streams and rivers, through and out a lake
+or reservoir, before moving down an estuary and to the coast.
+Throughout the freshwater-to-marine continuum the parcel of
+water will traverse a variety of physicochemical gradients that
+strongly in ﬂuence biogeochemical cycles and phytoplankton
+growth potentials. Our primary focus as we move through the
+Figure 1. Conceptual diagram of interactive physical, chemical and biological controls on harmful algal bloom formation and proliferation along the
+freshwater-to-marine continuum.
+Environmental Science & Technology Feature
+DOI: 10.1021/acs.est.7b05950
+Environ. Sci. Technol. 2018, 52, 5519 −5529
+5520
+
+--- PDF 第 3 页 ---
+watershed will be to emphasize the key conditions that most
+strongly stimulate the overgrowth of harmful algal bloom taxa.
+Within each habitat we will highlight some of the management
+and mitigation techniques that have been successfully applied
+to reduce HAB impacts and to improve water quality. Our
+intent is not to provide an exhaustive review of all management
+strategies possible for a given ecosystem, but instead to
+challenge the reader to view eutrophication problems as
+watershed problems that are driven by a variety of
+interconnected factors that need to be thoughtfully addressed
+at both local and regional spatial scales. One commonality
+stressed throughout will be the importance of dual N and P
+reduction strategies. While this is well described in the
+literature,
+14−17 it is still often ignored, as documented in the
+following sections. Working at larger scales will require
+coalition building and creative thinking in order to develop
+mitigation strategies that function across management
+boundaries and jurisdictions.
+Because most of the geographic distance that the hypo-
+thetical parcel of water will travel takes place in freshwater,
+where cyanobacteria are the dominant bloom formers
+(CyanoHABs), this group will be prominently discussed in
+relation to its environmental drivers and controls. This is not to
+say that overgrowths of other phytoplankton groups cannot
+impose water quality impairment issues (e.g., golden algae and
+dinoﬂagellates that may cause ﬁsh kills), but broadly speaking
+cyanobacteria are a globally widespread problem in many
+watersheds. We also emphasize that common mitigation
+strategies are called out for speci ﬁc regions along the water
+parcel’s transit, but that most mitigation strategies can be
+applied to some degree across the entire freshwater-marine
+continuum.
+Since they are so widespread and problematic, an overview of
+key characteristics pertaining to the phylum Cyanobacteria will
+ﬁrst be introduced to the reader. Cyanobacteria are true
+bacteria, exhibiting prokaryotic features and behaviors. They
+exist primarily in two morphologically distinct groups broadly
+characterized as coccoidal or ﬁlamentous ( Figure 3 ). Coccoid
+cyanobacteria often aggregate into colonies that can accumulate
+at the water ’s surface as highly visible scums (e.g., Microcystis),
+but they may also occur as single-cells (e.g., Cyanobium or
+Synechococcus) that are dispersed throughout the photic zone of
+the water column. Most types cannot utilize atmospheric
+nitrogen (N
+2), and hence are dependent on organic and
+inorganic nitrogen supplied to or recycled within the water
+column. Free-living picoplanktonic (<2 μm diameter) coccoid
+genera make up an important, ubiquitous, and at times
+dominant (>50%) fraction of phytoplankton biomass along
+the continuum.
+18−21 Filamentous cyanobacteria are comprised
+of either undi ﬀerentiated, mostly non-N 2 ﬁxing genera (e.g.,
+Lyngbya, Oscillatoria, Planktothrix, and Phormidium)o rN 2-
+ﬁxing genera (diazotrophs) which possess biochemically
+Figure 2. Harmful algal bloom species representative of major
+taxonomic algal groups along the freshwater-to-marine continuum.
+Figure 3. Photomicrographs of representative harmful cyanobacterial
+(CyanoHAB) genera found along the freshwater to marine continuum.
+a and b show colonial and solitary coccoid forms of Microcystis and
+Synechococcus, respectively; c and d show the ﬁlamentous, non-
+diazotrophic genera, Oscillatoria and Lyngbya, respectively; e and f
+show the ﬁlamentous diazotrophic (heterocystous) genera, Dolicho-
+spermum and Cylindrospermopsis, respectively.
+Environmental Science & Technology Feature
+DOI: 10.1021/acs.est.7b05950
+Environ. Sci. Technol. 2018, 52, 5519 −5529
+5521
+
+
+===== Vörösmarty 等 - 2010 - Global threats to human water security and river biodiversity.pdf =====
+[页数：8]
+
+--- PDF 第 1 页 ---
+ARTICLE
+doi:10.1038/nature09440
+Global threats to human water security
+and river biodiversity
+C. J. V o¨ro¨smarty1*, P. B. McIntyre 2*{, M. O. Gessner 3, D. Dudgeon4, A. Prusevich5, P. Green1, S. Glidden5, S. E. Bunn 6,
+C. A. Sullivan7, C. Reidy Liermann 8 & P. M. Davies 9
+Protecting the world’s freshwater resources requires diagnosing threats over a broad range of scales, from global to local.
+Here we present the first worldwide synthesis to jointly consider human and biodiversity perspectives on water security
+using a spatial framework that quantifies multiple stressors and accounts for downstream impacts. We find that nearly
+80% of the world’s population is exposed to high levels of threat to water security. Massive investment in water
+technology enables rich nations to offset high stressor levels without remedying their underlying causes, whereas
+less wealthy nations remain vulnerable. A similar lack of precautionary investment jeopardizes biodiversity, with
+habitats associated with 65% of continental discharge classified as moderately to highly threatened. The cumulative
+threat framework offers a tool for prioritizing policy and management responses to this crisis, and underscores the
+necessity of limiting threats at their source instead of through costly remediation of symptoms in order to assure global
+water security for both humans and freshwater biodiversity.
+Water is widely regarded as the most essential of natural resources, yet
+freshwater systems are directly threatened by human activities1–3 and
+stand to be further affected by anthropogenic climate change4.W a t e r
+systems are transformed through widespread land cover change, urb-
+anization, industrialization and engineering schemes like reservoirs,
+irrigation and interbas in transfers that maximize human access to
+water1,5. The benefits of water provision to economic productivity2,6 are
+often accompanied by impairment to ecosystems and biodiversity, with
+potentially serious but unquantified costs
+3,7,8. Devising interventions to
+reverse these trends, including conventions9 and scientific assessments10
+to protect aquatic biodiversity and ensure the sustainability of water
+delivery systems11, requires frameworks to diagnose the primary threats
+to water security at a range of spatial scales from local to global.
+Water issues feature prominently in assessments of economic
+development6, ecosystem services 3, and their combination 12–14 .
+However, worldwide assessments of water resources 2 rely heavily on
+fragmented data often expressed as country-level statistics, seriously
+limiting efforts to prioritize their protection and rehabilitation 15.
+High-resolution spatial analyses have taken understanding of the
+human impact on the world’s oceans
+16,17 and the human footprint on
+land18 to a new level, but have yet to be applied to the formal assessment
+process for freshwater resources2 despite a recognized need19,20.
+The success of integrated water management strategies depends on
+striking a balance between human resource use and ecosystem pro-
+tection
+2,9,10,21. To test the degree to which this objective has been
+advanced globally, and to assess its potential value in the future,
+requires systematic accounting. An important first step is to develop
+a spatial picture of contemporary incident threats to human water
+security and biodiversity, where the term ‘incident’ refers to exposure
+to a diverse array of stressors at a given location. Many stressors
+threaten human water security and biodiversity through similar
+pathways, as for pollution, but they also influence water systems in
+distinct ways. Reservoirs, for example, convey few negative effects on
+human water supply, but substantially impact on aquatic biodiversity
+by impeding the movement of organisms, changing flow regimes and
+altering habitat. Similarly, non-native species threaten biodiversity
+but are typically inconsequential to human water security.
+Here we report the results of a global-scale analysis of threats to fresh
+water that, for the first time, considers human water security and
+biodiversity perspectives simultaneously within a spatial accounting
+framework. Our focus is on rivers, which serve as the chief source of
+renewable water supply for humans and freshwater ecosystems
+2,3.W e
+use river networks to redistribute the distinctive impacts of stressors on
+human water security and biodiversity along a continuum from head-
+waters to ocean, capturing spatial legacy effects ignored by earlier
+studies. Our framework incorporates all major classes of anthro-
+pogenic drivers of stress and enables an assessment of their aggregate
+impact under often divergent value systems for biodiversity and
+human water security. Enhancing the spatial resolution by orders-of-
+magnitude over previous studies (using 30 9 latitude/longitude grids)
+allows us to more rigorously test previous assertions on the state of the
+world’s rivers and to identify key sources of threat at sub-national
+spatial scales that are useful for environmental management. Finally,
+we make the first spatial assessment of the benefits accrued from tech-
+nological investments aimed at reducing threats to human water secur-
+ity, revealing previously unrecognized, global-scale consequences of
+local water management practices that are used extensively worldwide.
+Global patterns of incident threat
+Using a global geospatial framework 22, we merged a broad suite of
+individual stressors to produce two cumulative incident threat indices,
+one for human water security and one for biodiversity. The resulting
+1The Environmental CrossRoads Initiative, City University of New York, The City College of New York, New York, New York 10035, USA.2School of Natural Resources and Environment, University of Michigan,
+Ann Arbor, Michigan 48109, USA.3Department of Aquatic Ecology, Eawag: Swiss Federal Institute of Aquatic Science and Technology, and Institute of Integrative Biology (IBZ), ETH Zurich, 8600 Du¨ bendorf,
+Switzerland and Leibniz Institute of Freshwater Ecology and Inland Fisheries (IGB), 16775 Stechlin, Germany. 4Division of Ecology and Biodiversity, School of Biological Sciences, The University of Hong
+Kong, Hong Kong SAR, China. 5Water Systems Analysis Group, University of New Hampshire, Durham, New Hampshire 03824, USA. 6Australian Rivers Institute, Griffith University, Nathan, Queensland
+4111, Australia. 7School of Environmental Science and Management, Southern Cross University, New South Wales 2480, Australia. 8School of Aquatic and Fishery Sciences, University of Washington,
+Seattle, Washington 98195, USA. 9Centre of Excellence in Natural Resource Management, The University of Western Australia, Albany 6330, Australia.{Present address: Center for Limnology, University of
+Wisconsin, Madison, Wisconsin 53706, USA. *These authors contributed equally to this work.
+30 SEPTEMBER 2010 | VOL 467 | NATURE | 555
+Macmillan Publishers Limited. All rights reserved©2010
+--- PDF 第 2 页 ---
+maps reflect the central role of hydrology in spatially configuring
+environmental impacts, with local stressor loads routed downstream
+through digital river networks
+23 and adjusted for new sources and
+dilution (Supplementary Methods and Supplementary Fig. 1).
+Similar to an approach used for marine systems
+16,17, multiple stressors
+were combined using relative weights to derive cumulative threat
+indices. Stressors were expressed as 23 geospatial drivers organized
+under four themes (catchment disturbance, pollution, water resource
+development and biotic factors). Expert assessment of stressor impacts
+on human water security and biodiversity produced two distinct
+weighting sets, which in turn yielded separate maps of incident threat
+reflecting each perspective.
+We find that nearly 80% (4.8 billion) of the world’s population (for
+2000) lives in areas where either incident human water security or
+biodiversity threat exceeds the 75th percentile. Regions of intensive
+agriculture and dense settlement show high incident threat (Fig. 1), as
+exemplified by much of the United States, virtually all of Europe
+(excluding Scandinavia and northern Russia), and large portions of
+central Asia, the Middle East, the Indian subcontinent and eastern
+China. Smaller contiguous areas of high incident threat appear in
+central Mexico, Cuba, North Africa, Nigeria, South Africa, Korea
+and Japan. The impact of water scarcity accentuates threat to dry-
+lands, as is apparent in the desert belt transition zones across all
+continents (for example, Argentina, Sahel, Central Asia, Australian
+Murray–Darling basin).
+Spatial differentiation of incident threat also arises from the inter-
+action of multiple factors. China’s arid western provinces would be
+expected to show high threat due to minimal dilution potential, but
+sparse population and limited economic activity combine to keep
+indices low. In contrast, heavily populated and developed eastern
+China shows substantially higher threat, despite greater rainfall and
+dilution capacity, especially within the Yangtze basin. Other large
+rivers are incapable of fully attenuating the impacts of concentrated
+development. Over 30 of the 47 largest rivers, which collectively dis-
+charge half of global runoff to the oceans, show at least moderate
+threat levels (.0.5) at river mouth, with eight rivers (for human water
+security) and fourteen (for biodiversity) showing very high threat
+(.0.75).
+A strikingly small fraction of the world’s rivers remain unaffected
+by humans. Remote areas of the world including the high north
+(Siberia, Canada, Alaska) and unsettled parts of the tropical zone
+(Amazonia, northern Australia) show the lowest threat levels.
+Across remote areas (Fig. 1), incident threat arises largely from
+trans-boundary atmospheric pollution. A mere 0.16% of the Earth’s
+area experiences low scores for every contributing stressor (that is,
+lowest decile globally).
+Upstream–downstream transects of incident threat yield signatures
+of human water security or biodiversity conditions unique to each
+river that arise from the action of hydrology and networked flow paths
+(Fig. 2). Such transects highlight the diversity of stressors in river
+No appreciable flow
+No appreciable flow
+0.2 0.6
+0.4 0.80
+1
+Incident human water
+security threat
+0.2 0.6
+0.4 0.80
+1
+Incident biodiversity
+threat
+Figure 1 | Global geography of incident threat to human water security and
+biodiversity. The maps demonstrate pandemic impacts on both human water
+security and biodiversity and are highly coherent, although not identical
+(biodiversity threat 5 0.964 3 human water security threat 1 0.018; r 5 0.97,
+P , 0.001). Spatial correlations among input drivers (stressors) varied, but were
+generally moderate (mean | r | 5 0.34; n 5 253 comparisons). Regional maps
+exemplify main classes of human water security threat (see main text and
+Supplementary Fig. 4). Spatial patterns proved robust in a variety of sensitivity
+tests (Supplementary Methods and Supplementary Discussion). Threat indices
+are relative and normalized over discharging landmass.
+RESEARCH ARTICLE
+556 | NATURE | VOL 467 | 30 SEPTEMBER 2010
+Macmillan Publishers Limited. All rights reserved©2010
+--- PDF 第 3 页 ---
+systems, combining the accumulation of diffuse non-point source
+pollutants with dilution by less impacted tributaries, often punctuated
+by point sources from large urbanized areas. Levels of threat often
+grow in the downstream direction (for example, the Huang He and
+Nile rivers), indicating the accumulation of residual stressor impacts
+generated upstream and augmented by dense development along
+major river corridors. The Amazon shows the reverse, with impacts
+from human-dominated source areas in Peru and Bolivia persisting
+but progressively diluted downstream. Even sparsely settled basins
+like the Lena in Siberia with generally low threat can show the impact
+of development near the river mouth. The proliferation of densely
+settled areas in the coastal zone including mega-cities means that its
+many rivers show high threat over virtually their entire length (for
+example, Paraı´ba do Sul (Sa ˜o Paulo state), Pasig (Manila), Ogun
+(Lagos)).
+Our results agree with recent field surveys, underscoring the dire
+state of river health. Recent sampling of rivers across the United States
+showed impairment across 750,000 km (50%) of sampled river length
+and demonstrated the coincidence of multiple stressors, with agricul-
+tural factors predominant
+24. In China, 45% of major river reaches
+surveyed in 2008 were moderately to badly polluted 25. Reviews of
+global pollution based on water monitoring26 and modelling studies27
+have shown broadly similar patterns to our threat maps. Our results
+are also congruent with previous threat assessments conducted at the
+coarser catchment and ecoregional scales
+7,28 (Supplementary
+Discussion), yet provide the much greater levels of spatial detail
+needed for environmental planning and management.
+Despite the variety of stressors that we considered, our study and all
+previous assessments
+7,28 of anthropogenic impacts are conservative
+owing to insufficient information on pharmaceutical and other syn-
+thetic compounds, mining, interbasin water transfers, and other com-
+monplace stressors1,3. Our current inability to account for in-stream
+transformations, stressor synergies 21, concentrated impacts during
+low flow periods, and threats to smaller streams ( #Strahler order 5;
+1:62,500 scale) 23 are additional limitations. Finally, uncertainties in
+stressor data are inevitable, but our standardization procedures lim-
+ited their influence on our results (Supplementary Information).
+Chief determinants of global threat
+Globally, the catchment disturbance, pollution, and water resource
+development themes are spatially well correlated (r $ 0.75 for human
+water security, P , 0.001; r $ 0.62 for biodiversity, P , 0.001;
+n 5 46,517 grid cells), reflecting congruent gradients of human activ-
+ities and their impacts (Supplementary Table 3). Biotic factors are less
+strongly correlated with other themes ( r # 0.37 for human water
+security, P , 0.001; r # 0.44 for biodiversity, P , 0.001), reflecting
+the spatial decoupling of fish species introductions from human
+population density (Supplementary Table 3) and the broad distri-
+bution of inland fisheries. Incident threats to human water security
+and biodiversity are themselves well correlated (Fig. 1), with the high-
+est levels in heavily settled regions.
+In areas of high incident threat (. 0.75), water resource develop-
+ment and pollution are dominant contributing themes for both
+human water security and biodiversity (Fig. 3), and they typically
+occur together. Their combined importance derives from the water-
+borne nature of the stressors: water pollution distributed throughout
+the world’s rivers is broadly coincident with the widespread presence
+of engineering works that enable the overuse and mismanagement of
+water in many locations. Catchment disturbance and biotic factors
+have a secondary role in high incident threat areas as their stressors
+often represent more localized effects.
+High levels of incident human water security and biodiversity
+threat emerge only from the spatial concordance of high scores for
+many stressors (Fig. 3). Stressors within the catchment disturbance
+and pollution themes generally act in unison across human water
+security and biodiversity, highlighting shared sources of impact, with
+cropland the predominant catchment stressor and nutrient, pesticide
+and organic loads dominating pollution sources. For the remaining
+themes, stressors act more independently, reflecting distinctions
+between human water security and biodiversity perspectives.
+Stressors associated with impoundments and flow depletion are the
+clearest sources of biodiversity threat by directly degrading habitat,
+while negligibly affecting human water security. These results high-
+light the diverse and unique sets of stressor impacts confronting
+rehabilitation efforts in high impact areas, and argue for replacing
+current fragmentary approaches to management with integrative
+strategies that deliberately alleviate multiple sources of threat
+29.
+Reducing threats to human water security
+Our incident threat maps do not reflect technological investments
+that can improve human water security. To capture this effect, we
+derived an ‘investment benefits factor’, depicting supply stabilization,
+improved water services and access to waterways, then used it to
+calculate an ‘adjusted human water security threat’. Comparison of
+incident and adjusted human water security threats reveals that tech-
+nological investments produce globally significant, positive impacts
+on human water security and substantially reconfigure exposure to
+threat (Fig. 4 and Supplementary Information). Highly developed
+Distance to ocean (km)
+ 
+Huang He
+3,500 3,000 2,500 2,000 1,500 1,000 500 0
+0
+0.2
+0.4
+0.6
+0.8
+1
+ 
+Amazon
+4,500 4,000 3,500 3,000 2,500 2,000 1,500 1,000 500 0
+0
+0.2
+0.4
+0.6
+0.8
+1
+ 
+Lena
+4,000 3,500 3,000 2,500 2,000 1,500 1,000 500 0
+ 
+Uganda
+Mixture of
+White + Blue
+Nile waters
+Ethiopia
+Nile
+Lake
+Victoria
+headwaters Settlements
+on mainstem Aswan
+High Dam
+Cairo
+Egypt
+Natl
+parks
+Sudan
+Atbara R.
+4,000 3,000 2,000 1,000 05,000
+Biodiversity threat index
+Figure 2 | Incident biodiversity threat transects from headwaters to ocean.
+Distinctive patterns characterize each river system resulting from complex
+spatial patterns of stressor loadings across the catchment plus mixing of higher
+and lower concentration tributary waters through river networks. Transects
+represent the collective impact of stressors operating within particular
+development settings, and thus serve to diagnose the chief factors giving rise to
+threat or to identify critical areas at risk, as shown for the Nile (Natl, National).
+Threat indices depict conditions over the full basin at set distances from river
+mouth, but can be reconfigured to track individual reaches or tributary sub-
+basins.
+ARTICLE RESEARCH
+30 SEPTEMBER 2010 | VOL 467 | NATURE | 557
+Macmillan Publishers Limited. All rights reserved©2010
+
+===== Yin 等 - 2024 - Spatial response of water level and quality shows more significant heterogeneity during dry seasons.pdf =====
+[页数：14]
+
+--- PDF 第 1 页 ---
+1
+Vol.:(0123456789)Scientific Reports |         (2024) 14:8373  | https://doi.org/10.1038/s41598-024-59129-w
+www.nature.com/scientificreports
+Spatial response of water level 
+and quality shows more significant 
+heterogeneity during dry seasons 
+in large river‑connected lakes
+Yingze Yin 1,2, Rui Xia 2,3*, Xiaoyu Liu 2,4, Yan Chen 2,3,5, Jinxi Song 1 & Jinghui Dou 1,2
+The spatial response mechanism of hydrology and water quality of large river ‑connected lakes is 
+very complicated. In this study, we developed a spatial response analysis method that couples 
+wavelet correlation analysis (WTC) with self‑organizing maps (SOM), revealing the spatial response 
+and variation of water level and water quality in Poyang Lake, China’s largest river‑connected lake, 
+over the past decade. The results show that: (1) there was significant spatial heterogeneity in water 
+level and quality during the dry seasons (2010–2018) compared to other hydrological stages. (2) We 
+identified a more pronounced difference in response of water level and quality between northern and 
+southern parts of Poyang Lake. As the distance increases from the northern lake outlet, the impact of 
+rising water levels on water quality deterioration intensified during the dry seasons. (3) The complex 
+spatial heterogeneity of water level and quality response in the dry seasons is primarily influenced by 
+water level fluctuations from the northern region and the cumulative pollutant entering the lake from 
+the south, which particularly leads to the reversal of the response in the central area of Poyang Lake. 
+The results of this study can contribute to scientific decision‑making regarding water environment 
+zoning management in large river‑connected lakes amidst complex environment conditions.
+Keywords Spatial response, Water level, Water quality, River-connected lake, Wavelet correlation (WTC), 
+Self-organizing map (SOM)
+The hydrological rhythm and water quality changes in the confluence area of river–lake systems exhibit a high 
+degree of complexity and  uncertainty1,2. Affected by the backward flow and jacking of the mainstream of rivers, 
+the response of lake water level and water quality shows typical non-stationary  characteristics3. Due to factors 
+like basin topography, hydrological situation and complicated river–lake  relationship4, spatial differences in the 
+hydrological environment of river-connected lakes can also be substantial. During flood seasons, fresh water 
+entering the lake dilutes pollutants, while nutrients from the main water channel are transported to the nearshore 
+area, promoting primary  production5,6. However, when floodwaters recede, organic particles and nutrients are 
+carried back to the main channel, worsening the environment of river-connected  lakes7. In low-connected hydro-
+logical states, the hydrodynamic force in some areas may not be enough to naturally remove excess nutrients, 
+leading to increasing spatial differences in water quality within the  lakes8. Well-known river-connected lakes 
+like  Usumacinta9, Tonle Sap  Lake10, and Poyang  Lake11 all experience poorer water quality and greater spatial 
+heterogeneity during the dry seasons compared to the wet seasons. This issue poses a challenge for interdisci -
+plinary research combining hydrology and environmental studies.
+In recent years, natural hydrological patterns of many lakes have been altered for various purposes, such as 
+flood control, power generation, maintaining shipping and ecological water demand. These interventions have 
+resulted in more frequent extreme water level variations and unknown ecological and environmental  impacts12. 
+OPEN
+1Shaanxi Key Laboratory of Earth Surface System and Environmental Carrying Capacity, College of Urban and 
+Environmental Sciences, Northwest University, Xi’an 710127, China. 2State Key Laboratory of Environmental 
+Criteria and Risk Assessment, Chinese Research Academy of Environmental Sciences, Beijing 100012, 
+China. 3National Joint Research Center for Ecological Conservation and High-Quality Development of the Yellow 
+River Basin, Beijing 100012, China. 4National Engineering Laboratory for Lake Pollution Control and Ecological 
+Restoration, Chinese Research Academy of Environmental Sciences, Beijing 100012, China. 5Chongqing Institute 
+of Green and Intelligent Technology, Chinese Academy of Sciences, Chongqing 400714, China. *email: xiarui@
+craes.org.cn
+--- PDF 第 2 页 ---
+2
+Vol:.(1234567890)Scientific Reports |         (2024) 14:8373  | https://doi.org/10.1038/s41598-024-59129-w
+www.nature.com/scientificreports/
+However, research on the changing relationship between water level and water quality in highly dynamic lakes 
+and the mechanisms behind their complex spatial heterogeneity is still lacked. Poyang Lake, as a globally recog-
+nized river-connected lake, is not only China’s largest freshwater lake but also one of the most remarkable lakes in 
+Northeast Asia. Throughout the year, Poyang Lake experiences a seasonal water level fluctuation exceeding 10 m, 
+presenting a unique hydrological phenomenon where the lake transforms into a river form and then reverts back 
+to a lake  form13. However, since the twenty-first century, the dry seasons of Poyang Lake have been advancing and 
+prolonging gradually. The annual average water area and volume have decreased, and the degradation of water 
+quality and ecological environment  persisted14,15. The understanding of the response mechanism of hydrological 
+variations and water quality changes in the lake remains unclear, especially considering the complex spatial scale 
+of hydrological and water environment data. Unveiling the spatial distribution pattern of the water environment’s 
+response under complex hydrological conditions poses a substantial  challenge16.
+Studying the relationship between water level and water quality in lakes is crucial due to the nonlinear and 
+cumulative nature of changes in the hydrological  environment17. Previous studies have examined this relation-
+ship, but the findings have been inconsistent. For instance, studies on river-connected lakes like Poyang Lake 
+and Dongting Lake have shown a negative correlation between water level and the concentration of nitrogen 
+and phosphorus  nutrients5,11,18. However, these studies have overlooked the potential nonlinear changes within 
+this relationship. To address this issue, wavelet correlation analysis (WTC) has emerged as a valuable tool for 
+identifying nonlinear temporal patterns in hydrological and environmental  responses19. WTC analyses have 
+indicated that the correlation between water level and nutrient concentration in rivers and lakes is  nonlinear20. 
+In particular, the study on large river-connected lake has shown that the hydrological conditions and water 
+quality do not always follow a stable one-way response  mechanism3. The substantial increase in hydrological 
+fluctuation amplitude can significantly impact the relationship between water level and water quality. However, 
+although WTC provides insights into the nonlinear aspect, it does not explain spatial heterogeneity. Therefore, it 
+is necessary to explore the spatial distribution differences and evolutionary processes of the response relationship 
+in a scientific and visually appealing manner.
+Therefore, our study aims to uncover the spatial patterns and variations of nonlinear response between water 
+level and quality in Poyang Lake, the largest river-connected lake in China. Our specific objectives include: 
+(1) Identify the spatial heterogeneity of water level and water quality in Poyang Lake from 2010 to 2018 and 
+determine the most significant hydrological stage and its spatial characteristic. (2) Quantitatively describe the 
+intensity and relative phase of the correlation between water level and water quality at 13 sampling sites in the 
+lake using WTC. We will then use self-organizing map (SOM) to cluster the samples based on these two correla-
+tion variables. (3) Divide the lake into typical areas based on the spatial differentiation patterns of the nonlinear 
+response clusters. Additionally, we will discuss the key factors that may contribute to these spatial differences.
+Materials and methods
+Study area
+Poyang Lake, located in Jiangxi Province in China, is the largest freshwater lake in the country and stands out 
+for its natural connection with the Y angtze  River13. It receives water primarily from five rivers: Gan, Fu, Xin, 
+Rao, and Xiu River, accounting for about 89% of the total  inflow21. After being controlled and stored, the lake 
+water is discharged into the Y angtze River through a narrow northern outlet. Poyang Lake plays a crucial role 
+in China, contributing over 18% of the total runoff of the Y angtze River and supporting approximately 40% of 
+the country’s population. The surrounding area is characterized by farmland, woodland, and wetland habitats.
+Affected by the subtropical monsoon, the average annual precipitation in Poyang Lake ranges from 1450 to 
+1550 mm, with the majority falling between May and September, accounting for about 60% of the total rainfall. 
+The complex interaction of irregular precipitation distribution, inflowing rivers, and the Y angtze River leads 
+to water level fluctuations in Poyang Lake, ranging from below 8 m to above 20 m. The lake itself also exhibits 
+unique topographical features, including high-flow channels, gently undulating flood plains, bays, and  islands22.
+Data collection and water quality assessment method
+In this study, the monthly water quality data of 13 points from 2010 to 2018 were obtained from Jiangxi Ecological 
+Environment Monitoring Center (Fig. 1). To comprehensively assess the changes in water quality, according to 
+the relevant requirements of the "Surface Water Environmental Quality Evaluation Method (Trial)", we selected 
+permanganate index, chemical oxygen demand, five-day biochemical oxygen demand, ammonia nitrogen, and 
+total phosphorus as the water quality evaluation indicators. These parameters were used to calculate the com -
+prehensive water quality index (CWQI), with Class III water quality established by the Environmental Quality 
+Standard for Surface Water of China (No.: GB3838-2002) serving as the benchmark (the higher the CWQI value, 
+the worse the water quality)24. The calculation formula is as follows:
+where  Ci is the measured value of the ith parameter,  C0 is the standard value of the ith parameter, and n is 
+the number of parameters. In this paper,  C0(CODmn) = 6 mg/L,  C0 (COD) = 20 mg/L,  C0  (BOD5) = 4 mg/L,  C0 
+ (NH3-N) = 1 mg/L, and  C0 (TP) = 0.05 mg/L.
+In addition, the water level data of Xingzi Station and Kangshan Station are obtained through Hydrological 
+Y earbook of Jiangxi Province, China (http:// tjj. jiang xi. gov. cn/).
+(1)CWQI = 1/n
+n∑
+i=1
+ci/c0
+--- PDF 第 3 页 ---
+3
+Vol.:(0123456789)Scientific Reports |         (2024) 14:8373  | https://doi.org/10.1038/s41598-024-59129-w
+www.nature.com/scientificreports/
+Method for identifying spatial response of water level and water quality
+In this study, we employ mathematical and statistical methodologies to analyze water level and quality data from 
+13 sampling sites in Poyang Lake (2010–2018) (Fig.  2). Firstly, to account for the typical seasonal variation of 
+Poyang Lake, we use the seasonal and trend decomposition using loess (STL) method to characterize seasonal 
+dynamics by separating long-term trends from seasonal variations. Significance of trend changes is determined 
+using the Mann–Kendall (M–K) and Pettitt tests. Following this, we identify the hydrological stage with the most 
+spatial heterogeneity. Secondly, we use WTC analysis to capture the nonlinear relationship between water level 
+fluctuations and water quality changes. To explain spatial dimensions, we incorporate SOM analysis, integrating 
+hierarchical clustering outcomes for temporal and spatial distribution characteristics. Ultimately, we propose a 
+methodology centered on WTC-SOM for identifying the spatial distribution of the water level and water quality 
+response in large river-connected lakes.
+The seasonal and trend decomposition using Loess (STL)
+The Seasonal and Trend decomposition using Loess (STL) method is a statistical approach for analyzing time 
+series data. In this method, a robust loess weighted regression is used as a smoother to fit a weighted polynomial 
+regression to the observed data over  time25. The weights assigned to each data point decrease as the distance 
+from the point to the observation window increases. By applying the loess smoother, the time series Yt of time 
+T(t) can be decomposed into three components:
+where Yt is the long-term trend, St is the seasonality and Rt is the  residual26. The trend component represents the 
+overall long-term change in the time series, whereas the seasonal component captures the periodic fluctuations 
+that occur within each  season27. Trend and seasonal components extracted from hydrological and water quality 
+data can be regarded as relatively independent components, and random interference can be avoided. In this 
+study, the “stats” package in R is utilized to implement the STL method.
+Wavelet correlation analysis (WTC)
+Wavelet correlation analysis is widely recognized as the optimal approach for examining the correlation between 
+nonlinear time  series19. This sophisticated technique enables the assessment of both the magnitude and phase 
+relationship of two time series in the time–frequency domain by discerning frequency bands and time  intervals28. 
+For two time series x and y, WTC can be defined as:
+(2)Yt = Tt + St + Rt (t = 1, 2, 3,..., T)
+(3)R2
+n(s) =
+⏐⏐S(s−1WXY
+n (s))
+⏐⏐2
+/S(s−1⏐⏐WX
+n (s)
+⏐⏐2
+) · S(s−1⏐⏐WY
+n (s)
+⏐⏐2
+)
+Figure 1.  Schematic view of the study area. (a) The Y angtze River Basin, China; (b) water system in middle 
+reach of Y angtze (c) Poyang Lake tributary river inlets, the lake outlet and sampling sites—created using ArcGIS 
+v10.223.

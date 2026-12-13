@@ -1,0 +1,405 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 湖泊是维持区域生态安全与水资源供给的重要生态系统，其水质状况直接关系到饮用水安全、流域生态稳定及社会经济可持续发展。近年来，受气候变化、城市扩张及流域人类活动增强等多重因素影响，全国部分湖泊呈现富营养化加剧、溶解氧下降及藻华频发等问题。湖泊水质变化过程具有显著的非线性、时变性与空间异质性特征，不同湖泊之间在水质演变方向、变化速率及动态波动特征方面存在明显差异。因此，需要从长时序监测数据中识别湖泊水质演变规律，并实现未来变化趋势的有效预测。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  04 研究方法</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">数据预处理：清洗、标准化与周期特征提取</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">17 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: 文本框 27
+    elementType: text
+    bounds: [56, 119, 848, 21.8]
+    content:
+      text: |-
+        <p>核心目的：形成质量可控、口径一致、可由“趋势—速率—预测”三阶段共用的数据集。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text20
+  - elementId: 矩形 28
+    elementType: shape
+    bounds: [56, 175, 154, 194]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F3F6F8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 文本框 29
+    elementType: text
+    bounds: [68, 187, 130, 21.8]
+    content:
+      text: |-
+        <p>01</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text27
+  - elementId: 文本框 30
+    elementType: text
+    bounds: [68, 227, 130, 21.8]
+    content:
+      text: |-
+        <p>原始数据对齐</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text14
+  - elementId: 文本框 31
+    elementType: text
+    bounds: [68, 282, 130, 21.8]
+    content:
+      text: |-
+        <p>统一湖泊 ID、月份与指标字段；检查重复记录和时间缺口。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text16
+  - elementId: 文本框 32
+    elementType: text
+    bounds: [210, 252, 16, 21.8]
+    content:
+      text: |-
+        <p style="text-align: right;">→</p>
+      wrap: true
+      align:
+        - right
+        - top
+      style: $text28
+  - elementId: 矩形 33
+    elementType: shape
+    bounds: [226, 175, 154, 194]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F3F6F8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 文本框 34
+    elementType: text
+    bounds: [238, 187, 130, 21.8]
+    content:
+      text: |-
+        <p>02</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text27
+  - elementId: 文本框 35
+    elementType: text
+    bounds: [238, 227, 130, 21.8]
+    content:
+      text: |-
+        <p>缺失值修复</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text14
+  - elementId: 文本框 36
+    elementType: text
+    bounds: [238, 282, 130, 21.8]
+    content:
+      text: |-
+        <p>KNN 插补结合时序线性插值；记录缺失位置与插补比例。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text16
+  - elementId: 文本框 37
+    elementType: text
+    bounds: [380, 252, 16, 21.8]
+    content:
+      text: |-
+        <p style="text-align: right;">→</p>
+      wrap: true
+      align:
+        - right
+        - top
+      style: $text28
+  - elementId: 矩形 38
+    elementType: shape
+    bounds: [396, 175, 154, 194]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F3F6F8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 文本框 39
+    elementType: text
+    bounds: [408, 187, 130, 21.8]
+    content:
+      text: |-
+        <p>03</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text27
+  - elementId: 文本框 40
+    elementType: text
+    bounds: [408, 227, 130, 21.8]
+    content:
+      text: |-
+        <p>异常检测复核</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text14
+  - elementId: 文本框 41
+    elementType: text
+    bounds: [408, 282, 130, 21.8]
+    content:
+      text: |-
+        <p>3σ 初筛 + Isolation Forest 复检；保留标记与处理日志。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text16
+  - elementId: 文本框 42
+    elementType: text
+    bounds: [550, 252, 16, 21.8]
+    content:
+      text: |-
+        <p style="text-align: right;">→</p>
+      wrap: true
+      align:
+        - right
+        - top
+      style: $text28
+  - elementId: 矩形 43
+    elementType: shape
+    bounds: [566, 175, 154, 194]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F3F6F8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 文本框 44
+    elementType: text
+    bounds: [578, 187, 130, 21.8]
+    content:
+      text: |-
+        <p>04</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text27
+  - elementId: 文本框 45
+    elementType: text
+    bounds: [578, 227, 130, 21.8]
+    content:
+      text: |-
+        <p>Min-Max 标准化</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text14
+  - elementId: 文本框 46
+    elementType: text
+    bounds: [578, 282, 130, 21.8]
+    content:
+      text: |-
+        <p>消除 WT、DO、TN、TP 量纲差异，统一模型输入尺度。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text16
+  - elementId: 文本框 47
+    elementType: text
+    bounds: [720, 252, 16, 21.8]
+    content:
+      text: |-
+        <p style="text-align: right;">→</p>
+      wrap: true
+      align:
+        - right
+        - top
+      style: $text28
+  - elementId: 矩形 48
+    elementType: shape
+    bounds: [736, 175, 154, 194]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F3F6F8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 文本框 49
+    elementType: text
+    bounds: [748, 187, 130, 21.8]
+    content:
+      text: |-
+        <p>05</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text27
+  - elementId: 文本框 50
+    elementType: text
+    bounds: [748, 227, 130, 21.8]
+    content:
+      text: |-
+        <p>周期特征提取</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text14
+  - elementId: 文本框 51
+    elementType: text
+    bounds: [748, 282, 130, 21.8]
+    content:
+      text: |-
+        <p>FFT 识别主周期、频率与振幅；输出标准化长时序数据集。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text16
+  - elementId: 矩形 52
+    elementType: shape
+    bounds: [56, 393, 540, 66]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F7F2E8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 矩形 53
+    elementType: shape
+    bounds: [56, 393, 5, 66]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#B9975B"
+    border:
+      style: solid
+      width: 0.8
+      color: "#B9975B"
+  - elementId: 文本框 54
+    elementType: text
+    bounds: [74, 403, 118, 21.8]
+    content:
+      text: |-
+        <p>避免信息泄漏</p>
+      color: "#163A5F"
+      fontSize: 13
+      bold: true
+      fontFamily: 微软雅黑, 微软雅黑
+      wrap: true
+      align:
+        - left
+        - middle
+  - elementId: 文本框 55
+    elementType: text
+    bounds: [198, 402, 382, 21.8]
+    content:
+      text: |-
+        <p>归一化参数仅由训练集拟合，再应用于验证集与测试集。</p>
+      wrap: true
+      align:
+        - left
+        - middle
+      style: $text15
+  - elementId: 文本框 56
+    elementType: text
+    bounds: [622, 398, 282, 21.8]
+    content:
+      text: |-
+        <p>软件：Python
+        Pandas · Scikit-learn · NumPy</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text15

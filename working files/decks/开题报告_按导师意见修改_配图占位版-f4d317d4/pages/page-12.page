@@ -1,0 +1,243 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 研究目的依据开题报告“2.1 研究目标”提炼为三项：一是构建长期趋势分析框架，识别四项指标的变化方向、变化强度及时空分异；二是系统刻画水质波动过程与动态演变特征，比较不同模型对复杂动态特征的响应差异；三是构建统一的多模型预测与集成分析框架，提高预测精度、稳定性与泛化能力。研究意义对应原稿三个方面：理论意义在于比较不同模型对趋势、波动及长时序依赖的表达能力；方法意义在于形成“趋势—速率—预测”一体化比较与集成分析路径；应用价值在于为水环境监测预警、富营养化风险预警与精细化管理提供支撑。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  02 目的与意义</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">目的与意义</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">12 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: purpose-label
+    elementType: text
+    bounds: [56, 126, 360, 30]
+    content:
+      text: |-
+        <p>研究目的</p>
+      wrap: false
+      style: $text2
+  - elementId: significance-label
+    elementType: text
+    bounds: [526, 126, 360, 30]
+    content:
+      text: |-
+        <p>研究意义</p>
+      wrap: false
+      style: $text2
+  - elementId: purpose-head-rule
+    elementType: line
+    bounds: [56, 168, 380, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: significance-head-rule
+    elementType: line
+    bounds: [526, 168, 378, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: objective-divider
+    elementType: line
+    bounds: [480, 126, 1, 346]
+    viewBox:
+      - 1
+      - 1
+    points: 0.5,0 0.5,1
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: purpose-num-0
+    elementType: text
+    bounds: [56, 190, 40, 28]
+    content:
+      text: |-
+        <p>01</p>
+      wrap: false
+      style: $text11
+  - elementId: purpose-head-0
+    elementType: text
+    bounds: [108, 190, 328, 30]
+    content:
+      text: |-
+        <p>识别长期趋势与时空分异</p>
+      wrap: false
+      style: $text19
+  - elementId: purpose-desc-0
+    elementType: text
+    bounds: [108, 228, 328, 48]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">构建趋势分析框架，识别四项指标的变化方向、强度及时空分异。</p>
+      wrap: true
+      style: $text12
+  - elementId: purpose-num-1
+    elementType: text
+    bounds: [56, 288, 40, 28]
+    content:
+      text: |-
+        <p>02</p>
+      wrap: false
+      style: $text11
+  - elementId: purpose-head-1
+    elementType: text
+    bounds: [108, 288, 328, 30]
+    content:
+      text: |-
+        <p>刻画动态速率与波动特征</p>
+      wrap: false
+      style: $text19
+  - elementId: purpose-desc-1
+    elementType: text
+    bounds: [108, 326, 328, 48]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">分析不同湖泊与指标的变化速率，比较模型对复杂动态过程的响应差异。</p>
+      wrap: true
+      style: $text12
+  - elementId: purpose-num-2
+    elementType: text
+    bounds: [56, 386, 40, 28]
+    content:
+      text: |-
+        <p>03</p>
+      wrap: false
+      style: $text11
+  - elementId: purpose-head-2
+    elementType: text
+    bounds: [108, 386, 328, 30]
+    content:
+      text: |-
+        <p>构建多模型集成预测框架</p>
+      wrap: false
+      style: $text19
+  - elementId: purpose-desc-2
+    elementType: text
+    bounds: [108, 424, 328, 48]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">统一比较模型性能，融合多源特征，提高预测精度、稳定性与泛化能力。</p>
+      wrap: true
+      style: $text12
+  - elementId: significance-head-0
+    elementType: text
+    bounds: [526, 190, 350, 30]
+    content:
+      text: |-
+        <p>理论意义</p>
+      wrap: false
+      style: $text19
+  - elementId: significance-desc-0
+    elementType: text
+    bounds: [526, 228, 378, 52]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">比较不同模型对趋势、波动及长时序依赖的表达能力，为复杂环境时序建模提供理论参考。</p>
+      wrap: true
+      style: $text12
+  - elementId: significance-head-1
+    elementType: text
+    bounds: [526, 288, 350, 30]
+    content:
+      text: |-
+        <p>方法意义</p>
+      wrap: false
+      style: $text19
+  - elementId: significance-desc-1
+    elementType: text
+    bounds: [526, 326, 378, 52]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">构建“趋势—速率—预测”一体化框架，形成统一比较与集成分析的技术路径。</p>
+      wrap: true
+      style: $text12
+  - elementId: significance-head-2
+    elementType: text
+    bounds: [526, 386, 350, 30]
+    content:
+      text: |-
+        <p>应用价值</p>
+      wrap: false
+      style: $text19
+  - elementId: significance-desc-2
+    elementType: text
+    bounds: [526, 424, 378, 52]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">为湖泊水环境监测预警、富营养化风险预警及精细化管理提供方法支撑。</p>
+      wrap: true
+      style: $text12

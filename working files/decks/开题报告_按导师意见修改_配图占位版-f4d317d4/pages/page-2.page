@@ -1,0 +1,175 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: |-
+  本次汇报严格按照六个章节展开。第一章介绍湖泊生态问题、现实挑战和修复管理需求；第二章说明研究目标以及理论意义、方法意义；第三章介绍三项研究内容和拟解决的关键问题；第四章逐项说明对应研究方法，并汇报整体技术路线与实验设计；第五章介绍开题前已经完成的工作和现有条件；第六章说明后续时间安排与预期研究成果。
+  汇报重点放在研究内容与研究方法，突出趋势特征、速率特征向集成预测递进衔接的关系。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  开题报告</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">目录</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">02 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: toc-num-0
+    elementType: text
+    bounds: [110, 162, 46, 36]
+    content:
+      text: |-
+        <p>1</p>
+      wrap: false
+      style: $text7
+  - elementId: toc-head-0
+    elementType: text
+    bounds: [180, 162, 285, 36]
+    content:
+      text: |-
+        <p>研究背景</p>
+      color: "#17365D"
+      fontSize: 32
+      bold: true
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: toc-num-1
+    elementType: text
+    bounds: [110, 267, 46, 36]
+    content:
+      text: |-
+        <p>2</p>
+      wrap: false
+      style: $text7
+  - elementId: toc-head-1
+    elementType: text
+    bounds: [180, 267, 285, 36]
+    content:
+      text: |-
+        <p>目的与意义</p>
+      color: "#17365D"
+      fontSize: 32
+      bold: true
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: toc-num-2
+    elementType: text
+    bounds: [110, 372, 46, 36]
+    content:
+      text: |-
+        <p>3</p>
+      wrap: false
+      style: $text7
+  - elementId: toc-head-2
+    elementType: text
+    bounds: [180, 372, 285, 36]
+    content:
+      text: |-
+        <p>研究内容</p>
+      wrap: false
+      style: $text8
+  - elementId: toc-num-3
+    elementType: text
+    bounds: [500, 162, 46, 36]
+    content:
+      text: |-
+        <p>4</p>
+      wrap: false
+      style: $text7
+  - elementId: toc-head-3
+    elementType: text
+    bounds: [570, 162, 285, 36]
+    content:
+      text: |-
+        <p>研究方法</p>
+      wrap: false
+      style: $text8
+  - elementId: toc-num-4
+    elementType: text
+    bounds: [500, 267, 46, 36]
+    content:
+      text: |-
+        <p>5</p>
+      wrap: false
+      style: $text7
+  - elementId: toc-head-4
+    elementType: text
+    bounds: [570, 267, 285, 36]
+    content:
+      text: |-
+        <p>研究进展</p>
+      wrap: false
+      style: $text8
+  - elementId: toc-num-5
+    elementType: text
+    bounds: [500, 372, 46, 36]
+    content:
+      text: |-
+        <p>6</p>
+      wrap: false
+      style: $text7
+  - elementId: toc-head-5
+    elementType: text
+    bounds: [570, 372, 285, 36]
+    content:
+      text: |-
+        <p>后续计划</p>
+      wrap: false
+      style: $text8

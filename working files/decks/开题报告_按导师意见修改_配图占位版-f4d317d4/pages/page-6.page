@@ -1,0 +1,233 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 湖泊是维持区域生态安全与水资源供给的重要生态系统，其水质状况直接关系到饮用水安全、流域生态稳定及社会经济可持续发展。近年来，受气候变化、城市扩张及流域人类活动增强等多重因素影响，全国部分湖泊呈现富营养化加剧、溶解氧下降及藻华频发等问题。湖泊水质变化过程具有显著的非线性、时变性与空间异质性特征，不同湖泊之间在水质演变方向、变化速率及动态波动特征方面存在明显差异。因此，需要从长时序监测数据中识别湖泊水质演变规律，并实现未来变化趋势的有效预测。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  01 研究背景</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">有害藻华由多因子耦合驱动</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">06 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: 矩形 27
+    elementType: shape
+    bounds: [56, 132, 548, 294]
+    shapeName: rect
+    fill:
+      type: solid
+      color: $lt1
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 图片 29
+    elementType: image
+    bounds: [60, 138.5, 540, 281]
+    cropShape:
+      shapeName: rect
+    src: media/image-3.png
+    fit:
+      mode: fill
+  - elementId: 文本框 30
+    elementType: text
+    bounds: [56, 435, 548, 21.8]
+    content:
+      text: |-
+        <p>图源：Paerl et al., Environmental Science &amp; Technology, 2018, Fig. 1</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text13
+  - elementId: 矩形 31
+    elementType: shape
+    bounds: [630, 132, 274, 88]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#EAF4FA"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 矩形 32
+    elementType: shape
+    bounds: [630, 132, 5, 88]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0879B8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#0879B8"
+  - elementId: 文本框 33
+    elementType: text
+    bounds: [648, 146, 242, 21.8]
+    content:
+      text: |-
+        <p>营养盐输入</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text14
+  - elementId: 文本框 34
+    elementType: text
+    bounds: [648, 180, 242, 21.8]
+    content:
+      text: |-
+        <p>农业、城市与工业来源的 N、P 过量输入推动富营养化。（Paerl et al., 2018）</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text15
+  - elementId: 矩形 35
+    elementType: shape
+    bounds: [630, 234, 274, 88]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#EAF5F2"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 矩形 36
+    elementType: shape
+    bounds: [630, 234, 5, 88]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#2D8C88"
+    border:
+      style: solid
+      width: 0.8
+      color: "#2D8C88"
+  - elementId: 文本框 37
+    elementType: text
+    bounds: [648, 248, 242, 21.8]
+    content:
+      text: |-
+        <p>气候与水文</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text14
+  - elementId: 文本框 38
+    elementType: text
+    bounds: [648, 282, 242, 21.8]
+    content:
+      text: |-
+        <p>升温、强分层、暴雨与干旱改变藻华形成和持续条件。（Paerl et al., 2018）</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text15
+  - elementId: 矩形 39
+    elementType: shape
+    bounds: [630, 336, 274, 108]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F7F2E8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 矩形 40
+    elementType: shape
+    bounds: [630, 336, 5, 108]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#B9975B"
+    border:
+      style: solid
+      width: 0.8
+      color: "#B9975B"
+  - elementId: 文本框 41
+    elementType: text
+    bounds: [648, 350, 242, 21.8]
+    content:
+      text: |-
+        <p>方法需求</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text14
+  - elementId: 文本框 42
+    elementType: text
+    bounds: [648, 384, 242, 21.8]
+    content:
+      text: |-
+        <p>多因子交互具有非线性与突变特征，需联合趋势、波动和预测模型。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text15

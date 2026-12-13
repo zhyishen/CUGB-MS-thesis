@@ -1,0 +1,244 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 目前研究进展包括基础工作和方法一的实质性完成。基础工作方面，研究数据已经获得并完成初步整理，三项研究内容、整体技术路线和统一实验评价方案已经明确，Mann-Kendall趋势检验、LSTM与XGBoost等核心方法也已调研和初步实现。方法一“趋势时空分析”的程序已经运行完成，结果数据已经获得，并且该部分初稿已经完成。这里所说的是趋势时空分析部分的初稿，不是整篇学位论文初稿。后续将结合结果继续修改完善，并推进速率波动分析、多模型统一比较和集成预测。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  05 研究进展</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">研究进展（1/5）：基础工作与已完成趋势分析</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">29 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: done-swatch
+    elementType: shape
+    bounds: [56, 126, 7, 330]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#2E7D74"
+  - elementId: done-head
+    elementType: text
+    bounds: [88, 126, 320, 30]
+    content:
+      text: |-
+        <p>已完成的基础工作</p>
+      color: "#2E7D74"
+      fontSize: 20
+      bold: true
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: done-1
+    elementType: text
+    bounds: [88, 181, 390, 28]
+    content:
+      text: |-
+        <p>数据获取与初步整理</p>
+      wrap: false
+      style: $text19
+  - elementId: done-desc-1
+    elementType: text
+    bounds: [88, 218, 410, 50]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">已获得372个湖泊8年逐月数据，涵盖4项指标。</p>
+      wrap: true
+      style: $text12
+  - elementId: done-rule-1
+    elementType: line
+    bounds: [88, 282, 410, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: done-2
+    elementType: text
+    bounds: [88, 300, 410, 28]
+    content:
+      text: |-
+        <p>研究框架与实验方案形成</p>
+      wrap: false
+      style: $text19
+  - elementId: done-desc-2
+    elementType: text
+    bounds: [88, 337, 410, 50]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">明确三项研究内容、技术路线与统一评价设置。</p>
+      wrap: true
+      style: $text12
+  - elementId: done-rule-2
+    elementType: line
+    bounds: [88, 401, 410, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: done-3
+    elementType: text
+    bounds: [88, 419, 410, 28]
+    content:
+      text: |-
+        <p>核心方法调研与初步实现</p>
+      wrap: false
+      style: $text19
+  - elementId: done-desc-3
+    elementType: text
+    bounds: [88, 456, 420, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">已调研并初步实现MK、LSTM与XGBoost等方法。</p>
+      wrap: true
+      style: $text12
+  - elementId: progress-divider
+    elementType: line
+    bounds: [544, 132, 1, 340]
+    viewBox:
+      - 1
+      - 1
+    points: 0.5,0 0.5,1
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: condition-head
+    elementType: text
+    bounds: [584, 126, 280, 30]
+    content:
+      text: |-
+        <p>趋势时空分析：已完成</p>
+      color: "#2E7D74"
+      fontSize: 20
+      bold: true
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: condition-1
+    elementType: text
+    bounds: [584, 183, 280, 28]
+    content:
+      text: |-
+        <p>分析程序运行完成</p>
+      wrap: false
+      style: $text19
+  - elementId: condition-desc-1
+    elementType: text
+    bounds: [584, 222, 320, 96]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">方法一趋势时空分析程序已运行完成。</p>
+      wrap: true
+      style: $text12
+  - elementId: condition-rule
+    elementType: line
+    bounds: [584, 336, 320, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: condition-2
+    elementType: text
+    bounds: [584, 300, 280, 28]
+    content:
+      text: |-
+        <p>结果数据已获得</p>
+      wrap: false
+      style: $text19
+  - elementId: condition-desc-2
+    elementType: text
+    bounds: [584, 337, 320, 50]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">已获得趋势时空分析的结果数据。</p>
+      wrap: true
+      style: $text12
+  - elementId: condition-3
+    elementType: text
+    bounds: [584, 419, 320, 28]
+    content:
+      text: |-
+        <p>该部分初稿已完成</p>
+      wrap: false
+      style: $text19
+  - elementId: condition-desc-3
+    elementType: text
+    bounds: [584, 456, 320, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">已完成趋势时空分析部分的初稿。</p>
+      wrap: true
+      style: $text12

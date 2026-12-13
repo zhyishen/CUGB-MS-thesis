@@ -1,0 +1,165 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 近年来，机器学习与深度学习技术在时间序列预测领域的发展，为复杂环境系统建模提供了新的研究思路。循环神经网络（RNN）、长短期记忆网络（LSTM）、卷积神经网络（CNN）以及Transformer等模型能够自动提取复杂非线性特征，并有效建模长时间依赖关系，在环境时序预测任务中表现出较好的预测性能。与此同时，多模型集成方法通过融合不同模型在趋势学习、非线性拟合及长程依赖建模方面的优势，可进一步提高预测稳定性与泛化能力。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  01 研究背景</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">技术发展：深度时序建模与多模型集成</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">10 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: tech-lead
+    elementType: text
+    bounds: [56, 126, 848, 62]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">机器学习与深度学习可自动学习非线性、长程依赖及时空关联，多模型集成进一步兼顾稳定性与泛化能力（Zhi et al., 2024; Liu et al., 2019; Chen et al., 2020）。</p>
+      wrap: true
+      fontSize: 15
+      style: $text17
+  - elementId: deep-label
+    elementType: text
+    bounds: [56, 218, 360, 28]
+    content:
+      text: |-
+        <p>深度时序模型</p>
+      wrap: false
+      style: $text2
+  - elementId: deep-models
+    elementType: text
+    bounds: [56, 264, 390, 36]
+    content:
+      text: |-
+        <p>RNN · LSTM · CNN · Transformer</p>
+      wrap: false
+      style: $text2
+  - elementId: deep-rule
+    elementType: line
+    bounds: [56, 320, 390, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: deep-desc
+    elementType: text
+    bounds: [56, 346, 390, 78]
+    content:
+      text: |-
+        <p style="line-height: 1.4;">自动提取复杂非线性特征
+        有效建模长时间依赖关系</p>
+      wrap: true
+      style: $text17
+  - elementId: tech-divider
+    elementType: line
+    bounds: [480, 216, 1, 224]
+    viewBox:
+      - 1
+      - 1
+    points: 0.5,0 0.5,1
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: ensemble-label
+    elementType: text
+    bounds: [526, 218, 360, 28]
+    content:
+      text: |-
+        <p>多模型集成</p>
+      wrap: false
+      style: $text2
+  - elementId: ensemble-models
+    elementType: text
+    bounds: [526, 264, 378, 64]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">融合不同模型在趋势学习、非线性拟合及长程依赖建模方面的优势</p>
+      wrap: true
+      style: $text12
+  - elementId: ensemble-rule
+    elementType: line
+    bounds: [526, 342, 378, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: ensemble-desc
+    elementType: text
+    bounds: [526, 372, 378, 64]
+    content:
+      text: |-
+        <p style="line-height: 1.45;">进一步提高预测稳定性与泛化能力</p>
+      wrap: true
+      style: $text18

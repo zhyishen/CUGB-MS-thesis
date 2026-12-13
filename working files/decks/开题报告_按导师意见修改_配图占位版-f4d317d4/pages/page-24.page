@@ -1,0 +1,239 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 湖泊是维持区域生态安全与水资源供给的重要生态系统，其水质状况直接关系到饮用水安全、流域生态稳定及社会经济可持续发展。近年来，受气候变化、城市扩张及流域人类活动增强等多重因素影响，全国部分湖泊呈现富营养化加剧、溶解氧下降及藻华频发等问题。湖泊水质变化过程具有显著的非线性、时变性与空间异质性特征，不同湖泊之间在水质演变方向、变化速率及动态波动特征方面存在明显差异。因此，需要从长时序监测数据中识别湖泊水质演变规律，并实现未来变化趋势的有效预测。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  04 研究方法</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">研究方法二（3/3）：深度序列建模与动态模式识别</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">23 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: 文本框 27
+    elementType: text
+    bounds: [56, 119, 848, 21.8]
+    content:
+      text: |-
+        <p>核心目的：增强对高频波动、非线性变化与局部—全局依赖的表达能力。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text20
+  - elementId: method-image
+    elementType: image
+    bounds: [56, 169, 482, 280]
+    src: media/mk2-3.png
+    fit:
+      mode: contain
+  - elementId: 矩形 31
+    elementType: shape
+    bounds: [566, 169, 338, 76]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#EAF4FA"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 矩形 32
+    elementType: shape
+    bounds: [566, 169, 5, 76]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0879B8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#0879B8"
+  - elementId: 文本框 33
+    elementType: text
+    bounds: [584, 183, 306, 21.8]
+    content:
+      text: |-
+        <p>① TCN</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text29
+  - elementId: 文本框 34
+    elementType: text
+    bounds: [584, 217, 306, 21.8]
+    content:
+      text: |-
+        <p>因果卷积避免未来信息泄漏；扩张卷积扩大时间感受野。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text16
+  - elementId: 矩形 35
+    elementType: shape
+    bounds: [566, 259, 338, 76]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#EAF5F2"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 矩形 36
+    elementType: shape
+    bounds: [566, 259, 5, 76]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#2D8C88"
+    border:
+      style: solid
+      width: 0.8
+      color: "#2D8C88"
+  - elementId: 文本框 37
+    elementType: text
+    bounds: [584, 273, 306, 21.8]
+    content:
+      text: |-
+        <p>② PatchTST</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text29
+  - elementId: 文本框 38
+    elementType: text
+    bounds: [584, 307, 306, 21.8]
+    content:
+      text: |-
+        <p>将序列划分为 patch token，学习局部动态与长程依赖。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text16
+  - elementId: 矩形 39
+    elementType: shape
+    bounds: [566, 349, 338, 76]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F7F2E8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 矩形 40
+    elementType: shape
+    bounds: [566, 349, 5, 76]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#B9975B"
+    border:
+      style: solid
+      width: 0.8
+      color: "#B9975B"
+  - elementId: 文本框 41
+    elementType: text
+    bounds: [584, 363, 306, 21.8]
+    content:
+      text: |-
+        <p>③ 动态模式识别</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text29
+  - elementId: 文本框 42
+    elementType: text
+    bounds: [584, 397, 306, 21.8]
+    content:
+      text: |-
+        <p>FFT + K-Means + Isolation Forest 识别波动类型与异常行为。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text16
+  - elementId: 直接连接符 43
+    elementType: shape
+    bounds: [56, 475, 848, 1]
+    shapeName: straightConnector1
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 文本框 44
+    elementType: text
+    bounds: [56, 482, 848, 21.8]
+    content:
+      text: |-
+        <p>软件：PyTorch · NeuralForecast / 自实现 TCN · Scikit-learn｜输出速率与波动特征</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text22

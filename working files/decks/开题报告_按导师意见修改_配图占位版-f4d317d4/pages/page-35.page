@@ -1,0 +1,414 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 后续计划根据当前实际进展调整，并保留开题报告原时间表的总体安排。2026年6月至9月的资料收集与文献阅读已经完成；2026年9月至11月开展的趋势时空分析也已完成程序运行，结果数据已经获得，该部分初稿已经完成。因此，绿色部分包括文献与数据准备以及趋势时空分析。接下来，2026年11月至2027年1月重点开展速率波动分析，构建月际、年际及动态波动特征，并比较不同模型对动态变化的响应；2027年1月至2月开展多模型统一比较、Stacking集成预测和结果分析，同时整合论文内容；2027年2月至4月完善实验结果，整合三部分研究，形成终稿并送外审。预期成果仍为规律解析、模型比较与集成预测三个方面。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  06 后续计划</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">后续计划与预期成果</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">35 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: legend-done
+    elementType: shape
+    bounds: [56, 124, 12, 12]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#2E7D74"
+  - elementId: legend-done-text
+    elementType: text
+    bounds: [76, 119, 390, 24]
+    content:
+      text: |-
+        <p>已完成：文献与数据准备、趋势时空分析</p>
+      color: "#5F6B78"
+      fontSize: 13.5
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: legend-todo
+    elementType: shape
+    bounds: [485, 124, 12, 12]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#C47A3D"
+  - elementId: legend-todo-text
+    elementType: text
+    bounds: [505, 119, 140, 24]
+    content:
+      text: |-
+        <p>后续待办</p>
+      color: "#5F6B78"
+      fontSize: 13.5
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: timeline-head
+    elementType: text
+    bounds: [56, 161, 200, 28]
+    content:
+      text: |-
+        <p>时间安排</p>
+      wrap: false
+      style: $text2
+  - elementId: plan-dot-0
+    elementType: shape
+    bounds: [60, 205, 11, 11]
+    shapeName: ellipse
+    fill:
+      type: solid
+      color: "#2E7D74"
+  - elementId: plan-date-0
+    elementType: text
+    bounds: [88, 200, 142, 24]
+    content:
+      text: |-
+        <p>2026/6—9</p>
+      color: "#2E7D74"
+      fontSize: 14.5
+      bold: true
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: plan-head-0
+    elementType: text
+    bounds: [238, 200, 280, 26]
+    content:
+      text: |-
+        <p>资料收集与文献阅读</p>
+      wrap: false
+      style: $text19
+  - elementId: plan-desc-0
+    elementType: text
+    bounds: [238, 227, 310, 24]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">收集并阅读相关基础文献</p>
+      wrap: false
+      style: $text32
+  - elementId: plan-line-0
+    elementType: line
+    bounds: [65, 217, 1, 37]
+    viewBox:
+      - 1
+      - 1
+    points: 0.5,0 0.5,1
+    curve: sharp
+    border:
+      style: solid
+      width: 1.3
+      color: "#2E7D74"
+  - elementId: plan-dot-1
+    elementType: shape
+    bounds: [60, 259, 11, 11]
+    shapeName: ellipse
+    fill:
+      type: solid
+      color: "#2E7D74"
+  - elementId: plan-date-1
+    elementType: text
+    bounds: [88, 254, 142, 24]
+    content:
+      text: |-
+        <p>2026/9—11</p>
+      color: "#2E7D74"
+      fontSize: 14.5
+      bold: true
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: plan-head-1
+    elementType: text
+    bounds: [238, 254, 280, 26]
+    content:
+      text: |-
+        <p>趋势时空分析</p>
+      wrap: false
+      style: $text19
+  - elementId: plan-desc-1
+    elementType: text
+    bounds: [238, 281, 310, 24]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">程序、结果数据及该部分初稿已完成</p>
+      wrap: false
+      style: $text32
+  - elementId: plan-line-1
+    elementType: line
+    bounds: [65, 271, 1, 37]
+    viewBox:
+      - 1
+      - 1
+    points: 0.5,0 0.5,1
+    curve: sharp
+    border:
+      style: solid
+      width: 1.3
+      color: "#E3C4A9"
+  - elementId: plan-dot-2
+    elementType: shape
+    bounds: [60, 313, 11, 11]
+    shapeName: ellipse
+    fill:
+      type: solid
+      color: "#C47A3D"
+  - elementId: plan-date-2
+    elementType: text
+    bounds: [88, 308, 142, 24]
+    content:
+      text: |-
+        <p>2026/11—2027/1</p>
+      wrap: false
+      style: $text33
+  - elementId: plan-head-2
+    elementType: text
+    bounds: [238, 308, 280, 26]
+    content:
+      text: |-
+        <p>速率波动分析</p>
+      wrap: false
+      style: $text19
+  - elementId: plan-desc-2
+    elementType: text
+    bounds: [238, 335, 310, 24]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">构建速率特征，比较模型动态响应</p>
+      wrap: false
+      style: $text32
+  - elementId: plan-line-2
+    elementType: line
+    bounds: [65, 325, 1, 37]
+    viewBox:
+      - 1
+      - 1
+    points: 0.5,0 0.5,1
+    curve: sharp
+    border:
+      style: solid
+      width: 1.3
+      color: "#E3C4A9"
+  - elementId: plan-dot-3
+    elementType: shape
+    bounds: [60, 367, 11, 11]
+    shapeName: ellipse
+    fill:
+      type: solid
+      color: "#C47A3D"
+  - elementId: plan-date-3
+    elementType: text
+    bounds: [88, 362, 142, 24]
+    content:
+      text: |-
+        <p>2027/1—2</p>
+      wrap: false
+      style: $text33
+  - elementId: plan-head-3
+    elementType: text
+    bounds: [238, 362, 280, 26]
+    content:
+      text: |-
+        <p>模型比较与集成预测</p>
+      wrap: false
+      style: $text19
+  - elementId: plan-desc-3
+    elementType: text
+    bounds: [238, 389, 310, 24]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">统一比较模型，开展集成与结果分析</p>
+      wrap: false
+      style: $text32
+  - elementId: plan-line-3
+    elementType: line
+    bounds: [65, 379, 1, 37]
+    viewBox:
+      - 1
+      - 1
+    points: 0.5,0 0.5,1
+    curve: sharp
+    border:
+      style: solid
+      width: 1.3
+      color: "#E3C4A9"
+  - elementId: plan-dot-4
+    elementType: shape
+    bounds: [60, 421, 11, 11]
+    shapeName: ellipse
+    fill:
+      type: solid
+      color: "#C47A3D"
+  - elementId: plan-date-4
+    elementType: text
+    bounds: [88, 416, 142, 24]
+    content:
+      text: |-
+        <p>2027/2—4</p>
+      wrap: false
+      style: $text33
+  - elementId: plan-head-4
+    elementType: text
+    bounds: [238, 416, 280, 26]
+    content:
+      text: |-
+        <p>完善实验与形成终稿</p>
+      wrap: false
+      style: $text19
+  - elementId: plan-desc-4
+    elementType: text
+    bounds: [238, 443, 310, 24]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">整合研究结果，完成终稿并送外审</p>
+      wrap: false
+      style: $text32
+  - elementId: plan-divider
+    elementType: line
+    bounds: [574, 169, 1, 310]
+    viewBox:
+      - 1
+      - 1
+    points: 0.5,0 0.5,1
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: expected-head
+    elementType: text
+    bounds: [614, 161, 250, 28]
+    content:
+      text: |-
+        <p>预期研究成果</p>
+      wrap: false
+      style: $text2
+  - elementId: out-num-0
+    elementType: text
+    bounds: [614, 219, 36, 26]
+    content:
+      text: |-
+        <p>01</p>
+      wrap: false
+      style: $text11
+  - elementId: out-head-0
+    elementType: text
+    bounds: [660, 219, 180, 26]
+    content:
+      text: |-
+        <p>规律解析</p>
+      wrap: false
+      style: $text19
+  - elementId: out-desc-0
+    elementType: text
+    bounds: [660, 253, 244, 48]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">趋势、空间格局与动态变化模式</p>
+      wrap: true
+      style: $text32
+  - elementId: out-num-1
+    elementType: text
+    bounds: [614, 305, 36, 26]
+    content:
+      text: |-
+        <p>02</p>
+      wrap: false
+      style: $text11
+  - elementId: out-head-1
+    elementType: text
+    bounds: [660, 305, 180, 26]
+    content:
+      text: |-
+        <p>模型比较</p>
+      wrap: false
+      style: $text19
+  - elementId: out-desc-1
+    elementType: text
+    bounds: [660, 339, 244, 48]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">多层级基准与适用性边界</p>
+      wrap: true
+      style: $text32
+  - elementId: out-num-2
+    elementType: text
+    bounds: [614, 391, 36, 26]
+    content:
+      text: |-
+        <p>03</p>
+      wrap: false
+      style: $text11
+  - elementId: out-head-2
+    elementType: text
+    bounds: [660, 391, 180, 26]
+    content:
+      text: |-
+        <p>集成预测</p>
+      wrap: false
+      style: $text19
+  - elementId: out-desc-2
+    elementType: text
+    bounds: [660, 425, 244, 48]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">预测框架、解释与综合评估</p>
+      wrap: true
+      style: $text32

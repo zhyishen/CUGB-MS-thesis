@@ -1,0 +1,105 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: |-
+  各位老师好，我是计算机学院计算机技术专业的谌昌毅，导师是胡成玉教授。我的论文题目是《基于多模型比较的湖泊水质时空演变分析与预测研究》。
+  本研究面向全国多湖泊长时序监测数据，重点讨论三个问题：水质长期趋势如何识别，动态变化速率如何刻画，以及如何通过多模型比较与集成提高未来预测的稳定性。下面我按照研究背景、研究内容与方法、技术路线以及研究计划几个部分进行汇报。
+elements:
+  - elementId: cover-emblem
+    elementType: image
+    bounds: [56, 42, 45, 45]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: cover-school
+    elementType: text
+    bounds: [118, 42, 360, 28]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text1
+  - elementId: cover-college
+    elementType: text
+    bounds: [118, 76, 260, 22]
+    content:
+      text: |-
+        <p>计算机学院</p>
+      color: "#5F6B78"
+      fontSize: 16
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: cover-kicker-line
+    elementType: shape
+    bounds: [450, 133, 60, 4]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: cover-kicker
+    elementType: text
+    bounds: [280, 151, 400, 28]
+    content:
+      text: |-
+        <p style="text-align: center;">硕士学位论文开题报告</p>
+      wrap: false
+      align:
+        - center
+        - middle
+      style: $text2
+  - elementId: cover-title
+    elementType: text
+    bounds: [40, 198, 880, 120]
+    content:
+      text: |-
+        <p style="text-align: center;">基于多模型比较的</p><p style="text-align: center;">湖泊水质时空演变分析与预测研究</p>
+      color: "#17365D"
+      fontSize: 46
+      bold: true
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: true
+      align:
+        - center
+        - middle
+  - elementId: cover-rule
+    elementType: line
+    bounds: [225, 345, 510, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: cover-meta
+    elementType: text
+    bounds: [180, 367, 600, 82]
+    content:
+      text: |-
+        <p style="text-align: center; line-height: 1.65;">汇报人：谌昌毅</p><p style="text-align: center; line-height: 1.65;">导师：胡成玉 教授、博士生导师</p><p style="text-align: center; line-height: 1.65;">计算机技术（人工智能）</p>
+      color: "#17365D"
+      fontSize: 16.5
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      lineHeight: 1.65
+      wrap: true
+      align:
+        - center
+        - top
+  - elementId: cover-date
+    elementType: text
+    bounds: [370, 480, 220, 24]
+    content:
+      text: |-
+        <p style="text-align: center;">2026年11月</p>
+      color: "#5F6B78"
+      fontSize: 14
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+      align:
+        - center
+        - middle

@@ -1,0 +1,269 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 湖泊是维持区域生态安全与水资源供给的重要生态系统，其水质状况直接关系到饮用水安全、流域生态稳定及社会经济可持续发展。近年来，受气候变化、城市扩张及流域人类活动增强等多重因素影响，全国部分湖泊呈现富营养化加剧、溶解氧下降及藻华频发等问题。湖泊水质变化过程具有显著的非线性、时变性与空间异质性特征，不同湖泊之间在水质演变方向、变化速率及动态波动特征方面存在明显差异。因此，需要从长时序监测数据中识别湖泊水质演变规律，并实现未来变化趋势的有效预测。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  01 研究背景</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">研究背景：湖泊水质面临的现实问题</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">04 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: eco-lead
+    elementType: text
+    bounds: [130, 120, 700, 52]
+    content:
+      text: |-
+        <p style="text-align: center; line-height: 1.3;">气候变化与营养盐过量输入共同推动富营养化、有害藻华及缺氧风险（Paerl et al., 2018; Diamond et al., 2023; Gilarranz et al., 2022）。</p>
+      color: "#17365D"
+      fontSize: 14
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      lineHeight: 1.3
+      wrap: true
+      align:
+        - center
+        - middle
+  - elementId: flow-num-0
+    elementType: text
+    bounds: [56, 181, 182, 26]
+    content:
+      text: |-
+        <p style="text-align: center;">01</p>
+      wrap: false
+      align:
+        - center
+        - middle
+      style: $text11
+  - elementId: flow-box-0
+    elementType: shape
+    bounds: [56, 220, 182, 88]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F0F5F7"
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: flow-accent-0
+    elementType: shape
+    bounds: [56, 220, 182, 5]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: flow-body-0
+    elementType: text
+    bounds: [68, 232, 158, 64]
+    content:
+      text: |-
+        <p style="text-align: center; line-height: 1.35;">富营养化加剧</p>
+      wrap: true
+      align:
+        - center
+        - middle
+      style: $text12
+  - elementId: flow-num-1
+    elementType: text
+    bounds: [278, 181, 182, 26]
+    content:
+      text: |-
+        <p style="text-align: center;">02</p>
+      wrap: false
+      align:
+        - center
+        - middle
+      style: $text11
+  - elementId: flow-box-1
+    elementType: shape
+    bounds: [278, 220, 182, 88]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F0F5F7"
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: flow-accent-1
+    elementType: shape
+    bounds: [278, 220, 182, 5]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: flow-body-1
+    elementType: text
+    bounds: [290, 232, 158, 64]
+    content:
+      text: |-
+        <p style="text-align: center; line-height: 1.35;">溶解氧下降</p>
+      wrap: true
+      align:
+        - center
+        - middle
+      style: $text12
+  - elementId: flow-num-2
+    elementType: text
+    bounds: [500, 181, 182, 26]
+    content:
+      text: |-
+        <p style="text-align: center;">03</p>
+      wrap: false
+      align:
+        - center
+        - middle
+      style: $text11
+  - elementId: flow-box-2
+    elementType: shape
+    bounds: [500, 220, 182, 88]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F0F5F7"
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: flow-accent-2
+    elementType: shape
+    bounds: [500, 220, 182, 5]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: flow-body-2
+    elementType: text
+    bounds: [512, 232, 158, 64]
+    content:
+      text: |-
+        <p style="text-align: center; line-height: 1.35;">藻华频发</p>
+      wrap: true
+      align:
+        - center
+        - middle
+      style: $text12
+  - elementId: flow-num-3
+    elementType: text
+    bounds: [722, 181, 182, 26]
+    content:
+      text: |-
+        <p style="text-align: center;">04</p>
+      wrap: false
+      align:
+        - center
+        - middle
+      style: $text11
+  - elementId: flow-box-3
+    elementType: shape
+    bounds: [722, 220, 182, 88]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F0F5F7"
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: flow-accent-3
+    elementType: shape
+    bounds: [722, 220, 182, 5]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#B7A273"
+  - elementId: flow-body-3
+    elementType: text
+    bounds: [734, 232, 158, 64]
+    content:
+      text: |-
+        <p style="text-align: center; line-height: 1.35;">非线性、时变性
+        空间异质性</p>
+      wrap: true
+      align:
+        - center
+        - middle
+      style: $text12
+  - elementId: editable-box
+    elementType: shape
+    bounds: [56, 338, 848, 144]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F0F5F7"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7DEE4"
+  - elementId: editable-text
+    elementType: text
+    bounds: [72, 350, 816, 120]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">湖泊水质关系饮用水安全、流域生态稳定与社会经济可持续发展。（Vörösmarty et al., 2010; Best, 2019）
+        受气候变化、城市扩张及人类活动增强影响，富营养化、有害藻华与缺氧风险受到持续关注。（Paerl et al., 2018; Diamond et al., 2023）
+        不同湖泊在演变方向、变化速率与动态波动上存在差异，呈现非线性、时变性与空间异质性。（Gilarranz et al., 2022; Yin et al., 2024）
+        因此，需基于长时序、多湖泊监测数据识别演变规律并开展预测（Ma et al., 2020）。</p>
+      wrap: true
+      fontSize: 13
+      style: $text12

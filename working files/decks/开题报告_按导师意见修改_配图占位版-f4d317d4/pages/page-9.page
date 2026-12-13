@@ -1,0 +1,213 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 随着物联网监测、遥感观测及大数据技术的发展，全国湖泊水环境监测体系已积累大量多维度、长时间跨度的监测数据。这些数据具有多维度、长时序及复杂非线性等特点。传统统计分析方法，如线性回归、ARIMA及Mann-Kendall趋势分析等，虽然在趋势识别与短期预测方面具有一定的应用价值，但在复杂动态变化过程建模及多湖泊统一分析方面仍存在明显局限。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  01 研究背景</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">传统统计分析方法的应用与局限</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">09 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: data-lead
+    elementType: text
+    bounds: [56, 126, 848, 62]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">传统方法仍是水质趋势识别与短期预测的重要基础，但其假设与建模方式决定了适用边界（Hounslow, 2018; Ebeling et al., 2021）。</p>
+      wrap: true
+      fontSize: 15
+      style: $text17
+  - elementId: method-num-0
+    elementType: text
+    bounds: [56, 211, 44, 30]
+    content:
+      text: |-
+        <p>01</p>
+      wrap: false
+      style: $text11
+  - elementId: method-head-0
+    elementType: text
+    bounds: [110, 211, 230, 28]
+    content:
+      text: |-
+        <p>主要任务</p>
+      wrap: false
+      style: $text2
+  - elementId: method-desc-0
+    elementType: text
+    bounds: [110, 251, 230, 60]
+    content:
+      text: |-
+        <p style="line-height: 1.4;">长期趋势识别
+        短期水质预测</p>
+      wrap: true
+      style: $text17
+  - elementId: method-arrow-0
+    elementType: line
+    bounds: [346, 242, 34, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    arrow: [null, arrow]
+    border:
+      style: solid
+      width: 1.6
+      color: "#0068B0"
+  - elementId: method-num-1
+    elementType: text
+    bounds: [392, 211, 44, 30]
+    content:
+      text: |-
+        <p>02</p>
+      wrap: false
+      style: $text11
+  - elementId: method-head-1
+    elementType: text
+    bounds: [446, 211, 230, 28]
+    content:
+      text: |-
+        <p>代表性方法</p>
+      wrap: false
+      style: $text2
+  - elementId: method-desc-1
+    elementType: text
+    bounds: [446, 251, 230, 60]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">MK / Sen；线性回归
+        ARIMA / ETS / Kalman</p>
+      wrap: true
+      style: $text12
+  - elementId: method-arrow-1
+    elementType: line
+    bounds: [682, 242, 34, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    arrow: [null, arrow]
+    border:
+      style: solid
+      width: 1.6
+      color: "#0068B0"
+  - elementId: method-num-2
+    elementType: text
+    bounds: [728, 211, 44, 30]
+    content:
+      text: |-
+        <p>03</p>
+      wrap: false
+      style: $text11
+  - elementId: method-head-2
+    elementType: text
+    bounds: [782, 211, 122, 28]
+    content:
+      text: |-
+        <p>适用优势</p>
+      wrap: false
+      style: $text2
+  - elementId: method-desc-2
+    elementType: text
+    bounds: [728, 251, 176, 60]
+    content:
+      text: |-
+        <p style="text-align: center; line-height: 1.4;">结构清晰、可解释
+        小样本计算成本低</p>
+      wrap: true
+      align:
+        - center
+        - top
+      style: $text17
+  - elementId: method-rule
+    elementType: line
+    bounds: [56, 342, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: limit-label
+    elementType: text
+    bounds: [56, 374, 110, 30]
+    content:
+      text: |-
+        <p>存在局限</p>
+      wrap: false
+      style: $text2
+  - elementId: limit-text
+    elementType: text
+    bounds: [178, 368, 726, 72]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">局限：多依赖线性／平稳假设；逐站点建模忽略空间关联；面对非线性、突变与多湖泊泛化时表达能力不足（Hounslow, 2018; Ebeling et al., 2021）。</p>
+      wrap: true
+      fontSize: 18
+      style: $text18

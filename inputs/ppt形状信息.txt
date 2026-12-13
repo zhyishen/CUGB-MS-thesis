@@ -1,0 +1,203 @@
+size=960.0x540.0
+
+--- slide 4 ---
+1: name=brand-emblem type=13 x=56.0 y=15.0 w=25.0 h=25.0 text=
+2: name=brand-school type=17 x=90.0 y=18.0 w=230.0 h=18.0 text=中国地质大学（武汉）
+3: name=brand-college type=17 x=625.0 y=18.0 w=279.0 h=18.0 text=计算机学院  ·  01 研究背景
+4: name=page-title type=17 x=56.0 y=53.0 w=848.0 h=42.0 text=研究背景：湖泊水质面临的现实问题
+5: name=title-rule type=5 x=56.0 y=105.0 w=848.0 h=1.0 text=
+6: name=title-accent type=1 x=56.0 y=104.0 w=66.0 h=3.0 text=
+7: name=page-number type=17 x=866.0 y=508.0 w=70.0 h=16.0 text=04 / 22
+8: name=eco-lead type=17 x=130.0 y=126.0 w=700.0 h=32.0 text=全国部分湖泊呈现富营养化加剧、溶解氧下降及藻华频发等问题。
+9: name=flow-num-0 type=17 x=56.0 y=181.0 w=182.0 h=26.0 text=01
+10: name=flow-box-0 type=1 x=56.0 y=220.0 w=182.0 h=88.0 text=
+11: name=flow-accent-0 type=1 x=56.0 y=220.0 w=182.0 h=5.0 text=
+12: name=flow-body-0 type=17 x=68.0 y=232.0 w=158.0 h=64.0 text=富营养化加剧
+13: name=flow-num-1 type=17 x=278.0 y=181.0 w=182.0 h=26.0 text=02
+14: name=flow-box-1 type=1 x=278.0 y=220.0 w=182.0 h=88.0 text=
+15: name=flow-accent-1 type=1 x=278.0 y=220.0 w=182.0 h=5.0 text=
+16: name=flow-body-1 type=17 x=290.0 y=232.0 w=158.0 h=64.0 text=溶解氧下降
+17: name=flow-num-2 type=17 x=500.0 y=181.0 w=182.0 h=26.0 text=03
+18: name=flow-box-2 type=1 x=500.0 y=220.0 w=182.0 h=88.0 text=
+19: name=flow-accent-2 type=1 x=500.0 y=220.0 w=182.0 h=5.0 text=
+20: name=flow-body-2 type=17 x=512.0 y=232.0 w=158.0 h=64.0 text=藻华频发
+21: name=flow-num-3 type=17 x=722.0 y=181.0 w=182.0 h=26.0 text=04
+22: name=flow-box-3 type=1 x=722.0 y=220.0 w=182.0 h=88.0 text=
+23: name=flow-accent-3 type=1 x=722.0 y=220.0 w=182.0 h=5.0 text=
+24: name=flow-body-3 type=17 x=734.0 y=232.0 w=158.0 h=64.0 text=非线性、时变性 / 空间异质性
+25: name=editable-box type=1 x=56.0 y=338.0 w=848.0 h=144.0 text=
+26: name=editable-text type=17 x=72.0 y=350.0 w=816.0 h=120.0 text=湖泊水质关系饮用水安全、流域生态稳定与社会经济可持续发展。 / 受气候变化、城市扩张及流域人类活动增强影响，部分湖泊出现富营养化加剧、溶解氧下降和藻华频发。 / 水质变化具有非线性、时变性与空间异质性，不同湖泊在演变方向、变化速率及动态波动特征上存在明显差异。 / 因此，需从长时序监测数据中识别演变规律，并预测未来变化。
+
+--- slide 5 ---
+1: name=brand-emblem type=13 x=56.0 y=15.0 w=25.0 h=25.0 text=
+2: name=brand-school type=17 x=90.0 y=18.0 w=230.0 h=18.0 text=中国地质大学（武汉）
+3: name=brand-college type=17 x=625.0 y=18.0 w=279.0 h=18.0 text=计算机学院  ·  01 研究背景
+4: name=page-title type=17 x=56.0 y=53.0 w=848.0 h=42.0 text=现有研究：尺度有限，缺乏统一比较
+5: name=title-rule type=5 x=56.0 y=105.0 w=848.0 h=1.0 text=
+6: name=title-accent type=1 x=56.0 y=104.0 w=66.0 h=3.0 text=
+7: name=page-number type=17 x=866.0 y=508.0 w=70.0 h=16.0 text=05 / 22
+8: name=research-gap-lead type=17 x=56.0 y=126.0 w=848.0 h=62.0 text=现有湖泊水质研究仍主要集中于单一湖泊或局部区域尺度。同时，不同模型在趋势分析、动态变化识别及未来预测中的适用性差异，尚缺乏统一比较研究。
+9: name=gap-divider type=5 x=480.0 y=216.0 w=1.0 h=224.0 text=
+10: name=gap-label-0 type=17 x=56.0 y=222.0 w=360.0 h=28.0 text=研究尺度
+11: name=gap-main-0 type=17 x=56.0 y=268.0 w=370.0 h=72.0 text=单一湖泊 / 或局部区域尺度
+12: name=gap-label-1 type=17 x=526.0 y=222.0 w=360.0 h=28.0 text=模型比较
+13: name=gap-main-1 type=17 x=526.0 y=268.0 w=378.0 h=72.0 text=趋势分析 · 动态变化识别 / 未来预测
+14: name=gap-rule-0 type=5 x=56.0 y=362.0 w=370.0 h=1.0 text=
+15: name=gap-rule-1 type=5 x=526.0 y=362.0 w=378.0 h=1.0 text=
+16: name=gap-result type=17 x=56.0 y=400.0 w=848.0 h=64.0 text=不同模型在上述任务中的适用性差异，尚缺乏统一比较研究。
+
+--- slide 6 ---
+1: name=brand-emblem type=13 x=56.0 y=15.0 w=25.0 h=25.0 text=
+2: name=brand-school type=17 x=90.0 y=18.0 w=230.0 h=18.0 text=中国地质大学（武汉）
+3: name=brand-college type=17 x=625.0 y=18.0 w=279.0 h=18.0 text=计算机学院  ·  01 研究背景
+4: name=page-title type=17 x=56.0 y=53.0 w=848.0 h=42.0 text=传统统计分析方法的应用与局限
+5: name=title-rule type=5 x=56.0 y=105.0 w=848.0 h=1.0 text=
+6: name=title-accent type=1 x=56.0 y=104.0 w=66.0 h=3.0 text=
+7: name=page-number type=17 x=866.0 y=508.0 w=70.0 h=16.0 text=06 / 22
+8: name=data-lead type=17 x=56.0 y=126.0 w=848.0 h=62.0 text=随着物联网监测、遥感观测及大数据技术的发展，全国湖泊水环境监测体系已积累大量多维度、长时间跨度的监测数据。
+9: name=method-num-0 type=17 x=56.0 y=211.0 w=44.0 h=30.0 text=01
+10: name=method-head-0 type=17 x=110.0 y=211.0 w=230.0 h=28.0 text=数据特点
+11: name=method-desc-0 type=17 x=110.0 y=251.0 w=230.0 h=60.0 text=多维度、长时序 / 复杂非线性
+12: name=method-arrow-0 type=5 x=346.0 y=242.0 w=34.0 h=1.0 text=
+13: name=method-num-1 type=17 x=392.0 y=211.0 w=44.0 h=30.0 text=02
+14: name=method-head-1 type=17 x=446.0 y=211.0 w=230.0 h=28.0 text=传统统计方法
+15: name=method-desc-1 type=17 x=446.0 y=251.0 w=230.0 h=60.0 text=线性回归、ARIMA / Mann-Kendall趋势分析
+16: name=method-arrow-1 type=5 x=682.0 y=242.0 w=34.0 h=1.0 text=
+17: name=method-num-2 type=17 x=728.0 y=211.0 w=44.0 h=30.0 text=03
+18: name=method-head-2 type=17 x=782.0 y=211.0 w=122.0 h=28.0 text=应用价值
+19: name=method-desc-2 type=17 x=728.0 y=251.0 w=176.0 h=60.0 text=趋势识别 / 短期预测
+20: name=method-rule type=5 x=56.0 y=342.0 w=848.0 h=1.0 text=
+21: name=limit-label type=17 x=56.0 y=374.0 w=110.0 h=30.0 text=存在局限
+22: name=limit-text type=17 x=178.0 y=368.0 w=726.0 h=72.0 text=传统统计分析方法在复杂动态变化过程建模 / 及多湖泊统一分析方面仍存在明显局限。
+
+--- slide 7 ---
+1: name=brand-emblem type=13 x=56.0 y=15.0 w=25.0 h=25.0 text=
+2: name=brand-school type=17 x=90.0 y=18.0 w=230.0 h=18.0 text=中国地质大学（武汉）
+3: name=brand-college type=17 x=625.0 y=18.0 w=279.0 h=18.0 text=计算机学院  ·  01 研究背景
+4: name=page-title type=17 x=56.0 y=53.0 w=848.0 h=42.0 text=技术发展：深度时序建模与多模型集成
+5: name=title-rule type=5 x=56.0 y=105.0 w=848.0 h=1.0 text=
+6: name=title-accent type=1 x=56.0 y=104.0 w=66.0 h=3.0 text=
+7: name=page-number type=17 x=866.0 y=508.0 w=70.0 h=16.0 text=07 / 22
+8: name=tech-lead type=17 x=56.0 y=126.0 w=848.0 h=62.0 text=近年来，机器学习与深度学习技术在时间序列预测领域的发展，为复杂环境系统建模提供了新的研究思路。
+9: name=deep-label type=17 x=56.0 y=218.0 w=360.0 h=28.0 text=深度时序模型
+10: name=deep-models type=17 x=56.0 y=264.0 w=390.0 h=36.0 text=RNN · LSTM · CNN · Transformer
+11: name=deep-rule type=5 x=56.0 y=320.0 w=390.0 h=1.0 text=
+12: name=deep-desc type=17 x=56.0 y=346.0 w=390.0 h=78.0 text=自动提取复杂非线性特征 / 有效建模长时间依赖关系
+13: name=tech-divider type=5 x=480.0 y=216.0 w=1.0 h=224.0 text=
+14: name=ensemble-label type=17 x=526.0 y=218.0 w=360.0 h=28.0 text=多模型集成
+15: name=ensemble-models type=17 x=526.0 y=264.0 w=378.0 h=64.0 text=融合不同模型在趋势学习、非线性拟合及长程依赖建模方面的优势
+16: name=ensemble-rule type=5 x=526.0 y=342.0 w=378.0 h=1.0 text=
+17: name=ensemble-desc type=17 x=526.0 y=372.0 w=378.0 h=64.0 text=进一步提高预测稳定性与泛化能力
+
+--- slide 13 ---
+1: name=brand-emblem type=13 x=56.0 y=15.0 w=25.0 h=25.0 text=
+2: name=brand-school type=17 x=90.0 y=18.0 w=230.0 h=18.0 text=中国地质大学（武汉）
+3: name=brand-college type=17 x=625.0 y=18.0 w=279.0 h=18.0 text=计算机学院  ·  04 研究方法
+4: name=page-title type=17 x=56.0 y=53.0 w=848.0 h=42.0 text=研究方法一：趋势时空分析
+5: name=title-rule type=5 x=56.0 y=105.0 w=848.0 h=1.0 text=
+6: name=title-accent type=1 x=56.0 y=104.0 w=66.0 h=3.0 text=
+7: name=page-number type=17 x=866.0 y=508.0 w=70.0 h=16.0 text=13 / 22
+8: name=preprocess type=17 x=56.0 y=121.0 w=848.0 h=28.0 text=统一预处理：KNN＋时序插值  ｜  3σ＋Isolation Forest  ｜  Min-Max  ｜  FFT
+9: name=trend-figure type=13 x=56.0 y=164.0 w=524.0 h=300.0 text=
+10: name=trend-figure-border type=1 x=56.0 y=164.0 w=524.0 h=300.0 text=
+11: name=trend-caption type=17 x=56.0 y=472.0 w=524.0 h=22.0 text=预白化 → MK检验 → Sen斜率 → 趋势量化
+12: name=spatial-head type=17 x=624.0 y=164.0 w=280.0 h=28.0 text=空间与模式解析
+13: name=gwr-head type=17 x=624.0 y=213.0 w=100.0 h=26.0 text=GWR
+14: name=gwr-desc type=17 x=624.0 y=244.0 w=280.0 h=48.0 text=识别驱动因素的空间异质性。
+15: name=spatial-rule-1 type=5 x=624.0 y=302.0 w=280.0 h=1.0 text=
+16: name=starima-head type=17 x=624.0 y=319.0 w=130.0 h=26.0 text=STARIMA
+17: name=starima-desc type=17 x=624.0 y=350.0 w=280.0 h=48.0 text=刻画湖泊间时空依赖与联动。
+18: name=spatial-rule-2 type=5 x=624.0 y=408.0 w=280.0 h=1.0 text=
+19: name=cluster-head type=17 x=624.0 y=425.0 w=130.0 h=26.0 text=K-Means
+20: name=cluster-desc type=17 x=624.0 y=456.0 w=280.0 h=42.0 text=归纳典型湖泊演变模式。
+
+--- slide 14 ---
+1: name=brand-emblem type=13 x=56.0 y=15.0 w=25.0 h=25.0 text=
+2: name=brand-school type=17 x=90.0 y=18.0 w=230.0 h=18.0 text=中国地质大学（武汉）
+3: name=brand-college type=17 x=625.0 y=18.0 w=279.0 h=18.0 text=计算机学院  ·  04 研究方法
+4: name=page-title type=17 x=56.0 y=53.0 w=848.0 h=42.0 text=研究方法二：速率波动分析
+5: name=title-rule type=5 x=56.0 y=105.0 w=848.0 h=1.0 text=
+6: name=title-accent type=1 x=56.0 y=104.0 w=66.0 h=3.0 text=
+7: name=page-number type=17 x=866.0 y=508.0 w=70.0 h=16.0 text=14 / 22
+8: name=rate-formula-month type=17 x=56.0 y=121.0 w=400.0 h=30.0 text=月际速率：ΔXₜ = Xₜ − Xₜ₋₁
+9: name=rate-formula-year type=17 x=500.0 y=121.0 w=404.0 h=30.0 text=年际速率：ΔXₜ⁽¹²⁾ = Xₜ − Xₜ₋₁₂
+10: name=kalman-figure type=13 x=56.0 y=170.0 w=400.0 h=260.0 text=
+11: name=kalman-figure-border type=1 x=56.0 y=170.0 w=400.0 h=260.0 text=
+12: name=patchtst-figure type=13 x=504.0 y=170.0 w=400.0 h=260.0 text=
+13: name=patchtst-figure-border type=1 x=504.0 y=170.0 w=400.0 h=260.0 text=
+14: name=kalman-caption type=17 x=56.0 y=440.0 w=400.0 h=26.0 text=动态统计：ETS / Kalman
+15: name=patchtst-caption type=17 x=504.0 y=440.0 w=400.0 h=26.0 text=深度序列：TCN / PatchTST
+16: name=rate-output type=17 x=184.0 y=480.0 w=592.0 h=24.0 text=比较任务：月际速率拟合  ｜  年际速率预测  ｜  突变过程响应
+
+--- slide 15 ---
+1: name=brand-emblem type=13 x=56.0 y=15.0 w=25.0 h=25.0 text=
+2: name=brand-school type=17 x=90.0 y=18.0 w=230.0 h=18.0 text=中国地质大学（武汉）
+3: name=brand-college type=17 x=625.0 y=18.0 w=279.0 h=18.0 text=计算机学院  ·  04 研究方法
+4: name=page-title type=17 x=56.0 y=53.0 w=848.0 h=42.0 text=研究方法三：多模型比较与集成预测
+5: name=title-rule type=5 x=56.0 y=105.0 w=848.0 h=1.0 text=
+6: name=title-accent type=1 x=56.0 y=104.0 w=66.0 h=3.0 text=
+7: name=page-number type=17 x=866.0 y=508.0 w=70.0 h=16.0 text=15 / 22
+8: name=benchmark-figure type=13 x=56.0 y=126.0 w=400.0 h=350.0 text=
+9: name=benchmark-figure-border type=1 x=56.0 y=126.0 w=400.0 h=350.0 text=
+10: name=benchmark-caption type=17 x=48.0 y=482.0 w=420.0 h=22.0 text=统计 → 机器学习 → 深度时序 → 图时空 / Transformer
+11: name=fusion-num type=17 x=496.0 y=132.0 w=44.0 h=30.0 text=01
+12: name=fusion-head type=17 x=552.0 y=132.0 w=300.0 h=28.0 text=多层级基线比较
+13: name=fusion-desc type=17 x=552.0 y=174.0 w=352.0 h=52.0 text=SARIMA；RF / XGBoost / LightGBM / LSTM / GRU；图时空与Transformer模型
+14: name=fusion-rule-1 type=5 x=552.0 y=239.0 w=352.0 h=1.0 text=
+15: name=stack-num type=17 x=496.0 y=258.0 w=44.0 h=30.0 text=02
+16: name=stack-head type=17 x=552.0 y=258.0 w=300.0 h=28.0 text=多源特征与Stacking集成
+17: name=stack-desc type=17 x=552.0 y=300.0 w=352.0 h=52.0 text=历史观测＋趋势＋速率＋周期＋时空编码 / 5折交叉验证生成元特征，Ridge融合
+18: name=fusion-rule-2 type=5 x=552.0 y=365.0 w=352.0 h=1.0 text=
+19: name=explain-num type=17 x=496.0 y=384.0 w=44.0 h=30.0 text=03
+20: name=explain-head type=17 x=552.0 y=384.0 w=300.0 h=28.0 text=解释与多维评估
+21: name=explain-desc type=17 x=552.0 y=426.0 w=352.0 h=52.0 text=SHAP与注意力可视化 / 比较精度、泛化能力和计算效率
+
+--- slide 16 ---
+1: name=brand-emblem type=13 x=56.0 y=15.0 w=25.0 h=25.0 text=
+2: name=brand-school type=17 x=90.0 y=18.0 w=230.0 h=18.0 text=中国地质大学（武汉）
+3: name=brand-college type=17 x=625.0 y=18.0 w=279.0 h=18.0 text=计算机学院  ·  04 研究方法
+4: name=page-title type=17 x=56.0 y=53.0 w=848.0 h=42.0 text=整体技术路线
+5: name=title-rule type=5 x=56.0 y=105.0 w=848.0 h=1.0 text=
+6: name=title-accent type=1 x=56.0 y=104.0 w=66.0 h=3.0 text=
+7: name=page-number type=17 x=866.0 y=508.0 w=70.0 h=16.0 text=16 / 22
+8: name=route-figure type=13 x=46.0 y=119.0 w=480.0 h=384.0 text=
+9: name=route-divider type=5 x=552.0 y=132.0 w=1.0 h=346.0 text=
+10: name=route-step-1 type=17 x=584.0 y=128.0 w=260.0 h=26.0 text=数据获取
+11: name=route-desc-1 type=17 x=584.0 y=160.0 w=320.0 h=26.0 text=372个湖泊 × 96个月 × 4项指标
+12: name=route-arrow-1 type=5 x=600.0 y=197.0 w=1.0 h=24.0 text=
+13: name=route-step-2 type=17 x=584.0 y=228.0 w=300.0 h=26.0 text=数据清洗与标准化
+14: name=route-desc-2 type=17 x=584.0 y=260.0 w=320.0 h=26.0 text=插补、异常检测、归一化、周期提取
+15: name=route-arrow-2 type=5 x=600.0 y=297.0 w=1.0 h=24.0 text=
+16: name=route-step-3 type=17 x=584.0 y=328.0 w=300.0 h=26.0 text=三项方法递进应用
+17: name=route-desc-3 type=17 x=584.0 y=360.0 w=320.0 h=26.0 text=趋势特征 → 速率特征 → 集成预测
+18: name=route-arrow-3 type=5 x=600.0 y=397.0 w=1.0 h=24.0 text=
+19: name=route-step-4 type=17 x=584.0 y=428.0 w=300.0 h=26.0 text=综合分析与应用
+20: name=route-desc-4 type=17 x=584.0 y=460.0 w=320.0 h=26.0 text=演变规律、适用性边界与预测评估
+
+--- slide 19 ---
+1: name=brand-emblem type=13 x=56.0 y=15.0 w=25.0 h=25.0 text=
+2: name=brand-school type=17 x=90.0 y=18.0 w=230.0 h=18.0 text=中国地质大学（武汉）
+3: name=brand-college type=17 x=625.0 y=18.0 w=279.0 h=18.0 text=计算机学院  ·  05 研究进展
+4: name=page-title type=17 x=56.0 y=53.0 w=848.0 h=42.0 text=研究进展
+5: name=title-rule type=5 x=56.0 y=105.0 w=848.0 h=1.0 text=
+6: name=title-accent type=1 x=56.0 y=104.0 w=66.0 h=3.0 text=
+7: name=page-number type=17 x=866.0 y=508.0 w=70.0 h=16.0 text=19 / 22
+8: name=done-swatch type=1 x=56.0 y=126.0 w=7.0 h=330.0 text=
+9: name=done-head type=17 x=88.0 y=126.0 w=320.0 h=30.0 text=已完成的基础工作
+10: name=done-1 type=17 x=88.0 y=181.0 w=390.0 h=28.0 text=数据获取与初步整理
+11: name=done-desc-1 type=17 x=88.0 y=218.0 w=410.0 h=50.0 text=已获得372个湖泊8年逐月数据，涵盖4项指标。
+12: name=done-rule-1 type=5 x=88.0 y=282.0 w=410.0 h=1.0 text=
+13: name=done-2 type=17 x=88.0 y=300.0 w=410.0 h=28.0 text=研究框架与实验方案形成
+14: name=done-desc-2 type=17 x=88.0 y=337.0 w=410.0 h=50.0 text=明确三项研究内容、技术路线与统一评价设置。
+15: name=done-rule-2 type=5 x=88.0 y=401.0 w=410.0 h=1.0 text=
+16: name=done-3 type=17 x=88.0 y=419.0 w=410.0 h=28.0 text=核心方法调研与初步实现
+17: name=done-desc-3 type=17 x=88.0 y=456.0 w=420.0 h=42.0 text=已调研并初步实现MK、LSTM与XGBoost等方法。
+18: name=progress-divider type=5 x=544.0 y=132.0 w=1.0 h=340.0 text=
+19: name=condition-head type=17 x=584.0 y=126.0 w=280.0 h=30.0 text=趋势时空分析：已完成
+20: name=condition-1 type=17 x=584.0 y=183.0 w=280.0 h=28.0 text=分析程序运行完成
+21: name=condition-desc-1 type=17 x=584.0 y=222.0 w=320.0 h=96.0 text=方法一趋势时空分析程序已运行完成。
+22: name=condition-rule type=5 x=584.0 y=336.0 w=320.0 h=1.0 text=
+23: name=condition-2 type=17 x=584.0 y=300.0 w=280.0 h=28.0 text=结果数据已获得
+24: name=condition-desc-2 type=17 x=584.0 y=337.0 w=320.0 h=50.0 text=已获得趋势时空分析的结果数据。
+25: name=condition-3 type=17 x=584.0 y=419.0 w=320.0 h=28.0 text=该部分初稿已完成
+26: name=condition-desc-3 type=17 x=584.0 y=456.0 w=320.0 h=42.0 text=已完成趋势时空分析部分的初稿。

@@ -1,0 +1,86 @@
+pageType: content
+background:
+  type: solid
+  color: "#0068B0"
+notes: 以上是我的开题汇报。本研究以趋势时空分析、速率波动分析和多模型集成预测为主线，在统一数据与实验条件下，研究湖泊水质的历史演变、动态变化和未来预测。后续将按照计划完善文献支撑、开展统一对比实验，并进一步优化集成框架。恳请各位老师批评指正，谢谢各位老师。
+elements:
+  - elementId: closing-emblem
+    elementType: image
+    bounds: [72, 56, 48, 48]
+    cropShape:
+      shapeName: rect
+    src: media/image-6.png
+    fit:
+      mode: contain
+  - elementId: closing-school
+    elementType: text
+    bounds: [140, 60, 420, 30]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      color: $lt1
+      fontSize: 21
+      bold: true
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: closing-college
+    elementType: text
+    bounds: [140, 96, 250, 24]
+    content:
+      text: |-
+        <p>计算机学院</p>
+      color: $lt1
+      fontSize: 16
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: closing-line
+    elementType: shape
+    bounds: [72, 189, 72, 5]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#B7A273"
+  - elementId: closing-title
+    elementType: text
+    bounds: [72, 231, 750, 64]
+    content:
+      text: |-
+        <p>恳请各位老师批评指正</p>
+      color: $lt1
+      fontSize: 40
+      bold: true
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: closing-sub
+    elementType: text
+    bounds: [72, 326, 760, 30]
+    content:
+      text: |-
+        <p>基于多模型比较的湖泊水质时空演变分析与预测研究</p>
+      color: $lt1
+      fontSize: 17
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: closing-name
+    elementType: text
+    bounds: [72, 451, 300, 26]
+    content:
+      text: |-
+        <p>汇报人：谌昌毅</p>
+      color: $lt1
+      fontSize: 16
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: closing-page
+    elementType: text
+    bounds: [806, 480, 80, 20]
+    content:
+      text: |-
+        <p style="text-align: right;">36 / 36</p>
+      color: $lt1
+      fontSize: 11
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+      align:
+        - right
+        - middle

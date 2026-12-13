@@ -1,0 +1,211 @@
+version: v2
+title: 基于多模型比较的湖泊水质时空演变分析与预测研究——开题报告
+theme:
+  colors:
+    dk1: "#000000"
+    lt1: "#FFFFFF"
+    dk2: "#1F2937"
+    lt2: "#F3F4F6"
+    accent1: "#4472C4"
+    accent2: "#ED7D31"
+    accent3: "#A5A5A5"
+    accent4: "#FFC000"
+    accent5: "#5B9BD5"
+    accent6: "#70AD47"
+    hlink: "#0563C1"
+    folHlink: "#954F72"
+  textStyles:
+    text1:
+      color: "#17365D"
+      fontSize: 21
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      bold: true
+    text2:
+      color: "#17365D"
+      fontSize: 20
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      bold: true
+    text3:
+      color: "#17365D"
+      fontSize: 12.5
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      bold: true
+    text4:
+      color: "#5F6B78"
+      fontSize: 11.5
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+    text5:
+      color: "#17365D"
+      fontSize: 30
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      bold: true
+      lineHeight: 1.15
+    text6:
+      color: "#A8B4BF"
+      fontSize: 10.5
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+    text7:
+      color: "#0068B0"
+      fontSize: 28
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      bold: true
+    text8:
+      color: "#17365D"
+      fontSize: 28
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      bold: true
+    text9:
+      color: "#0068B0"
+      fontSize: 60
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      bold: true
+    text10:
+      color: "#17365D"
+      fontSize: 40
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      bold: true
+    text11:
+      color: "#0068B0"
+      fontSize: 25
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      bold: true
+    text12:
+      color: "#17365D"
+      fontSize: 16
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      lineHeight: 1.35
+    text13:
+      color: "#5C6B78"
+      fontSize: 9.5
+      fontFamily: 微软雅黑, 微软雅黑
+    text14:
+      color: "#163A5F"
+      fontSize: 14
+      fontFamily: 微软雅黑, 微软雅黑
+      bold: true
+    text15:
+      color: "#5C6B78"
+      fontSize: 11.5
+      fontFamily: 微软雅黑, 微软雅黑
+    text16:
+      color: "#5C6B78"
+      fontSize: 11.2
+      fontFamily: 微软雅黑, 微软雅黑
+    text17:
+      color: "#17365D"
+      fontSize: 17.5
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      lineHeight: 1.4
+    text18:
+      color: "#17365D"
+      fontSize: 25
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      bold: true
+      lineHeight: 1.45
+    text19:
+      color: "#17365D"
+      fontSize: 18
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      bold: true
+    text20:
+      color: "#5C6B78"
+      fontSize: 13.5
+      fontFamily: 微软雅黑, 微软雅黑
+    text21:
+      color: "#0879B8"
+      fontSize: 22
+      fontFamily: 微软雅黑, 微软雅黑
+      bold: true
+    text22:
+      color: "#5C6B78"
+      fontSize: 10.5
+      fontFamily: 微软雅黑, 微软雅黑
+    text23:
+      color: "#0879B8"
+      fontSize: 15
+      fontFamily: 微软雅黑, 微软雅黑
+      bold: true
+    text24:
+      color: "#5C6B78"
+      fontSize: 11
+      fontFamily: 微软雅黑, 微软雅黑
+    text25:
+      color: "#163A5F"
+      fontSize: 15
+      fontFamily: 微软雅黑, 微软雅黑
+      bold: true
+    text26:
+      color: "#0879B8"
+      fontSize: 12.5
+      fontFamily: 微软雅黑, 微软雅黑
+      bold: true
+    text27:
+      color: "#0879B8"
+      fontSize: 17
+      fontFamily: 微软雅黑, 微软雅黑
+      bold: true
+    text28:
+      color: "#0879B8"
+      fontFamily: 微软雅黑, 微软雅黑
+      bold: true
+    text29:
+      color: "#163A5F"
+      fontSize: 13.5
+      fontFamily: 微软雅黑, 微软雅黑
+      bold: true
+    text30:
+      color: "#5C6B78"
+      fontSize: 11.3
+      fontFamily: 微软雅黑, 微软雅黑
+    text31:
+      color: "#5C6B78"
+      fontSize: 12
+      fontFamily: 微软雅黑, 微软雅黑
+    text32:
+      color: "#5F6B78"
+      fontSize: 14.5
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      lineHeight: 1.35
+    text33:
+      color: "#C47A3D"
+      fontSize: 14.5
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      bold: true
+size: [960, 540]
+pages:
+  - pages/page-1.page
+  - pages/page-2.page
+  - pages/page-3.page
+  - pages/page-4.page
+  - pages/page-5.page
+  - pages/page-6.page
+  - pages/page-7.page
+  - pages/page-8.page
+  - pages/page-9.page
+  - pages/page-10.page
+  - pages/page-11.page
+  - pages/page-12.page
+  - pages/page-13.page
+  - pages/page-14.page
+  - pages/page-15.page
+  - pages/page-17.page
+  - pages/page-18.page
+  - pages/page-19.page
+  - pages/page-20.page
+  - pages/page-21.page
+  - pages/page-22.page
+  - pages/page-23.page
+  - pages/page-24.page
+  - pages/page-25.page
+  - pages/page-26.page
+  - pages/page-27.page
+  - pages/page-16.page
+  - pages/page-28.page
+  - pages/page-29.page
+  - pages/page-30.page
+  - pages/page-31.page
+  - pages/page-32.page
+  - pages/page-33.page
+  - pages/page-34.page
+  - pages/page-35.page
+  - pages/page-36.page

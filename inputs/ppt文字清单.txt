@@ -1,0 +1,302 @@
+页数: 22
+部件清点: ppt/fonts/2, ppt/media/7, ppt/slideLayouts/2, ppt/slideMasters/2, ppt/slides/22
+
+── 第 1 页 ──
+  s1#p0 [cover-school]  中国地质大学（武汉）
+  s1#p1 [cover-college]  计算机学院
+  s1#p3 [cover-kicker]  硕士学位论文开题报告
+  s1#p4 [cover-title]  基于多模型比较的
+  s1#p5 [cover-title]  湖泊水质时空演变分析与预测研究
+  s1#p7 [cover-meta]  汇报人：谌昌毅
+  s1#p8 [cover-meta]  导师：胡成玉 教授、博士生导师
+  s1#p9 [cover-meta]  计算机技术（人工智能）
+  s1#p10 [cover-date]  2026年10月
+
+── 第 2 页 ──
+  s2#p0 [brand-school]  中国地质大学（武汉）
+  s2#p1 [brand-college]  计算机学院  ·  开题报告
+  s2#p2 [page-title]  目录
+  s2#p5 [page-number]  02 / 22
+  s2#p6 [toc-num-0]  1
+  s2#p7 [toc-head-0]  研究背景
+  s2#p8 [toc-num-1]  2
+  s2#p9 [toc-head-1]  目的与意义
+  s2#p10 [toc-num-2]  3
+  s2#p11 [toc-head-2]  研究内容
+  s2#p12 [toc-num-3]  4
+  s2#p13 [toc-head-3]  研究方法
+  s2#p14 [toc-num-4]  5
+  s2#p15 [toc-head-4]  研究进展
+  s2#p16 [toc-num-5]  6
+  s2#p17 [toc-head-5]  后续计划
+
+── 第 3 页 ──
+  s3#p0 [chapter-school]  中国地质大学（武汉） · 计算机学院
+  s3#p1 [chapter-number]  01
+  s3#p3 [chapter-title]  研究背景
+  s3#p5 [page-number]  03 / 22
+
+── 第 4 页 ──
+  s4#p0 [brand-school]  中国地质大学（武汉）
+  s4#p1 [brand-college]  计算机学院  ·  01 研究背景
+  s4#p2 [page-title]  研究背景：湖泊水质面临的现实问题
+  s4#p5 [page-number]  04 / 22
+  s4#p6 [eco-lead]  全国部分湖泊呈现富营养化加剧、溶解氧下降及藻华频发等问题。
+  s4#p7 [flow-num-0]  01
+  s4#p10 [flow-body-0]  富营养化加剧
+  s4#p11 [flow-num-1]  02
+  s4#p14 [flow-body-1]  溶解氧下降
+  s4#p15 [flow-num-2]  03
+  s4#p18 [flow-body-2]  藻华频发
+  s4#p19 [flow-num-3]  04
+  s4#p22 [flow-body-3]  非线性、时变性 ⏎ 空间异质性
+  s4#p24 [editable-text]  湖泊水质关系饮用水安全、流域生态稳定与社会经济可持续发展。 ⏎ 受气候变化、城市扩张及流域人类活动增强影响，部分湖泊出现富营养化加剧、溶解氧下降和藻华频发。 ⏎ 水质变化具有非线性、时变性与空间异质性，不同湖泊在演变方向、变化速率及动态波动特征上存在明显差异。 ⏎ 因此，需从长时序监测数据中识别演变规律，并预测未来变化。
+
+── 第 5 页 ──
+  s5#p0 [brand-school]  中国地质大学（武汉）
+  s5#p1 [brand-college]  计算机学院  ·  01 研究背景
+  s5#p2 [page-title]  现有研究：尺度有限，缺乏统一比较
+  s5#p5 [page-number]  05 / 22
+  s5#p6 [research-gap-lead]  现有湖泊水质研究仍主要集中于单一湖泊或局部区域尺度。同时，不同模型在趋势分析、动态变化识别及未来预测中的适用性差异，尚缺乏统一比较研究。
+  s5#p8 [gap-label-0]  研究尺度
+  s5#p9 [gap-main-0]  单一湖泊 ⏎ 或局部区域尺度
+  s5#p10 [gap-label-1]  模型比较
+  s5#p11 [gap-main-1]  趋势分析 · 动态变化识别 ⏎ 未来预测
+  s5#p14 [gap-result]  不同模型在上述任务中的适用性差异，尚缺乏统一比较研究。
+
+── 第 6 页 ──
+  s6#p0 [brand-school]  中国地质大学（武汉）
+  s6#p1 [brand-college]  计算机学院  ·  01 研究背景
+  s6#p2 [page-title]  传统统计分析方法的应用与局限
+  s6#p5 [page-number]  06 / 22
+  s6#p6 [data-lead]  随着物联网监测、遥感观测及大数据技术的发展，全国湖泊水环境监测体系已积累大量多维度、长时间跨度的监测数据。
+  s6#p7 [method-num-0]  01
+  s6#p8 [method-head-0]  数据特点
+  s6#p9 [method-desc-0]  多维度、长时序 ⏎ 复杂非线性
+  s6#p11 [method-num-1]  02
+  s6#p12 [method-head-1]  传统统计方法
+  s6#p13 [method-desc-1]  线性回归、ARIMA ⏎ Mann-Kendall趋势分析
+  s6#p15 [method-num-2]  03
+  s6#p16 [method-head-2]  应用价值
+  s6#p17 [method-desc-2]  趋势识别 ⏎ 短期预测
+  s6#p19 [limit-label]  存在局限
+  s6#p20 [limit-text]  传统统计分析方法在复杂动态变化过程建模 ⏎ 及多湖泊统一分析方面仍存在明显局限。
+
+── 第 7 页 ──
+  s7#p0 [brand-school]  中国地质大学（武汉）
+  s7#p1 [brand-college]  计算机学院  ·  01 研究背景
+  s7#p2 [page-title]  技术发展：深度时序建模与多模型集成
+  s7#p5 [page-number]  07 / 22
+  s7#p6 [tech-lead]  近年来，机器学习与深度学习技术在时间序列预测领域的发展，为复杂环境系统建模提供了新的研究思路。
+  s7#p7 [deep-label]  深度时序模型
+  s7#p8 [deep-models]  RNN · LSTM · CNN · Transformer
+  s7#p10 [deep-desc]  自动提取复杂非线性特征 ⏎ 有效建模长时间依赖关系
+  s7#p12 [ensemble-label]  多模型集成
+  s7#p13 [ensemble-models]  融合不同模型在趋势学习、非线性拟合及长程依赖建模方面的优势
+  s7#p15 [ensemble-desc]  进一步提高预测稳定性与泛化能力
+
+── 第 8 页 ──
+  s8#p0 [chapter-school]  中国地质大学（武汉） · 计算机学院
+  s8#p1 [chapter-number]  02
+  s8#p3 [chapter-title]  目的与意义
+  s8#p5 [page-number]  08 / 22
+
+── 第 9 页 ──
+  s9#p0 [brand-school]  中国地质大学（武汉）
+  s9#p1 [brand-college]  计算机学院  ·  02 目的与意义
+  s9#p2 [page-title]  目的与意义
+  s9#p5 [page-number]  09 / 22
+  s9#p6 [purpose-label]  研究目的
+  s9#p7 [significance-label]  研究意义
+  s9#p11 [purpose-num-0]  01
+  s9#p12 [purpose-head-0]  识别长期趋势与时空分异
+  s9#p13 [purpose-desc-0]  构建趋势分析框架，识别四项指标的变化方向、强度及时空分异。
+  s9#p14 [purpose-num-1]  02
+  s9#p15 [purpose-head-1]  刻画动态速率与波动特征
+  s9#p16 [purpose-desc-1]  分析不同湖泊与指标的变化速率，比较模型对复杂动态过程的响应差异。
+  s9#p17 [purpose-num-2]  03
+  s9#p18 [purpose-head-2]  构建多模型集成预测框架
+  s9#p19 [purpose-desc-2]  统一比较模型性能，融合多源特征，提高预测精度、稳定性与泛化能力。
+  s9#p20 [significance-head-0]  理论意义
+  s9#p21 [significance-desc-0]  比较不同模型对趋势、波动及长时序依赖的表达能力，为复杂环境时序建模提供理论参考。
+  s9#p22 [significance-head-1]  方法意义
+  s9#p23 [significance-desc-1]  构建“趋势—速率—预测”一体化框架，形成统一比较与集成分析的技术路径。
+  s9#p24 [significance-head-2]  应用价值
+  s9#p25 [significance-desc-2]  为湖泊水环境监测预警、富营养化风险预警及精细化管理提供方法支撑。
+
+── 第 10 页 ──
+  s10#p0 [chapter-school]  中国地质大学（武汉） · 计算机学院
+  s10#p1 [chapter-number]  03
+  s10#p3 [chapter-title]  研究内容
+  s10#p5 [page-number]  10 / 22
+
+── 第 11 页 ──
+  s11#p0 [brand-school]  中国地质大学（武汉）
+  s11#p1 [brand-college]  计算机学院  ·  03 研究内容
+  s11#p2 [page-title]  研究内容：拟解决的问题
+  s11#p5 [page-number]  11 / 22
+  s11#p6 [q-label-0]  Q1
+  s11#p7 [q-head-0]  如何统一识别多湖泊水质长期演变规律？
+  s11#p8 [q-desc-0]  建立统一趋势分析框架，并比较不同模型对趋势特征的表达能力。
+  s11#p10 [q-label-1]  Q2
+  s11#p11 [q-head-1]  如何刻画水质多尺度动态演变过程？
+  s11#p12 [q-desc-1]  提取月际、年际及动态波动特征，比较模型对异常与突变的响应能力。
+  s11#p14 [q-label-2]  Q3
+  s11#p15 [q-head-2]  如何构建稳定、可解释的多模型集成预测框架？
+  s11#p16 [q-desc-2]  统一比较模型性能，融合时间、空间、趋势与变化速率特征。
+
+── 第 12 页 ──
+  s12#p0 [chapter-school]  中国地质大学（武汉） · 计算机学院
+  s12#p1 [chapter-number]  04
+  s12#p3 [chapter-title]  研究方法
+  s12#p5 [page-number]  12 / 22
+
+── 第 13 页 ──
+  s13#p0 [brand-school]  中国地质大学（武汉）
+  s13#p1 [brand-college]  计算机学院  ·  04 研究方法
+  s13#p2 [page-title]  研究方法一：趋势时空分析
+  s13#p5 [page-number]  13 / 22
+  s13#p6 [preprocess]  统一预处理：KNN＋时序插值  ｜  3σ＋Isolation Forest  ｜  Min-Max  ｜  FFT
+  s13#p8 [trend-caption]  预白化 → MK检验 → Sen斜率 → 趋势量化
+  s13#p9 [spatial-head]  空间与模式解析
+  s13#p10 [gwr-head]  GWR
+  s13#p11 [gwr-desc]  识别驱动因素的空间异质性。
+  s13#p13 [starima-head]  STARIMA
+  s13#p14 [starima-desc]  刻画湖泊间时空依赖与联动。
+  s13#p16 [cluster-head]  K-Means
+  s13#p17 [cluster-desc]  归纳典型湖泊演变模式。
+
+── 第 14 页 ──
+  s14#p0 [brand-school]  中国地质大学（武汉）
+  s14#p1 [brand-college]  计算机学院  ·  04 研究方法
+  s14#p2 [page-title]  研究方法二：速率波动分析
+  s14#p5 [page-number]  14 / 22
+  s14#p6 [rate-formula-month]  月际速率：ΔXₜ = Xₜ − Xₜ₋₁
+  s14#p7 [rate-formula-year]  年际速率：ΔXₜ⁽¹²⁾ = Xₜ − Xₜ₋₁₂
+  s14#p10 [kalman-caption]  动态统计：ETS / Kalman
+  s14#p11 [patchtst-caption]  深度序列：TCN / PatchTST
+  s14#p12 [rate-output]  比较任务：月际速率拟合  ｜  年际速率预测  ｜  突变过程响应
+
+── 第 15 页 ──
+  s15#p0 [brand-school]  中国地质大学（武汉）
+  s15#p1 [brand-college]  计算机学院  ·  04 研究方法
+  s15#p2 [page-title]  研究方法三：多模型比较与集成预测
+  s15#p5 [page-number]  15 / 22
+  s15#p7 [benchmark-caption]  统计 → 机器学习 → 深度时序 → 图时空 / Transformer
+  s15#p8 [fusion-num]  01
+  s15#p9 [fusion-head]  多层级基线比较
+  s15#p10 [fusion-desc]  SARIMA；RF / XGBoost / LightGBM ⏎ LSTM / GRU；图时空与Transformer模型
+  s15#p12 [stack-num]  02
+  s15#p13 [stack-head]  多源特征与Stacking集成
+  s15#p14 [stack-desc]  历史观测＋趋势＋速率＋周期＋时空编码 ⏎ 5折交叉验证生成元特征，Ridge融合
+  s15#p16 [explain-num]  03
+  s15#p17 [explain-head]  解释与多维评估
+  s15#p18 [explain-desc]  SHAP与注意力可视化 ⏎ 比较精度、泛化能力和计算效率
+
+── 第 16 页 ──
+  s16#p0 [brand-school]  中国地质大学（武汉）
+  s16#p1 [brand-college]  计算机学院  ·  04 研究方法
+  s16#p2 [page-title]  整体技术路线
+  s16#p5 [page-number]  16 / 22
+  s16#p7 [route-step-1]  数据获取
+  s16#p8 [route-desc-1]  372个湖泊 × 96个月 × 4项指标
+  s16#p10 [route-step-2]  数据清洗与标准化
+  s16#p11 [route-desc-2]  插补、异常检测、归一化、周期提取
+  s16#p13 [route-step-3]  三项方法递进应用
+  s16#p14 [route-desc-3]  趋势特征 → 速率特征 → 集成预测
+  s16#p16 [route-step-4]  综合分析与应用
+  s16#p17 [route-desc-4]  演变规律、适用性边界与预测评估
+
+── 第 17 页 ──
+  s17#p0 [brand-school]  中国地质大学（武汉）
+  s17#p1 [brand-college]  计算机学院  ·  04 研究方法
+  s17#p2 [page-title]  实验设计与评价
+  s17#p5 [page-number]  17 / 22
+  s17#p6 [split-head]  统一时间切分，避免信息泄漏
+  s17#p7 [split-total]  96个月
+  s17#p11 [split-train-text]  训练 67个月
+  s17#p12 [split-valid-text]  验证15
+  s17#p13 [split-test-text]  测试14
+  s17#p14 [split-note]  70% 训练  ｜  15% 验证  ｜  15% 测试
+  s17#p15 [feature-head]  输入特征
+  s17#p16 [feature-text]  历史滑窗、趋势、速率、周期 ⏎ 时间编码、空间编码
+  s17#p18 [task-head]  统一预测任务
+  s17#p19 [task-1]  过去12个月  →  未来1个月
+  s17#p20 [task-2]  过去12个月  →  未来3个月
+  s17#p22 [metric-head]  统一评价指标
+  s17#p23 [metric-text]  MAE   ·   RMSE   ·   R²   ·   MAPE
+  s17#p24 [eval-text]  按指标与湖泊类型分组比较 ⏎ 配对t检验｜RMSE变异系数（CV） ⏎ 参数量｜训练时长｜推理时间
+
+── 第 18 页 ──
+  s18#p0 [chapter-school]  中国地质大学（武汉） · 计算机学院
+  s18#p1 [chapter-number]  05
+  s18#p3 [chapter-title]  研究进展
+  s18#p5 [page-number]  18 / 22
+
+── 第 19 页 ──
+  s19#p0 [brand-school]  中国地质大学（武汉）
+  s19#p1 [brand-college]  计算机学院  ·  05 研究进展
+  s19#p2 [page-title]  研究进展
+  s19#p5 [page-number]  19 / 22
+  s19#p7 [done-head]  已完成的基础工作
+  s19#p8 [done-1]  数据获取与初步整理
+  s19#p9 [done-desc-1]  已获得372个湖泊8年逐月数据，涵盖4项指标。
+  s19#p11 [done-2]  研究框架与实验方案形成
+  s19#p12 [done-desc-2]  明确三项研究内容、技术路线与统一评价设置。
+  s19#p14 [done-3]  核心方法调研与初步实现
+  s19#p15 [done-desc-3]  已调研并初步实现MK、LSTM与XGBoost等方法。
+  s19#p17 [condition-head]  趋势时空分析：已完成
+  s19#p18 [condition-1]  分析程序运行完成
+  s19#p19 [condition-desc-1]  方法一趋势时空分析程序已运行完成。
+  s19#p21 [condition-2]  结果数据已获得
+  s19#p22 [condition-desc-2]  已获得趋势时空分析的结果数据。
+  s19#p23 [condition-3]  该部分初稿已完成
+  s19#p24 [condition-desc-3]  已完成趋势时空分析部分的初稿。
+
+── 第 20 页 ──
+  s20#p0 [chapter-school]  中国地质大学（武汉） · 计算机学院
+  s20#p1 [chapter-number]  06
+  s20#p3 [chapter-title]  后续计划
+  s20#p5 [page-number]  20 / 22
+
+── 第 21 页 ──
+  s21#p0 [brand-school]  中国地质大学（武汉）
+  s21#p1 [brand-college]  计算机学院  ·  06 后续计划
+  s21#p2 [page-title]  后续计划与预期成果
+  s21#p5 [page-number]  21 / 22
+  s21#p7 [legend-done-text]  已完成：文献与数据准备、趋势时空分析
+  s21#p9 [legend-todo-text]  后续待办
+  s21#p10 [timeline-head]  时间安排
+  s21#p12 [plan-date-0]  2026/6—9
+  s21#p13 [plan-head-0]  资料收集与文献阅读
+  s21#p14 [plan-desc-0]  收集并阅读相关基础文献
+  s21#p17 [plan-date-1]  2026/9—11
+  s21#p18 [plan-head-1]  趋势时空分析
+  s21#p19 [plan-desc-1]  程序、结果数据及该部分初稿已完成
+  s21#p22 [plan-date-2]  2026/11—2027/1
+  s21#p23 [plan-head-2]  速率波动分析
+  s21#p24 [plan-desc-2]  构建速率特征，比较模型动态响应
+  s21#p27 [plan-date-3]  2027/1—2
+  s21#p28 [plan-head-3]  模型比较与集成预测
+  s21#p29 [plan-desc-3]  统一比较模型，开展集成与结果分析
+  s21#p32 [plan-date-4]  2027/2—4
+  s21#p33 [plan-head-4]  完善实验与形成终稿
+  s21#p34 [plan-desc-4]  整合研究结果，完成终稿并送外审
+  s21#p36 [expected-head]  预期研究成果
+  s21#p37 [out-num-0]  01
+  s21#p38 [out-head-0]  规律解析
+  s21#p39 [out-desc-0]  趋势、空间格局与动态变化模式
+  s21#p40 [out-num-1]  02
+  s21#p41 [out-head-1]  模型比较
+  s21#p42 [out-desc-1]  多层级基准与适用性边界
+  s21#p43 [out-num-2]  03
+  s21#p44 [out-head-2]  集成预测
+  s21#p45 [out-desc-2]  预测框架、解释与综合评估
+
+── 第 22 页 ──
+  s22#p0 [closing-school]  中国地质大学（武汉）
+  s22#p1 [closing-college]  计算机学院
+  s22#p3 [closing-title]  恳请各位老师批评指正
+  s22#p4 [closing-sub]  基于多模型比较的湖泊水质时空演变分析与预测研究
+  s22#p5 [closing-name]  汇报人：谌昌毅
+  s22#p6 [closing-page]  22 / 22

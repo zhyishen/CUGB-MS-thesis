@@ -1,0 +1,233 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 湖泊是维持区域生态安全与水资源供给的重要生态系统，其水质状况直接关系到饮用水安全、流域生态稳定及社会经济可持续发展。近年来，受气候变化、城市扩张及流域人类活动增强等多重因素影响，全国部分湖泊呈现富营养化加剧、溶解氧下降及藻华频发等问题。湖泊水质变化过程具有显著的非线性、时变性与空间异质性特征，不同湖泊之间在水质演变方向、变化速率及动态波动特征方面存在明显差异。因此，需要从长时序监测数据中识别湖泊水质演变规律，并实现未来变化趋势的有效预测。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  01 研究背景</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">单一湖泊难以揭示全国尺度分异</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">07 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: 矩形 27
+    elementType: shape
+    bounds: [56, 126, 548, 326]
+    shapeName: rect
+    fill:
+      type: solid
+      color: $lt1
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 图片 29
+    elementType: image
+    bounds: [103.9, 130, 452.1, 318]
+    cropShape:
+      shapeName: rect
+    src: media/image-4.png
+    fit:
+      mode: fill
+  - elementId: 文本框 30
+    elementType: text
+    bounds: [56, 458, 548, 21.8]
+    content:
+      text: |-
+        <p>图源：Gilarranz et al., PNAS, 2022, Fig. 2（1,015 个湖泊）</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text13
+  - elementId: 矩形 31
+    elementType: shape
+    bounds: [630, 126, 274, 96]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#EAF4FA"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 矩形 32
+    elementType: shape
+    bounds: [630, 126, 5, 96]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0879B8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#0879B8"
+  - elementId: 文本框 33
+    elementType: text
+    bounds: [648, 140, 242, 21.8]
+    content:
+      text: |-
+        <p>单一湖泊研究</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text14
+  - elementId: 文本框 34
+    elementType: text
+    bounds: [648, 174, 242, 21.8]
+    content:
+      text: |-
+        <p>有利于揭示局地机制，但结论易受湖泊类型、区域气候和人类活动影响。（Yin et al., 2024）</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text16
+  - elementId: 矩形 35
+    elementType: shape
+    bounds: [630, 236, 274, 96]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#EAF5F2"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 矩形 36
+    elementType: shape
+    bounds: [630, 236, 5, 96]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#2D8C88"
+    border:
+      style: solid
+      width: 0.8
+      color: "#2D8C88"
+  - elementId: 文本框 37
+    elementType: text
+    bounds: [648, 250, 242, 21.8]
+    content:
+      text: |-
+        <p>多湖泊证据</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text14
+  - elementId: 文本框 38
+    elementType: text
+    bounds: [648, 284, 242, 21.8]
+    content:
+      text: |-
+        <p>全球研究揭示了不同湖泊在生产力稳定性与状态转变上的差异。（Gilarranz et al., 2022）</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text16
+  - elementId: 矩形 39
+    elementType: shape
+    bounds: [630, 346, 274, 112]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#F7F2E8"
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 矩形 40
+    elementType: shape
+    bounds: [630, 346, 5, 112]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#B9975B"
+    border:
+      style: solid
+      width: 0.8
+      color: "#B9975B"
+  - elementId: 文本框 41
+    elementType: text
+    bounds: [648, 360, 242, 21.8]
+    content:
+      text: |-
+        <p>本研究切入点</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text14
+  - elementId: 文本框 42
+    elementType: text
+    bounds: [648, 394, 242, 21.8]
+    content:
+      text: |-
+        <p>以全国 372 个湖泊统一样本比较模型，识别共性规律与适用性边界。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text16

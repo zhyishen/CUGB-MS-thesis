@@ -1,0 +1,141 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 研究方法二先构建月际变化速率与年际变化速率序列，再比较ETS、Kalman滤波、TCN与PatchTST模型。这里的比较任务严格对应开题稿：月际速率拟合能力、年际速率预测能力以及突变过程响应能力。FFT用于频域分析，K-Means用于动态变化分类，孤立森林用于识别异常变化行为。最终形成的月际速率、年际速率及多尺度波动特征，与趋势分析结果共同作为集成预测的输入。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  04 研究方法</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">研究方法二（1/3）：速率序列构建与多尺度分解</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">21 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: rate-formula-month
+    elementType: text
+    bounds: [56, 121, 400, 30]
+    content:
+      text: |-
+        <p>月际速率：ΔXₜ = Xₜ − Xₜ₋₁</p>
+      wrap: false
+      style: $text19
+  - elementId: rate-formula-year
+    elementType: text
+    bounds: [500, 121, 404, 30]
+    content:
+      text: |-
+        <p>年际速率：ΔXₜ⁽¹²⁾ = Xₜ − Xₜ₋₁₂</p>
+      wrap: false
+      style: $text19
+  - elementId: kalman-caption
+    elementType: text
+    bounds: [56, 440, 400, 26]
+    content:
+      text: |-
+        <p style="text-align: center;">短期波动：相邻月份变化方向与强度</p>
+      color: "#17365D"
+      fontSize: 17
+      bold: true
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+      align:
+        - center
+        - middle
+  - elementId: patchtst-caption
+    elementType: text
+    bounds: [504, 440, 400, 26]
+    content:
+      text: |-
+        <p style="text-align: center;">年际变化：同比差分削弱季节影响</p>
+      color: "#17365D"
+      fontSize: 17
+      bold: true
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+      align:
+        - center
+        - middle
+  - elementId: rate-output
+    elementType: text
+    bounds: [184, 480, 592, 24]
+    content:
+      text: |-
+        <p style="text-align: center;">软件：Pandas / NumPy / SciPy｜输出：月际速率、年际速率与周期特征</p>
+      color: "#0068B0"
+      fontSize: 16
+      bold: true
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+      align:
+        - center
+        - middle
+  - elementId: rate-image
+    elementType: image
+    bounds: [56, 170, 400, 260]
+    src: media/mk2-1a.png
+    fit:
+      mode: contain
+  - elementId: fft-image
+    elementType: image
+    bounds: [504, 170, 400, 260]
+    src: media/mk2-1b.png
+    fit:
+      mode: contain

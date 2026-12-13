@@ -307,7 +307,7 @@ for k in (0, 1):
                label=CN_CLS[k])
 ax.set_xlabel('水温年周期振幅（归一化）', fontsize=11)
 ax.set_ylabel('TP 波动强度（去趋势残差 std）', fontsize=11)
-ax.set_title('聚类特征空间中的两类湖泊（k=2，轮廓系数 0.303）',
+ax.set_title('聚类特征空间中的两类湖泊（k=2，轮廓系数 0.304）',
              fontsize=12.5)
 ax.legend(fontsize=11)
 ax.grid(alpha=0.3)
@@ -350,3 +350,4 @@ fig.savefig(f'{OUT}/ts_quad.png', dpi=300)
 plt.close(fig)
 print('ts_quad.png')
 print('done')
+

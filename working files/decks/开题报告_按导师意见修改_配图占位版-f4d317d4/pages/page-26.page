@@ -1,0 +1,257 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 湖泊是维持区域生态安全与水资源供给的重要生态系统，其水质状况直接关系到饮用水安全、流域生态稳定及社会经济可持续发展。近年来，受气候变化、城市扩张及流域人类活动增强等多重因素影响，全国部分湖泊呈现富营养化加剧、溶解氧下降及藻华频发等问题。湖泊水质变化过程具有显著的非线性、时变性与空间异质性特征，不同湖泊之间在水质演变方向、变化速率及动态波动特征方面存在明显差异。因此，需要从长时序监测数据中识别湖泊水质演变规律，并实现未来变化趋势的有效预测。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  04 研究方法</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">研究方法三（2/3）：多源特征融合与 Stacking 集成</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">25 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: 文本框 27
+    elementType: text
+    bounds: [56, 119, 848, 21.8]
+    content:
+      text: |-
+        <p>核心目的：把前两部分的趋势与速率成果转化为预测输入，并降低单模型偏差。</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text20
+  - elementId: 文本框 28
+    elementType: text
+    bounds: [56, 167, 110, 21.8]
+    content:
+      text: |-
+        <p>历史观测</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text26
+  - elementId: 文本框 29
+    elementType: text
+    bounds: [170, 167, 280, 21.8]
+    content:
+      text: |-
+        <p>过去 12 个月滑窗</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text15
+  - elementId: 直接连接符 30
+    elementType: shape
+    bounds: [56, 203, 394, 1]
+    shapeName: straightConnector1
+    border:
+      style: solid
+      width: 0.7
+      color: "#D7E0E7"
+  - elementId: 文本框 31
+    elementType: text
+    bounds: [56, 221, 110, 21.8]
+    content:
+      text: |-
+        <p>趋势特征</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text26
+  - elementId: 文本框 32
+    elementType: text
+    bounds: [170, 221, 280, 21.8]
+    content:
+      text: |-
+        <p>Sen 斜率 / GWR 参数</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text15
+  - elementId: 直接连接符 33
+    elementType: shape
+    bounds: [56, 257, 394, 1]
+    shapeName: straightConnector1
+    border:
+      style: solid
+      width: 0.7
+      color: "#D7E0E7"
+  - elementId: 文本框 34
+    elementType: text
+    bounds: [56, 275, 110, 21.8]
+    content:
+      text: |-
+        <p>速率特征</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text26
+  - elementId: 文本框 35
+    elementType: text
+    bounds: [170, 275, 280, 21.8]
+    content:
+      text: |-
+        <p>月际 / 年际及统计量</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text15
+  - elementId: 直接连接符 36
+    elementType: shape
+    bounds: [56, 311, 394, 1]
+    shapeName: straightConnector1
+    border:
+      style: solid
+      width: 0.7
+      color: "#D7E0E7"
+  - elementId: 文本框 37
+    elementType: text
+    bounds: [56, 329, 110, 21.8]
+    content:
+      text: |-
+        <p>周期特征</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text26
+  - elementId: 文本框 38
+    elementType: text
+    bounds: [170, 329, 280, 21.8]
+    content:
+      text: |-
+        <p>FFT 主周期与振幅</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text15
+  - elementId: 直接连接符 39
+    elementType: shape
+    bounds: [56, 365, 394, 1]
+    shapeName: straightConnector1
+    border:
+      style: solid
+      width: 0.7
+      color: "#D7E0E7"
+  - elementId: 文本框 40
+    elementType: text
+    bounds: [56, 383, 110, 21.8]
+    content:
+      text: |-
+        <p>时空编码</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text26
+  - elementId: 文本框 41
+    elementType: text
+    bounds: [170, 383, 280, 21.8]
+    content:
+      text: |-
+        <p>月份 / 经纬度 / 类型</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text15
+  - elementId: 直接连接符 42
+    elementType: shape
+    bounds: [56, 419, 394, 1]
+    shapeName: straightConnector1
+    border:
+      style: solid
+      width: 0.7
+      color: "#D7E0E7"
+  - elementId: method-image
+    elementType: image
+    bounds: [496, 167, 408, 274]
+    src: media/mk3-2.png
+    fit:
+      mode: contain
+  - elementId: 直接连接符 46
+    elementType: shape
+    bounds: [56, 475, 848, 1]
+    shapeName: straightConnector1
+    border:
+      style: solid
+      width: 0.8
+      color: "#D7E0E7"
+  - elementId: 文本框 47
+    elementType: text
+    bounds: [56, 482, 848, 21.8]
+    content:
+      text: |-
+        <p>软件：Scikit-learn / Optuna｜5 折交叉验证生成元特征，Ridge 完成加权融合</p>
+      wrap: true
+      align:
+        - left
+        - top
+      style: $text22

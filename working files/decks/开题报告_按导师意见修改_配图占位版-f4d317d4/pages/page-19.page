@@ -1,0 +1,182 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: |-
+  研究方法一对应趋势时空分析。首先对全部数据执行一致预处理：缺失值采用KNN与时序线性插值修复，异常值结合3σ准则和孤立森林检测，再进行Min-Max归一化，并用FFT提取周期特征。
+  趋势识别先通过AR(1)预白化降低自相关影响，再开展Mann-Kendall检验，显著性水平设为P小于0.05；对显著序列使用Sen斜率量化趋势强度。随后，GWR用于分析驱动因素的空间异质性，STARIMA用于描述湖泊之间的时空依赖，K-Means用于归纳典型演变模式。最终输出的趋势斜率、空间参数和类别信息还将进入第三项预测研究。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  04 研究方法</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">研究方法一（1/3）：预白化、MK 检验与 Sen 斜率</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">18 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: preprocess
+    elementType: text
+    bounds: [56, 121, 848, 28]
+    content:
+      text: |-
+        <p>核心目的：识别长期变化方向与强度，形成 372 个湖泊 × 4 项指标的趋势矩阵</p>
+      color: "#17365D"
+      fontSize: 15.5
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+  - elementId: trend-caption
+    elementType: text
+    bounds: [56, 472, 524, 22]
+    content:
+      text: |-
+        <p style="text-align: center;">软件：Python｜Statsmodels / pymannkendall / SciPy</p>
+      color: "#5F6B78"
+      fontSize: 12.5
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+      align:
+        - center
+        - middle
+  - elementId: spatial-head
+    elementType: text
+    bounds: [624, 164, 280, 28]
+    content:
+      text: |-
+        <p>实施步骤与输出</p>
+      wrap: false
+      style: $text2
+  - elementId: gwr-head
+    elementType: text
+    bounds: [624, 213, 100, 26]
+    content:
+      text: |-
+        <p>① 预白化</p>
+      wrap: false
+      style: $text19
+  - elementId: gwr-desc
+    elementType: text
+    bounds: [624, 244, 280, 48]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">AR(1) 去除一阶自相关，降低趋势显著性高估。</p>
+      wrap: true
+      style: $text12
+  - elementId: spatial-rule-1
+    elementType: line
+    bounds: [624, 302, 280, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: starima-head
+    elementType: text
+    bounds: [624, 319, 130, 26]
+    content:
+      text: |-
+        <p>② MK + Sen</p>
+      wrap: false
+      style: $text19
+  - elementId: starima-desc
+    elementType: text
+    bounds: [624, 350, 280, 48]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">MK 检验方向与显著性（P&lt;0.05）；Sen 估计斜率。</p>
+      wrap: true
+      style: $text12
+  - elementId: spatial-rule-2
+    elementType: line
+    bounds: [624, 408, 280, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: cluster-head
+    elementType: text
+    bounds: [624, 425, 130, 26]
+    content:
+      text: |-
+        <p>③ 结果输出</p>
+      wrap: false
+      style: $text19
+  - elementId: cluster-desc
+    elementType: text
+    bounds: [624, 456, 280, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">趋势方向、P 值、Sen 斜率与显著性标签。</p>
+      wrap: true
+      style: $text12
+  - elementId: method-image
+    elementType: image
+    bounds: [56, 164, 524, 300]
+    src: media/mk1-1.png
+    fit:
+      mode: contain

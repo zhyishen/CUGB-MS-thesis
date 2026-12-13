@@ -1,0 +1,189 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: 研究方法三包括多层级基线比较、多源特征与Stacking集成、可解释性与多维评估。基线体系统一覆盖SARIMA，随机森林、XGBoost、LightGBM，LSTM、GRU，DCRNN、Graph WaveNet，以及Informer、Autoformer、Crossformer、PatchTST和iTransformer。输入特征包括历史观测、趋势、速率、周期、时间编码与空间编码。选取验证集综合性能较优的模型，通过5折交叉验证生成元特征，以Ridge作为元学习器进行Stacking融合。最后采用SHAP和注意力可视化，并比较精度、泛化能力与计算效率。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  04 研究方法</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">研究方法三（1/3）：多层级基线与统一比较</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">24 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: benchmark-caption
+    elementType: text
+    bounds: [48, 482, 420, 22]
+    content:
+      text: |-
+        <p style="text-align: center;">统一数据与预测任务，比较不同建模机制的适用性</p>
+      color: "#5F6B78"
+      fontSize: 12.5
+      fontFamily: Quattrocento Sans, Microsoft YaHei
+      wrap: false
+      align:
+        - center
+        - middle
+  - elementId: fusion-num
+    elementType: text
+    bounds: [496, 132, 44, 30]
+    content:
+      text: |-
+        <p>01</p>
+      wrap: false
+      style: $text11
+  - elementId: fusion-head
+    elementType: text
+    bounds: [552, 132, 300, 28]
+    content:
+      text: |-
+        <p>统计与机器学习基线</p>
+      wrap: false
+      style: $text2
+  - elementId: fusion-desc
+    elementType: text
+    bounds: [552, 174, 352, 52]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">SARIMA；RF / XGBoost / LightGBM
+        Optuna 搜索超参数</p>
+      wrap: true
+      style: $text12
+  - elementId: fusion-rule-1
+    elementType: line
+    bounds: [552, 239, 352, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: stack-num
+    elementType: text
+    bounds: [496, 258, 44, 30]
+    content:
+      text: |-
+        <p>02</p>
+      wrap: false
+      style: $text11
+  - elementId: stack-head
+    elementType: text
+    bounds: [552, 258, 300, 28]
+    content:
+      text: |-
+        <p>深度时序模型</p>
+      wrap: false
+      style: $text2
+  - elementId: stack-desc
+    elementType: text
+    bounds: [552, 300, 352, 52]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">LSTM / GRU；控制参数规模
+        Early Stopping + L2 降低过拟合</p>
+      wrap: true
+      style: $text12
+  - elementId: fusion-rule-2
+    elementType: line
+    bounds: [552, 365, 352, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: explain-num
+    elementType: text
+    bounds: [496, 384, 44, 30]
+    content:
+      text: |-
+        <p>03</p>
+      wrap: false
+      style: $text11
+  - elementId: explain-head
+    elementType: text
+    bounds: [552, 384, 300, 28]
+    content:
+      text: |-
+        <p>图时空与 Transformer</p>
+      wrap: false
+      style: $text2
+  - elementId: explain-desc
+    elementType: text
+    bounds: [552, 426, 352, 52]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">DCRNN / Graph WaveNet；Informer 等变体
+        软件：Statsmodels / PyTorch</p>
+      wrap: true
+      style: $text12
+  - elementId: method-image
+    elementType: image
+    bounds: [56, 126, 400, 350]
+    src: media/mk3-1.png
+    fit:
+      mode: contain

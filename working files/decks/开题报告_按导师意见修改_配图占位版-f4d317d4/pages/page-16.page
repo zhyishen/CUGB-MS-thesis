@@ -1,0 +1,196 @@
+pageType: content
+background:
+  type: solid
+  color: "#FAFBFC"
+notes: |-
+  整体技术路线可以概括为四个阶段。第一阶段获取并整理372个湖泊、96个月、四项指标的数据。第二阶段完成缺失值处理、异常检测、归一化和周期特征提取，形成统一数据基础。第三阶段依次开展趋势时空分析和速率波动分析，并把形成的趋势与动态特征输入多模型集成预测。第四阶段综合输出演变规律、模型适用性边界和预测评估结果，为水质监测预警与精细化管理提供依据。
+  需要强调的是，图中三项研究不是简单并列，趋势与速率结果会作为后续预测的重要输入。
+elements:
+  - elementId: brand-emblem
+    elementType: image
+    bounds: [56, 15, 25, 25]
+    cropShape:
+      shapeName: rect
+    src: media/image-1.png
+    fit:
+      mode: contain
+  - elementId: brand-school
+    elementType: text
+    bounds: [90, 18, 230, 18]
+    content:
+      text: |-
+        <p>中国地质大学（武汉）</p>
+      wrap: false
+      style: $text3
+  - elementId: brand-college
+    elementType: text
+    bounds: [625, 18, 279, 18]
+    content:
+      text: |-
+        <p style="text-align: right;">计算机学院  ·  04 研究方法</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text4
+  - elementId: page-title
+    elementType: text
+    bounds: [56, 53, 848, 42]
+    content:
+      text: |-
+        <p style="line-height: 1.15;">整体技术路线：趋势—速率—预测递进衔接</p>
+      wrap: false
+      style: $text5
+  - elementId: title-rule
+    elementType: line
+    bounds: [56, 105, 848, 1]
+    viewBox:
+      - 1
+      - 1
+    points: 0,0.5 1,0.5
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: title-accent
+    elementType: shape
+    bounds: [56, 104, 66, 3]
+    shapeName: rect
+    fill:
+      type: solid
+      color: "#0068B0"
+  - elementId: page-number
+    elementType: text
+    bounds: [866, 508, 70, 16]
+    content:
+      text: |-
+        <p style="text-align: right;">27 / 36</p>
+      wrap: false
+      align:
+        - right
+        - middle
+      style: $text6
+  - elementId: route-figure
+    elementType: image
+    bounds: [46, 119, 480, 384]
+    cropShape:
+      shapeName: rect
+    src: media/image-5.png
+    fit:
+      mode: contain
+  - elementId: route-divider
+    elementType: line
+    bounds: [552, 132, 1, 346]
+    viewBox:
+      - 1
+      - 1
+    points: 0.5,0 0.5,1
+    curve: sharp
+    border:
+      style: solid
+      width: 1
+      color: "#D7DEE4"
+  - elementId: route-step-1
+    elementType: text
+    bounds: [584, 128, 260, 26]
+    content:
+      text: |-
+        <p>数据获取</p>
+      wrap: false
+      style: $text19
+  - elementId: route-desc-1
+    elementType: text
+    bounds: [584, 160, 320, 26]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">372个湖泊 × 96个月 × 4项指标</p>
+      wrap: false
+      style: $text12
+  - elementId: route-arrow-1
+    elementType: line
+    bounds: [600, 197, 1, 24]
+    viewBox:
+      - 1
+      - 1
+    points: 0.5,0 0.5,1
+    curve: sharp
+    arrow: [null, arrow]
+    border:
+      style: solid
+      width: 1.5
+      color: "#4C8FAE"
+  - elementId: route-step-2
+    elementType: text
+    bounds: [584, 228, 300, 26]
+    content:
+      text: |-
+        <p>数据清洗与标准化</p>
+      wrap: false
+      style: $text19
+  - elementId: route-desc-2
+    elementType: text
+    bounds: [584, 260, 320, 26]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">插补、异常检测、归一化、周期提取</p>
+      wrap: false
+      style: $text12
+  - elementId: route-arrow-2
+    elementType: line
+    bounds: [600, 297, 1, 24]
+    viewBox:
+      - 1
+      - 1
+    points: 0.5,0 0.5,1
+    curve: sharp
+    arrow: [null, arrow]
+    border:
+      style: solid
+      width: 1.5
+      color: "#4C8FAE"
+  - elementId: route-step-3
+    elementType: text
+    bounds: [584, 328, 300, 26]
+    content:
+      text: |-
+        <p>三项方法递进应用</p>
+      wrap: false
+      style: $text19
+  - elementId: route-desc-3
+    elementType: text
+    bounds: [584, 360, 320, 26]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">趋势特征 → 速率特征 → 集成预测</p>
+      wrap: false
+      style: $text12
+  - elementId: route-arrow-3
+    elementType: line
+    bounds: [600, 397, 1, 24]
+    viewBox:
+      - 1
+      - 1
+    points: 0.5,0 0.5,1
+    curve: sharp
+    arrow: [null, arrow]
+    border:
+      style: solid
+      width: 1.5
+      color: "#4C8FAE"
+  - elementId: route-step-4
+    elementType: text
+    bounds: [584, 428, 300, 26]
+    content:
+      text: |-
+        <p>综合分析与应用</p>
+      wrap: false
+      style: $text19
+  - elementId: route-desc-4
+    elementType: text
+    bounds: [584, 460, 320, 26]
+    content:
+      text: |-
+        <p style="line-height: 1.35;">演变规律、适用性边界与预测评估</p>
+      wrap: false
+      style: $text12
