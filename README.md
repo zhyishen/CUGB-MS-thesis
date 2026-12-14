@@ -2,10 +2,16 @@
 
 中国地质大学（武汉）硕士专业学位论文（cugthesis 模板）工作目录。当前内容为第二章《湖泊水质演变趋势的时空特征分析》及相关材料。
 
+> **2026-12-14 修订**：已从原始 `chinalake/Lakedata.csv` 重建分析面板，修复了常数端点外推与季节极值误判问题。`chapters/chap02.tex`、`figs/chapter2/_trim/` 中 14 张图（技术流程图也已按新流程重绘）与 `data_revised/` 为当前版本；旧 `data/`、旧图与旧稿备份在 `archive/before_rerun_20261214/`。**`第二章.docx` 与 `第二章.pdf` 已按原 Word 版式重生成；`main.pdf` 仍是旧版整本 LaTeX 稿，尚未重编译。** 详见 `deliverables/第二章修订说明_20261214.md`，复现说明见 `data_revised/README.md`、`code/analysis/`。开题报告"372 湖 × 8 年"等与真实数据的差异记录见 `deliverables/开题报告与第二章修订对照_20261214.md`；作者已确认按实际数据与方法执行、开题报告只保留中心精髓，不再要求字面一致。章内结构已按 `参考资料/毕业论文初稿260407（Revised by MZ）.docx` 的模板重排为 **2.1 前言—2.2 研究数据与方法—2.3 结果—2.4 讨论—2.5 本章小结**，见 `deliverables/第二章结构对照_20261214.md`。
+
 ## 目录结构
 
 ```
-data/                分析用数据（湖泊水质面板、趋势/聚类/模型比较结果等）
+data/                修订前分析数据（2026-12-13 版本，保留对照）
+data_revised/        修订后分析输出（155 个长序列湖泊；当前 chap02.tex 使用）
+code/analysis/       修订版分析、绘图与质控脚本（含更新后的 49_plot_flow.py）
+code/docx_build/     用旧 Word 版式重建第二章、更新目录页码并导出 PDF 的脚本
+archive/before_rerun_20261214/  修订前的 chap02.tex、data/ 与图件备份
 chapters/            论文章节 LaTeX 源文件（chap01/chap02/ack/appendix01）
 figs/                论文插图（PNG，共 84 张）
 figures/             校徽矢量图
@@ -20,7 +26,8 @@ working files/       开题报告配图与 Pages 工作稿
 main.tex             论文主文件（LaTeX）
 main.pdf             论文 LaTeX 版 PDF
 main_第二章返修稿.pdf  第二章返修稿 PDF
-第二章.docx         第二章 Word 版终稿（按地大格式规范排版）
+第二章.docx         第二章 Word 版（2026-12-14 重生成，按地大格式规范与原版式模板）
+第二章.pdf          从重生成的 Word 版导出的第二章 PDF（41 页，2026-12-14）
 cugthesis*.cls/.sty/.cfg/.bst  论文模板文件（编译 main.tex 所需）
 ```
 

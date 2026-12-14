@@ -18,3 +18,8 @@ __pycache__/
 # Python 虚拟环境
 venv/
 .venv/
+
+# 本地备份与分析中间产物（最终文件在根目录、data_revised/ 与 deliverables/）
+archive/
+analysis_output/
+.mplconfig/
