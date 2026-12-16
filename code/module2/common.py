@@ -13,6 +13,8 @@ import matplotlib.pyplot as plt
 DATA_DIR = ROOT / "data_revised"
 OUT_DIR = ROOT / "data_module2"
 FIG_DIR = ROOT / "figs" / "module2"
+SVG_DRAFT_DIR = ROOT / "deliverables" / "第二模块图_可编辑底稿_20261216" / "svg"
+SVG_DRAFT_DIR.mkdir(parents=True, exist_ok=True)
 OUT_DIR.mkdir(exist_ok=True)
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -97,7 +99,16 @@ def set_style():
 
 def save_fig(fig, name, dpi=220, bbox_inches="tight"):
     path = FIG_DIR / name
-    fig.savefig(path, dpi=dpi, bbox_inches=bbox_inches, facecolor="white")
+    # Keep an editable SVG working copy for every generated figure.  Text stays
+    # as <text> (not outlined) so it can be changed in Inkscape/Illustrator.
+    svg_path = SVG_DRAFT_DIR / Path(name).with_suffix(".svg")
+    svg_path.parent.mkdir(parents=True, exist_ok=True)
+    plt.rcParams["svg.fonttype"] = "none"
+    fig.savefig(svg_path, format="svg", bbox_inches=bbox_inches, facecolor="white")
+    print("saved editable draft", svg_path)
+    # Draft-only mode refreshes SVG sources without touching the final PNG.
+    if os.environ.get("M2_DRAFT_ONLY") != "1":
+        fig.savefig(path, dpi=dpi, bbox_inches=bbox_inches, facecolor="white")
+        print("saved", path)
     plt.close(fig)
-    print("saved", path)
     return path

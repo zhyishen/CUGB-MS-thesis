@@ -20,6 +20,9 @@ suppressMessages(sf::sf_use_s2(FALSE))
 ROOT <- normalizePath(".")
 FIG_DIR <- file.path(ROOT, "figs", "chapter2", "_trim_R2")
 if (!dir.exists(FIG_DIR)) dir.create(FIG_DIR, recursive = TRUE)
+# Editable vector source keeps a separate working copy of every figure.
+SVG_DRAFT_DIR <- file.path(ROOT, "deliverables",
+                           "第二章R图_可编辑底稿_20261216", "svg")
 R_IN <- file.path(ROOT, "analysis_output", "r_inputs")
 
 FONT <- "Microsoft YaHei"
@@ -71,6 +74,16 @@ theme_set(
 save_png <- function(plot, rel_path, width, height, dpi = 200) {
   out <- file.path(FIG_DIR, rel_path)
   dir.create(dirname(out), recursive = TRUE, showWarnings = FALSE)
+  # Keep an editable SVG working copy for every generated figure.
+  draft <- file.path(SVG_DRAFT_DIR, sub("\\.png$", "\\.svg", rel_path))
+  dir.create(dirname(draft), recursive = TRUE, showWarnings = FALSE)
+  ggsave(draft, plot = plot, width = width, height = height, units = "in",
+         bg = "white", device = svglite::svglite, limitsize = FALSE)
+  message("saved editable draft ", draft)
+  # Draft-only mode refreshes the SVG source without touching the final PNG.
+  if (identical(Sys.getenv("R_FIG_DRAFT_ONLY"), "1")) {
+    return(invisible(out))
+  }
   ggsave(out, plot = plot, width = width, height = height, units = "in",
          dpi = dpi, bg = "white", device = ragg::agg_png, limitsize = FALSE)
   message("saved ", out)
