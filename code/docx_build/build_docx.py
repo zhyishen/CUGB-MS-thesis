@@ -373,6 +373,7 @@ def main():
                     if wm:
                         cx = int(round(float(wm.group(1)) * 360000))
                 cy = int(round(cx * ih / iw))
+                ext.set("cx", str(cx))
                 ext.set("cy", str(cy))
                 for aext in d2.iter("{" + A + "}ext"):
                     aext.set("cx", str(cx))
