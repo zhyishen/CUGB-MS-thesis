@@ -124,6 +124,8 @@ def parse_chapter(path):
             body = " ".join(buf)
             m = re.search(r"\\includegraphics(?:\[([^\]]*)\])?\{([^}]*)\}", body)
             path_img = m.group(2) if m else None
+            wm = re.search(r"width\s*=\s*([^,\]]+)", (m.group(1) or "")) if m else None
+            width = wm.group(1).strip() if wm else None
             cap = None
             pos = body.find("\\caption{")
             if pos >= 0:
@@ -132,7 +134,8 @@ def parse_chapter(path):
             m = re.search(r"\\label\{([^}]*)\}", body)
             if m:
                 lab = m.group(1)
-            blocks.append({"type": "figure", "path": path_img, "caption": cap, "label": lab})
+            blocks.append({"type": "figure", "path": path_img, "caption": cap, "label": lab,
+                           "width": width})
             continue
         if line.startswith("\\begin{table}"):
             flush_para()

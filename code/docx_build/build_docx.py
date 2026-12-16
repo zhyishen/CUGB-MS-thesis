@@ -9,6 +9,7 @@ re-populated from the LaTeX table rows.
 import re
 import sys
 import json
+import os
 import zipfile
 import shutil
 from copy import deepcopy
@@ -24,8 +25,8 @@ from chapter_parser import parse_chapter
 from tex_inline import segments, plain
 
 ARCHIVE_DOCX = Path("archive/before_rerun_20261214/第二章.docx")
-TEX = Path("chapters/chap02.tex")
-OUT = Path("analysis_output/ch2_regenerated.docx")
+TEX = Path(os.environ.get("CH2_TEX", "chapters/chap02.tex"))
+OUT = Path(os.environ.get("CH2_OUT", "analysis_output/ch2_regenerated.docx"))
 
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -367,6 +368,10 @@ def main():
             ext = d2.find(".//{" + WP + "}extent")
             if ext is not None:
                 cx = int(ext.get("cx"))
+                if os.environ.get("CH2_USE_TEX_WIDTH") == "1" and b.get("width"):
+                    wm = re.match(r"([0-9.]+)\s*cm", b["width"])
+                    if wm:
+                        cx = int(round(float(wm.group(1)) * 360000))
                 cy = int(round(cx * ih / iw))
                 ext.set("cy", str(cy))
                 for aext in d2.iter("{" + A + "}ext"):
