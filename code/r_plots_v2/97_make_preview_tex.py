@@ -14,6 +14,7 @@ src = src.replace("figs/chapter2/_trim/", "figs/chapter2/_trim_R2/")
 
 # Give the wider redesigned figures a more legible width in the preview.
 widths = {
+    "fig_flow.png": "15cm",
     "fig_sites.png": "12cm",
     "fig_cluster_series.png": "12.5cm",
     "fig_cluster_seasonal.png": "15cm",
@@ -21,7 +22,8 @@ widths = {
 for name, width in widths.items():
     src = re.sub(r"\\includegraphics\[width=[^\]]+\]\{[^}]*" + re.escape(name) + r"\}",
                  r"\\includegraphics[width=" + width + r"]{figs/chapter2/_trim_R2/" +
-                 {"fig_sites.png": "fig_sites.png",
+                 {"fig_flow.png": "fig_flow.png",
+                  "fig_sites.png": "fig_sites.png",
                   "fig_cluster_series.png": "step5_cluster/fig_cluster_series.png",
                   "fig_cluster_seasonal.png": "step5_cluster/fig_cluster_seasonal.png"}[name] + "}",
                  src)
