@@ -33,11 +33,11 @@ for (j in seq_along(INDS)) {
                                    "显著上升" = TREND_COL[["increasing"]],
                                    "显著下降" = TREND_COL[["decreasing"]]),
                         drop = FALSE, name = NULL) +
-    scale_size_manual(values = c("不显著" = 0.75, "显著上升" = 2.6,
-                                 "显著下降" = 2.6), guide = "none") +
+    scale_size_manual(values = c("不显著" = 1.20, "显著上升" = 3.4,
+                                 "显著下降" = 3.4), guide = "none") +
     guides(
       colour = guide_legend(
-        override.aes = list(size = c(2.0, 3.0, 3.0), shape = 16)
+        override.aes = list(size = c(3.3, 4.6, 4.6), shape = 16)
       )
     ) +
     labs(title = ind_title(ind, letters4[j]),
@@ -52,18 +52,19 @@ for (j in seq_along(INDS)) {
   lim <- max(abs(g$sen_slope), na.rm = TRUE)
   ps <- base_china(label_size = 4.0) +
     geom_sf(data = g,
-            aes(fill = sen_slope, colour = significant),
-            shape = 21, size = 1.0, stroke = 0.28) +
+            aes(fill = sen_slope, colour = significant, size = significant),
+            shape = 21, stroke = 0.34) +
+    scale_size_manual(values = c("FALSE" = 1.7, "TRUE" = 3.3), guide = "none") +
     scale_fill_gradient2(low = "#0072B2", mid = "#F7F9FC", high = "#D55E00",
                          midpoint = 0, limits = c(-lim, lim),
                          breaks = c(-lim, 0, lim),
                          labels = c(sprintf("%.2g", -lim), "0", sprintf("%.2g", lim)),
                          name = paste0("Sen 斜率（", ind, "/月）"),
                          guide = guide_colourbar(
-                           barwidth = unit(2.75, "cm"), barheight = unit(0.22, "cm"),
+                           barwidth = unit(4.0, "cm"), barheight = unit(0.32, "cm"),
                            title.position = "top", title.hjust = 0.5,
-                           title.theme = element_text(size = 8.2),
-                           label.theme = element_text(size = 7.3)
+                           title.theme = element_text(size = 13),
+                           label.theme = element_text(size = 11.5)
                          )) +
     scale_colour_manual(values = c("FALSE" = "#A8B3C1", "TRUE" = "#25313F"),
                         guide = "none") +

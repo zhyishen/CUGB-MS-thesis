@@ -206,9 +206,9 @@ theme_map <- theme_void(base_family = FONT) +
     plot.subtitle = element_text(size = 9.2, colour = "#6B7280", lineheight = 1.1,
                                  margin = margin(b = 3)),
     legend.position = "bottom",
-    legend.title = element_text(size = 9, face = "bold"),
-    legend.text = element_text(size = 8.6),
-    legend.key.height = unit(0.34, "cm"), legend.key.width = unit(0.42, "cm"),
+    legend.title = element_text(size = 13.5, face = "bold"),
+    legend.text = element_text(size = 14),
+    legend.key.height = unit(0.50, "cm"), legend.key.width = unit(0.62, "cm"),
     plot.margin = margin(5, 5, 2, 5)
   )
 
@@ -251,9 +251,9 @@ pts_sf <- function(df, crs_in = 4326) {
     sf::st_transform(sf::st_crs(AEA))
 }
 
-add_scalebar <- function(p, text_size = 2.4) {
+add_scalebar <- function(p, text_size = 7.0) {
   p + ggspatial::annotation_scale(
-    location = "bl", width_hint = 0.22, height = unit(0.10, "cm"),
+    location = "bl", width_hint = 0.22, height = unit(0.13, "cm"),
     pad_x = unit(0.18, "cm"), pad_y = unit(0.18, "cm"),
     text_cex = text_size / 5, text_family = FONT, text_col = "#333333",
     line_col = "#333333", line_width = 0.4

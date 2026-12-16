@@ -23,12 +23,12 @@ for (j in seq_along(INDS)) {
   neg <- sum(g$R2_one_step < 0)
 
   p <- base_china(label_size = 4.2) +
-    geom_sf(data = g, aes(fill = r2bin), shape = 21, size = 1.55,
-            colour = "#455364", stroke = 0.22, show.legend = (j == 1)) +
+    geom_sf(data = g, aes(fill = r2bin), shape = 21, size = 2.9,
+            colour = "#455364", stroke = 0.26, show.legend = (j == 1)) +
     scale_fill_manual(values = bin_cols, drop = FALSE, name = "逐湖 R²") +
     guides(fill = guide_legend(
       nrow = 1, byrow = TRUE,
-      override.aes = list(shape = 21, size = 3.0, colour = "#455364", stroke = 0.22)
+      override.aes = list(shape = 21, size = 4.3, colour = "#455364", stroke = 0.26)
     )) +
     labs(title = ind_title(ind, letters4[j]),
          subtitle = sprintf("中位 R² = %.2f · 负值 %d 湖", med, neg))

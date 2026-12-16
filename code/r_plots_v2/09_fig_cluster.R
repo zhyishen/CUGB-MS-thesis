@@ -17,10 +17,10 @@ m <- cf |>
 # ---------------- Fig 2.10: map + distribution comparison -------------------
 map <- base_china(label_size = 4.6) +
   geom_sf(data = pts_sf(cr), aes(fill = cluster_name), shape = 21,
-          size = 1.55, colour = "white", stroke = 0.30) +
+          size = 3.0, colour = "white", stroke = 0.34) +
   scale_fill_manual(values = CL_COL, name = NULL) +
   guides(fill = guide_legend(
-    override.aes = list(shape = 21, size = 3.1, colour = "white", stroke = 0.3)
+    override.aes = list(shape = 21, size = 4.9, colour = "white", stroke = 0.34)
   )) +
   labs(title = "两类演变模式的空间分布",
        subtitle = sprintf("155 个长序列湖泊 · k = 2 · 轮廓系数 %.3f", sil))
