@@ -15,7 +15,7 @@ m <- cf |>
   inner_join(cr |> select(Site, cluster, cluster_name), by = "Site")
 
 # ---------------- Fig 2.10: map + distribution comparison -------------------
-map <- base_china() +
+map <- base_china(label_size = 4.6) +
   geom_sf(data = pts_sf(cr), aes(fill = cluster_name), shape = 21,
           size = 1.55, colour = "white", stroke = 0.30) +
   scale_fill_manual(values = CL_COL, name = NULL) +
@@ -24,6 +24,7 @@ map <- base_china() +
   )) +
   labs(title = "两类演变模式的空间分布",
        subtitle = sprintf("155 个长序列湖泊 · k = 2 · 轮廓系数 %.3f", sil))
+map <- finalize_map(map)
 map <- add_scalebar(map) |> add_inset()
 
 feature_cols <- c("WT_annual_amp", "DO_diff_std", "TN_diff_std", "TP_resid_std")

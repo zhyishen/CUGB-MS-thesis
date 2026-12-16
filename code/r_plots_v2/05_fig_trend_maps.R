@@ -25,7 +25,7 @@ for (j in seq_along(INDS)) {
       levels = c("不显著", "显著上升", "显著下降")
     ))
 
-  pm <- base_china() +
+  pm <- base_china(label_size = 4.0) +
     geom_sf(data = gm,
             aes(colour = direction, size = direction), shape = 16, stroke = 0,
             show.legend = (j == 1)) +
@@ -44,12 +44,13 @@ for (j in seq_along(INDS)) {
          subtitle = sprintf("显著上升 %d 湖 · 显著下降 %d 湖 · 不显著 %d 湖",
                             up, down, nt))
 
+  pm <- finalize_map(pm)
   pm <- add_scalebar(pm) |> add_inset()
   mk_plots[[j]] <- pm
 
   # ---- Sen slope: same divergence colours as MK direction ----
   lim <- max(abs(g$sen_slope), na.rm = TRUE)
-  ps <- base_china() +
+  ps <- base_china(label_size = 4.0) +
     geom_sf(data = g,
             aes(fill = sen_slope, colour = significant),
             shape = 21, size = 1.0, stroke = 0.28) +
@@ -70,6 +71,7 @@ for (j in seq_along(INDS)) {
          subtitle = sprintf("黑边 = MK 显著（%d 湖）；蓝 = 下降，橙 = 上升",
                             up + down))
 
+  ps <- finalize_map(ps)
   ps <- add_scalebar(ps) |> add_inset()
   sen_plots[[j]] <- ps
 }
@@ -78,5 +80,5 @@ p_mk <- wrap_plots(mk_plots, ncol = 2) + plot_layout(guides = "collect") &
   theme(legend.position = "bottom")
 p_sen <- wrap_plots(sen_plots, ncol = 2)
 
-save_png(p_mk, "step2_trend/fig_mk_4in1.png", width = 14.2, height = 15.6, dpi = 200)
-save_png(p_sen, "step2_trend/fig_sen_4in1.png", width = 14.2, height = 15.6, dpi = 200)
+save_png(p_mk, "step2_trend/fig_mk_4in1.png", width = 14.2, height = 9.8, dpi = 200)
+save_png(p_sen, "step2_trend/fig_sen_4in1.png", width = 14.2, height = 10.6, dpi = 200)

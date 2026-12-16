@@ -115,12 +115,85 @@ cent_xy <- suppressWarnings(sf::st_coordinates(sf::st_centroid(china_parts)))
 china_main <- sf::st_transform(china_parts[cent_xy[, 2] > 17.3, ], AEA)
 china_inset <- china_sf
 
-# Light graticule lines give spatial orientation without heavy axes.
-graticule <- suppressWarnings(suppressMessages(
-  sf::st_graticule(china_ll, lon = seq(80, 130, 10), lat = seq(20, 50, 10),
-                   ndiscr = 120)
+# Light graticule lines give spatial orientation.  Draw them across the whole
+# lon/lat window (st_graticule alone stops at the China bbox and cannot reach
+# the frame edge), then put degree labels at the top/left frame.
+make_graticule <- function(lons = seq(80, 130, 10), lats = seq(20, 50, 10)) {
+  lines <- list(); attrs <- list(); k <- 0
+  for (lon in lons) {
+    pts <- sf::st_as_sf(
+      data.frame(lon = rep(lon, 260), lat = seq(0, 68, length.out = 260)),
+      coords = c("lon", "lat"), crs = 4326
+    )
+    xy <- sf::st_coordinates(sf::st_transform(pts, sf::st_crs(AEA)))
+    k <- k + 1
+    lines[[k]] <- sf::st_linestring(xy)
+    attrs[[k]] <- data.frame(type = "E", degree = lon)
+  }
+  for (lat in lats) {
+    pts <- sf::st_as_sf(
+      data.frame(lon = seq(30, 170, length.out = 400), lat = rep(lat, 400)),
+      coords = c("lon", "lat"), crs = 4326
+    )
+    xy <- sf::st_coordinates(sf::st_transform(pts, sf::st_crs(AEA)))
+    k <- k + 1
+    lines[[k]] <- sf::st_linestring(xy)
+    attrs[[k]] <- data.frame(type = "N", degree = lat)
+  }
+  sf::st_sf(do.call(rbind, attrs), geometry = sf::st_sfc(lines, crs = sf::st_crs(AEA)))
+}
+
+graticule <- make_graticule()
+
+# Longitude labels: where each meridian crosses the top of the frame.
+# Latitude labels: placed in a consistent west-side column, using the parallel
+# y value at the same inner-x position (50N enters through the top-left corner).
+make_graticule_labels <- function() {
+  cc <- as.data.frame(sf::st_coordinates(graticule))
+  at <- sf::st_drop_geometry(graticule)
+  at$L1 <- seq_len(nrow(at))
+  dd <- merge(cc, at[, c("L1", "type", "degree")], by = "L1")
+  top <- MAP_Y[2]; left <- MAP_X[1]
+  dx <- diff(MAP_X); dy <- diff(MAP_Y)
+  lx <- list(); ly <- list()
+
+  for (lon in sort(unique(dd$degree[dd$type == "E"]))) {
+    p <- dd[dd$type == "E" & dd$degree == lon, c("X", "Y")]
+    p <- p[order(p$Y), ]
+    for (i in seq_len(nrow(p) - 1)) {
+      y1 <- p$Y[i]; y2 <- p$Y[i + 1]
+      if ((y1 - top) * (y2 - top) <= 0 && y1 != y2) {
+        x <- p$X[i] + (top - y1) * (p$X[i + 1] - p$X[i]) / (y2 - y1)
+        if (x > MAP_X[1] && x < MAP_X[2]) {
+          lx[[length(lx) + 1]] <- data.frame(
+            x = x, y = top - 0.028 * dy, label = paste0(lon, "°E")
+          )
+          break
+        }
+      }
+    }
+  }
+
+  xlat <- left + 0.040 * dx
+  for (lat in sort(unique(dd$degree[dd$type == "N"]))) {
+    p <- dd[dd$type == "N" & dd$degree == lat, c("X", "Y")]
+    p <- p[order(p$X), ]
+    y <- approx(p$X, p$Y, xout = xlat, ties = "ordered")$y
+    if (is.finite(y)) {
+      y <- min(y, top - 0.036 * dy)
+      ly[[length(ly) + 1]] <- data.frame(
+        x = xlat, y = y, label = paste0(lat, "°N")
+      )
+    }
+  }
+  list(lon = do.call(rbind, lx), lat = do.call(rbind, ly))
+}
+
+graticule_labels <- make_graticule_labels()
+graticule_plot <- suppressWarnings(sf::st_crop(
+  graticule, xmin = MAP_X[1], xmax = MAP_X[2],
+  ymin = MAP_Y[1], ymax = MAP_Y[2]
 ))
-graticule <- sf::st_transform(graticule, sf::st_crs(AEA))
 
 theme_map <- theme_void(base_family = FONT) +
   theme(
@@ -139,15 +212,37 @@ theme_map <- theme_void(base_family = FONT) +
     plot.margin = margin(5, 5, 2, 5)
   )
 
-base_china <- function() {
+base_china <- function(label_size = 2.35) {
   ggplot() +
-    geom_sf(data = graticule, colour = "#DDE4EC", linewidth = 0.16,
+    geom_sf(data = graticule_plot, colour = "#DDE4EC", linewidth = 0.16,
             inherit.aes = FALSE) +
     geom_sf(data = china_main, fill = "white", colour = "#9BA8B8",
             linewidth = 0.16, inherit.aes = FALSE) +
-    coord_sf(crs = sf::st_crs(AEA), xlim = MAP_X, ylim = MAP_Y,
-             expand = FALSE, datum = NA) +
+    geom_label(
+      data = graticule_labels$lon,
+      aes(x = x, y = y, label = label),
+      size = label_size, family = FONT, colour = "#4B5563",
+      fill = alpha("white", 0.82), linewidth = 0,
+      label.padding = unit(0.05, "lines"), label.r = unit(0, "lines")
+    ) +
+    geom_label(
+      data = graticule_labels$lat,
+      aes(x = x, y = y, label = label),
+      size = label_size, family = FONT, colour = "#4B5563",
+      fill = alpha("white", 0.82), linewidth = 0,
+      label.padding = unit(0.05, "lines"), label.r = unit(0, "lines")
+    ) +
+    coord_sf(crs = sf::st_crs(AEA), default_crs = sf::st_crs(AEA),
+             xlim = MAP_X, ylim = MAP_Y, expand = FALSE, datum = NA) +
     theme_map
+}
+
+# Non-sf annotation layers (coordinate labels) can make coord_sf re-expand the
+# panel once a point layer is added.  Re-assert the fixed window after all sf
+# layers have been added to keep the map centred at its intended scale.
+finalize_map <- function(p) {
+  p + coord_sf(crs = sf::st_crs(AEA), default_crs = sf::st_crs(AEA),
+               xlim = MAP_X, ylim = MAP_Y, expand = FALSE, datum = NA)
 }
 
 pts_sf <- function(df, crs_in = 4326) {

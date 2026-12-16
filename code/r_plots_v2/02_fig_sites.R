@@ -9,7 +9,7 @@ sites <- readr::read_csv(file.path(R_IN, "all_sites_coords.csv"), show_col_types
                                    "长序列分析湖泊（155 湖）")))
 s_sf <- pts_sf(sites)
 
-p <- base_china() +
+p <- base_china(label_size = 4.4) +
   geom_sf(data = s_sf, aes(colour = group), size = 0.95, stroke = 0.12) +
   scale_colour_manual(values = c("未纳入分析（217 站）" = "#B8C0CC",
                                  "长序列分析湖泊（155 湖）" = "#005A9C")) +
@@ -29,7 +29,8 @@ p <- base_china() +
     legend.key.height = unit(0.48, "cm"), legend.key.width = unit(0.60, "cm")
   )
 
+p <- finalize_map(p)
 p <- add_scalebar(p)
 p <- add_inset(p)
 
-save_png(p, "fig_sites.png", width = 10.5, height = 9.2, dpi = 220)
+save_png(p, "fig_sites.png", width = 10.5, height = 7.3, dpi = 220)

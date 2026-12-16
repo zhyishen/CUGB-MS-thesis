@@ -13,7 +13,7 @@ for (j in seq_along(INDS)) {
   g <- mt |> filter(indicator == ind)
   nsig <- sum(g$significant, na.rm = TRUE)
 
-  p <- base_china() +
+  p <- base_china(label_size = 4.0) +
     geom_sf(data = g |> filter(!significant), colour = "#C3CCD8",
             size = 0.60, stroke = 0, show.legend = FALSE)
 
@@ -48,9 +48,10 @@ for (j in seq_along(INDS)) {
   }
 
   p <- p + labs(title = ind_title(ind, letters4[j]))
+  p <- finalize_map(p)
   p <- add_scalebar(p) |> add_inset()
   plots[[j]] <- p
 }
 
 p <- wrap_plots(plots, ncol = 2) + plot_layout(guides = "keep")
-save_png(p, "step3_mgwr/fig_mgwr_4in1.png", width = 14.2, height = 15.6, dpi = 200)
+save_png(p, "step3_mgwr/fig_mgwr_4in1.png", width = 14.2, height = 10.6, dpi = 200)
