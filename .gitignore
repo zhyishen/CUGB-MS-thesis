@@ -23,3 +23,6 @@ venv/
 archive/
 analysis_output/
 .mplconfig/
+
+# 第二模块模型拟合缓存（可由 code/module2/03_models.py 重算）
+data_module2/cache_*.npy

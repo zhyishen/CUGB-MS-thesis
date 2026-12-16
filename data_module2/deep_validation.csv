@@ -1,0 +1,9 @@
+﻿rate_type,indicator,model,best_epoch,val_mse_scaled
+monthly,WT,PatchTST,28,0.18676696717739105
+monthly,DO,PatchTST,16,0.45195472240448
+monthly,TN,PatchTST,4,0.49420610070228577
+monthly,TP,PatchTST,12,0.3909732401371002
+annual,WT,PatchTST,1,0.629707396030426
+annual,DO,PatchTST,7,0.6575241088867188
+annual,TN,PatchTST,10,0.6608964800834656
+annual,TP,PatchTST,10,0.43886253237724304
