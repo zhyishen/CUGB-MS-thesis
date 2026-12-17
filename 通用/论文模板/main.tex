@@ -1,0 +1,93 @@
+%# -*- coding:utf-8 -*-
+% 中国地质大学（武汉）硕士学位论文
+% 模板：cugthesis（https://github.com/zguoch/cugthesis）
+% 模板对 Windows 字体集的判断在 TeX 层不可靠，这里显式指定 windows 字体集（宋/黑/楷/仿宋）
+\PassOptionsToClass{fontset=windows}{ctexbook}
+\documentclass[degree=master,pifootnote]{cugthesis}
+% 选项：
+%   degree=[bachelor|master|doctor|postdoctor], % 必选
+%   secret,                                       % 可选（涉密论文使用）
+%   pifootnote,                                   % 可选（建议打开）
+
+%%%%%%%%%%%%%%%%%%%% 致谢 %%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 如果此模板对您的毕业论文写作有帮助，
+% 请在致谢部分致谢本模板作者——郭志馗博士
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%************************** 本文档额外需要的宏包 **************************
+\usepackage{tikz}                 % 绘制模型结构示意图
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{multirow}             % 表格跨行
+% 注意：不要再加载 amssymb——模板已通过 newtxmath 提供 AMS 数学符号，重复加载会报 \Bbbk already defined
+\usepackage{multirow}             % 表格跨行
+% 注意：不要再加载 amssymb——模板已通过 newtxmath 提供 AMS 数学符号，重复加载会报 \Bbbk already defined
+% 修复字体冲突：newtxtext 将 fontspec 默认特性设为 Extension=.otf，导致 xeCJK 按名字查找系统中文字体时失败，
+% 显式按文件名重新定义 zhfs（仿宋）、zhhei（黑体）两个字体族
+\setCJKfamilyfont{zhfs}[Extension=.ttf]{simfang}
+\setCJKfamilyfont{zhhei}[Extension=.ttf]{simhei}
+%*************************************************************************
+
+% 引用样式：数字编号、方括号、上标（GB/T 7714 顺序编码制常用形式）
+\setcitestyle{numbers,square,super}
+
+% 图片路径与默认宽度
+\graphicspath{{../../}{../../第二章/图件/}{../通用图件/}}
+\newcommand{\figwidth}{13cm}
+
+% 规范修正（表3.8）：公式编号用点号（2.1）而非模板的短横（2-1）
+\makeatletter
+\renewcommand\theequation{\ifnum \c@chapter>\z@ \thechapter.\fi\@arabic\c@equation}
+% 规范修正（表3.7）：目录条目用宋体（章条目四号宋体、节条目小四宋体），模板原为黑体
+\def\cug@toc@font{\rmfamily}
+\renewcommand*\l@chapter[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \addpenalty{-\@highpenalty}%
+    \vskip 4bp \@plus\p@
+    \setlength\@tempdima{4em}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \leavevmode
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      {\sihao #1}%
+      \leaders\hbox{$\m@th\mkern \@dotsep mu\hbox{.}\mkern \@dotsep mu$}\hfill
+      \nobreak{\normalfont\normalcolor #2}\par
+      \penalty\@highpenalty
+    \endgroup
+  \fi}
+\makeatother
+
+\begin{document}
+
+%%% 封面部分
+\frontmatter
+\input{../论文章节/cover}
+\makecover
+
+%% 目录
+\tableofcontents
+
+%%% 正文部分
+\mainmatter
+% 规范修正（2.4 页眉）：专业学位（全日制）口径的奇数页页眉（偶数页“作者：题目”模板已正确）
+\fancyhead[CO]{中国地质大学硕士专业学位论文（全日制）}
+\include{../../第一章/chap01}   % 第1章 绪论
+\include{../../第二章/chap02}   % 第2章 多湖泊长时序水质数据预处理与趋势时空特征分析
+
+%%% 其它部分
+\backmatter
+
+%% 参考文献（数字式引用；如需作者-年份式改用 cugthesis-author-year）
+\bibliographystyle{cugthesis-numeric}
+\bibliography{../参考文献/ref/refs}
+
+%% 致谢
+\include{../论文章节/ack}
+
+%% 附录
+\begin{appendix}
+	\include{../论文章节/appendix01}
+\end{appendix}
+
+\end{document}
