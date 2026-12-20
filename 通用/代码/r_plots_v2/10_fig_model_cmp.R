@@ -24,9 +24,9 @@ p_spatial <- ggplot(sp_long, aes(value, y, colour = model, shape = metric)) +
   scale_shape_manual(values = c("样本内" = 16, "样本外" = 17)) +
   scale_y_continuous(breaks = 4:1, labels = c("水温", "溶解氧", "总氮", "总磷"),
                      limits = c(0.45, 4.55), expand = c(0, 0)) +
-  scale_x_continuous(limits = c(-0.28, 1.0), breaks = seq(0, 1, 0.2)) +
+  scale_x_continuous(limits = c(-1.12, 0.72), breaks = seq(-1, 0.5, 0.5)) +
   labs(title = "(a) 空间趋势模型",
-       subtitle = "圆点：样本内 R²；三角：留出 31 湖的样本外 R²",
+       subtitle = "圆点：全样本 R²；三角：8 块 × 3 套空间分块 CV 平均 R²",
        x = expression(R^2), y = NULL) +
   theme(panel.grid.major.y = element_blank(),
         legend.position = "bottom", legend.box = "horizontal",
@@ -58,14 +58,15 @@ p_temporal <- ggplot() +
              size = 2.6) +
   geom_text(data = tp_w,
             aes(x = (AR1 + STAR1) / 2, y = y_ind + 0.27,
-                label = sprintf("Δ=%+.3f", STAR1 - AR1)),
+                 label = ifelse(abs(STAR1 - AR1) < 0.0005, "Δ≈0.000",
+                                sprintf("Δ=%+.3f", STAR1 - AR1))),
             size = 2.45, family = FONT, colour = "#374151") +
   scale_colour_manual(values = c("AR(1)" = "#F4A261", "STAR(1)" = "#B2182B")) +
   scale_shape_manual(values = c("AR(1)" = 16, "STAR(1)" = 17), guide = "none") +
   guides(colour = guide_legend(override.aes = list(shape = c(16, 17)))) +
   scale_y_continuous(breaks = 4:1, labels = c("水温", "溶解氧", "总氮", "总磷"),
                      limits = c(0.45, 4.55), expand = c(0, 0)) +
-  scale_x_continuous(limits = c(-0.17, 0.82), breaks = seq(0, 0.8, 0.2)) +
+  scale_x_continuous(limits = c(-0.02, 1.0), breaks = seq(0, 1, 0.2)) +
   labs(title = "(b) 时序模型",
        subtitle = "逐湖一步拟合 R² 中位数；箭头由 AR(1) 指向 STAR(1)",
        x = expression(R^2), y = NULL) +

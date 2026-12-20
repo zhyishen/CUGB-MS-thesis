@@ -26,7 +26,7 @@ for (j in seq_along(INDS)) {
                 alpha = 0.20, colour = NA) +
     geom_line(aes(y = q10), colour = IND_COL[[ind]], linewidth = 0.18, alpha = 0.55) +
     geom_line(aes(y = q90), colour = IND_COL[[ind]], linewidth = 0.18, alpha = 0.55) +
-    geom_line(aes(y = trend), colour = "#4B5563", linetype = "dashed",
+    geom_line(aes(y = trend), colour = "#CB181D", linetype = "dashed",
               linewidth = 0.55) +
     geom_line(colour = IND_COL[[ind]], linewidth = 0.85) +
     scale_x_date(date_breaks = "1 year", date_labels = "%Y") +

@@ -9,7 +9,7 @@ r2 <- read_revised("starima_r2_by_lake.csv") |>
 examples <- data.frame(
   Site = c("富水水库", "里石门水库"),
   miss = c(8, 6),
-  tag = c("高拟合示例", "中等拟合示例"),
+  tag = c("高拟合示例", "相对较低拟合示例"),
   stringsAsFactors = FALSE
 ) |>
   left_join(r2, by = "Site")
@@ -49,7 +49,7 @@ p <- (panels[[1]]$top | panels[[2]]$top) /
   (panels[[1]]$res | panels[[2]]$res) +
   plot_layout(heights = c(2.6, 1), guides = "collect") +
   plot_annotation(
-    title = "STAR(1) 模型逐湖一步拟合示例（水温，归一化）",
+    title = "含月份与湖泊固定效应的 STAR(1) 逐湖一步拟合示例（水温，归一化）",
     theme = theme(plot.title = ggtext::element_markdown(family = FONT, face = "bold",
                                                          size = 15, hjust = 0.5))
   ) &

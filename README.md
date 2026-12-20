@@ -10,10 +10,10 @@
 
 第二章/                      第二章的正文、成品、图件与过程文档
   chap02.tex                 第二章 LaTeX 源（2026-12-20 定稿）
-  第二章.pdf                 第二章正文 PDF 定稿（由定稿 Word 导出并抽取，29 页）
-  第二章.docx                Word 定稿（2026-12-20 重生成，42 页，含目录/图清单/表清单）
+  第二章.pdf                 第二章正文 PDF 定稿（由定稿 Word 导出并抽取，28 页）
+  第二章.docx                Word 定稿（2026-12-20 R 图件版重生成，41 页，含目录/图清单/表清单）
   图件/
-    _trim/                   当前正式版图件（chap02.tex 引用，依赖新结果的图已重生成）
+    _trim/                   当前正式版图件（chap02.tex 引用；14 张正式图全部由 R 4.6.2 重绘）
     _trim_R/                 第一轮 R 复刻图（历史）
     _trim_R2/                第二轮 R 精修图（2026-12-16 修订前预览，历史）
   交付文档/
@@ -21,6 +21,7 @@
     R精修预览_20261216/      修订前 R 精修预览 PDF/Word/源（历史，已被本轮结果取代）
     R重绘预览_20261215/      第一轮 R 复刻预览（历史）
     第二章R图_可编辑底稿_20261216/  修订前 R 底稿、脚本与图（历史）
+    第二章R图_可编辑底稿_20261220/  当前 14 张 R 正式图的 SVG 底稿、逐图对应表与重绘说明
     第二章修订说明、内容复核、偏差审计、结构对照等  2026-12-13～16 过程文档（历史）
   历史版本/                   第二章返修稿、旧存档、Word 重建模板备份
   README.md                   第二章目录内的文件说明
@@ -39,9 +40,9 @@
     data/                     2026-12-13 前旧版分析数据（仅对照）
     r_inputs/                 制图用的小型派生输入表
   代码/
-    analysis/                 第二章当前 Python 分析、验证与绘图脚本（含 requirements.txt）
+    analysis/                 第二章当前 Python 分析、验证与备用绘图脚本（含 requirements.txt）
     build_thesis.ps1          本机整本论文构建脚本
-    r_plots_v2/               2026-12-16 R 精修脚本（修订前，历史；当前机器无 R，未重跑）
+    r_plots_v2/               当前 R 正式绘图脚本（R 4.6.2 + ggplot2/sf 等；requirements_R.txt）
     r_plots/                  第一轮 R 复刻脚本（历史）
     plotting/                 旧版 Python 绘图脚本与省界底图 china.json
     docx_build/               Word 重建、静态目录/表格适配、Word 导出与页码回填脚本
@@ -57,9 +58,10 @@ analysis_output/              本地构建/模型缓存/修订前基线备份（
 
 ## 当前内容状态（2026-12-20）
 
-- 第二章 **定稿**：`第二章/chap02.tex`、`第二章/第二章.docx`、`第二章/第二章.pdf`、`第二章/图件/_trim/`；整本论文 LaTeX 编译版 `通用/论文模板/main.pdf` 已同步（47 页，无未定义引用、无 overfull hbox）。Word/PDF 是同一 Word 定稿的两种格式：Word 42 页含模板前置页，PDF 29 页为 Word 打印页码 2–30 的正文抽取。LaTeX main.pdf 与 Word 分页不同但第二章内容一致。
+- 第二章 **定稿**：`第二章/chap02.tex`、`第二章/第二章.docx`、`第二章/第二章.pdf`、`第二章/图件/_trim/`；整本论文 LaTeX 编译版 `通用/论文模板/main.pdf` 已同步（47 页，无未定义引用、无 overfull hbox）。Word/PDF 是同一 Word 定稿的两种格式：Word 41 页含模板前置页，PDF 28 页为 Word 打印页码 2–29 的正文抽取。LaTeX main.pdf 与 Word 分页不同但第二章内容一致。
 - **最终方法取舍：按作者要求，趋势检验恢复原 AR(1) 预白化 Mann-Kendall＋Sen，未做多重比较校正；本轮试算的月份固定效应 HAC、BH-FDR 和季节调整 Sen 全部撤回。** 保留的修订：官方 `mgwr` 2.2.1 + Albers 投影 + FDR 局部推断 + 8 块×3 套空间分块交叉验证；STAR(1)/AR(1) 的月份、湖泊固定效应与湖泊聚类标准误；8 维去冗余的探索性低/高波动分组。MGWR/GWR 与聚类已用恢复后的原 Sen 斜率重算。详见 `第二章/交付文档/第二章方法复核与修订说明_20261220.md`。
-- `第二章/图件/_trim_R2/`、`第二章/交付文档/R精修预览_20261216/`、`R重绘预览_20261215/` 与 `r_plots_v2/` 是 **2026-12-15/16 的修订前旧版**，旧数字、旧图与旧分类口径已被取代，不能作为本轮定稿依据。
+- **正式图件已由 R 4.6.2 重绘**：14 张 `第二章/图件/_trim/*.png` 均由 `通用/代码/r_plots_v2/99_render_all.R` 从最终分析结果生成，并同步输出可编辑 SVG 到 `第二章/交付文档/第二章R图_可编辑底稿_20261220/svg/`。R 已安装在 `C:\Program Files\R\R-4.6.2`，绘图包在用户库，版本与重绘命令见下方。
+- `第二章/图件/_trim_R2/`、`第二章/交付文档/R精修预览_20261216/`、`R重绘预览_20261215/` 是 **2026-12-15/16 的修订前旧版**，旧数字、旧图与旧分类口径已被取代，不能作为本轮定稿依据。
 - 数据口径未变：155 个长序列湖泊 × 4 指标 × 96 个月（2016-01—2023-12）；原始数据、样本、质控与归一化沿用 2026-12-14 版本。方法、输出与复现命令见 `通用/数据/data_revised/README.md`。
 - 第三章前期预研报告、9 张图、数据与可编辑底稿在 `第三章前期预研/`；正式第三章正文尚未形成。
 - 开题材料与历史文档中出现的 372 湖、KNN/3σ、GWR 多外生协变量等为开题时口径；当前正式第二章按 155 湖、官方 MGWR/GWR、STAR(1) 等实际实现表述，差异见历史对照文档。
@@ -94,7 +96,7 @@ $env:CH2_USE_TEX_WIDTH='1'
 
 `word_template_final.docx` 是本地忽略的中间模板（旧 Word 的 STAR 公式已替换为含固定效应的 OMML）；最终 Word 与 PDF 已保存在 `第二章/`，普通阅读和提交无须重建。
 
-### 重跑第二章修订分析与图件
+### 重跑第二章分析并用 R 重绘正式图
 
 在仓库根目录使用已装好依赖的环境（本机为 `C:\ProgramData\anaconda3\envs\benchmark\python.exe`，版本见 `通用\代码\analysis\requirements.txt`）：
 
@@ -105,18 +107,14 @@ $py = 'C:\ProgramData\anaconda3\envs\benchmark\python.exe'
 & $py '通用\代码\analysis\25_mgwr_gwr.py'
 & $py '通用\代码\analysis\26_spatial_validation.py'
 & $py '通用\代码\analysis\24_cluster.py'
-& $py '通用\代码\analysis\41_plot_ts.py'
-& $py '通用\代码\analysis\42_plot_trend_maps.py'
-& $py '通用\代码\analysis\43_plot_mgwr_map.py'
-& $py '通用\代码\analysis\44_plot_starima_map.py'
-& $py '通用\代码\analysis\45_plot_starima_example.py'
-& $py '通用\代码\analysis\46_plot_cluster.py'
-& $py '通用\代码\analysis\47_plot_model_cmp.py'
-& $py '通用\代码\analysis\49_plot_flow.py'
+$env:R_LIBS_USER='C:\Users\zhyis\AppData\Local\R\win-library\4.6'
+& 'C:\Program Files\R\R-4.6.2\bin\Rscript.exe' '通用\代码\r_plots_v2\99_render_all.R'
 & '通用\代码\build_thesis.ps1'
 ```
 
 全量重算预处理需先修改 `20_preprocess.py` 顶部原始 `Lakedata.csv` 的本机路径；本轮未重跑原始质控。聚类种子/Bootstrap 的随机过程固定为 `random_state=42` 与 `numpy.random.default_rng(20261220)`，可复现。
+
+**正式图现在全部来自 R。** 不要运行 `analysis/41_plot_ts.py` 至 `49_plot_flow.py` 的旧 Python 绘图命令后再编译，否则会用 Python 图覆盖正式 R 图；这些脚本仅保留作数据核对与回退预览。重绘 R 图前若新环境未装包，先按 `通用/代码/r_plots_v2/requirements_R.txt` 安装（`install.packages(c("ggplot2","dplyr","tidyr","readr","patchwork","sf","scales","ggrepel","systemfonts","ragg","ggspatial","ggtext","ggridges","svglite"))`）。本机 R bin 已加入用户 PATH，`Rscript` 可直接调用。逐图对应关系和 SVG 底稿见 `第二章/交付文档/第二章R图_可编辑底稿_20261220/README.md`。
 
 ### 第三章前期预研图（未改）
 
@@ -125,6 +123,7 @@ $py = 'C:\ProgramData\anaconda3\envs\benchmark\python.exe'
 ## 说明
 
 - 2026-12-20 定稿中趋势检验恢复原 AR(1)-MK＋Sen，保留官方 MGWR/GWR+空间验证、STAR(1) 固定效应、8 维探索性聚类等修订；未改原始数据、155 湖样本与质控口径。
+- 2026-12-20 后续重绘：R 4.6.2 与 14 个 CRAN 绘图包已装入用户库，14 张正式图统一改由 R 生成并替换到正文；Word/PDF 与 `main.pdf` 已随 R 图重新生成。Python 图备份保存在本地 `analysis_output/revision_20261220/python_figures_before_R/`。
 - 本轮开始前的基线（旧 AR1-MK、自编 MGWR、随机留出、20 维聚类结果）保存在本地 `analysis_output/revision_20261220/baseline/` 与 Git 历史提交 `21b06f5`；中途 HAC/FDR 试算未进入定稿。
 - 历史文档中仍出现旧路径名（`code/`、`figs/`、`deliverables/`、`chapters/`）或旧结果数字，属于当时的记录；当前正式内容以本 README、`第二章/chap02.tex` 与 `通用/数据/data_revised/` 为准。
 - 第三章前期预研对应开题报告第二研究内容，正式第三章正文尚未形成；`analysis_output/module2_venv/` 和 `M2_DRAFT_ONLY` 等原有本机环境、变量标识未随目录重命名。

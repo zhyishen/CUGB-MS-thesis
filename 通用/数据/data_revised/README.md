@@ -34,17 +34,13 @@ $py = 'C:\ProgramData\anaconda3\envs\benchmark\python.exe'
 & $py '通用\代码\analysis\25_mgwr_gwr.py'
 & $py '通用\代码\analysis\26_spatial_validation.py'
 & $py '通用\代码\analysis\24_cluster.py'
-& $py '通用\代码\analysis\41_plot_ts.py'
-& $py '通用\代码\analysis\42_plot_trend_maps.py'
-& $py '通用\代码\analysis\43_plot_mgwr_map.py'
-& $py '通用\代码\analysis\44_plot_starima_map.py'
-& $py '通用\代码\analysis\45_plot_starima_example.py'
-& $py '通用\代码\analysis\46_plot_cluster.py'
-& $py '通用\代码\analysis\47_plot_model_cmp.py'
-& $py '通用\代码\analysis\49_plot_flow.py'
+$env:R_LIBS_USER='C:\Users\zhyis\AppData\Local\R\win-library\4.6'
+& 'C:\Program Files\R\R-4.6.2\bin\Rscript.exe' '通用\代码\r_plots_v2\99_render_all.R'
 ```
 
 `21_trend_lib.py`、`22_trend.py`、`41_plot_ts.py`、`42_plot_trend_maps.py` 已按作者要求恢复原趋势实现；`20_preprocess.py` 与质控数据本轮未重跑。`24_cluster.py` 的斜率特征改用原 `trend_matrix.sen_slope×12`，`25/26` 直接用原 `sen_slope` 重算；因此最终数值与 2026-12-20 中途 HAC 试算版不同。
+
+**正式图件由 R 生成。** 上面的 R 脚本将 14 张图写入 `第二章/图件/_trim/` 和新的 SVG 底稿目录；依赖版本见 `通用/代码/r_plots_v2/requirements_R.txt`。`analysis/41…49_plot_*.py` 是旧 Python 绘图实现，仅保留作数据核对与预览回退，运行会覆盖正式 R 图，不应在定稿流程中执行。
 
 ## 最终关键数值（均以本目录 CSV 为准）
 

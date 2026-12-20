@@ -29,7 +29,7 @@ for (j in seq_along(INDS)) {
         midpoint = 0, limits = c(-lim, lim),
         breaks = c(-lim, 0, lim),
         labels = c(sprintf("%.2g", -lim), "0", sprintf("%.2g", lim)),
-        name = "局部系数",
+        name = paste0(ind, " 局部系数"),
         guide = guide_colourbar(
           barwidth = unit(4.0, "cm"), barheight = unit(0.32, "cm"),
           title.position = "top", title.hjust = 0.5,
@@ -41,9 +41,9 @@ for (j in seq_along(INDS)) {
                               nsig, 155 - nsig, rg[1], rg[2]))
   } else {
     p <- p +
-      labs(subtitle = "无显著局部系数（全部 |t| ≤ 1.96）") +
+      labs(subtitle = "无 FDR 显著局部系数（q ≥ 0.05）") +
       annotate("text", x = mean(MAP_X), y = mean(MAP_Y) - 0.10 * diff(MAP_Y),
-               label = "未检测到显著局部关系", family = FONT,
+               label = "未检测到 FDR 显著的局部关系", family = FONT,
                size = 4.4, colour = "#556273")
   }
 

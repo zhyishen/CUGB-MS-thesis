@@ -1,5 +1,5 @@
 # Run from the project root:  Rscript 通用/代码/r_plots_v2/99_render_all.R
-# All figures are written to 第二章/图件/_trim_R2/.
+# These are the official R-rendered figures written to 第二章/图件/_trim/.
 script_dir <- "通用/代码/r_plots_v2"
 for (f in c(
   "02_fig_sites.R",

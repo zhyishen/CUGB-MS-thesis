@@ -15,7 +15,7 @@ methods <- tibble::tribble(
   ~id, ~xmin, ~xmax, ~ymin, ~ymax, ~title, ~accent, ~fill, ~border,
   "A", 2.0, 32.0, 47.0, 65.0, "MGWR 空间异质性", "#2166AC", "#F4F8FC", "#D6E2EF",
   "B", 35.0, 65.0, 47.0, 65.0, "STAR(1) 时空联动", "#7A4C8A", "#FAF5FB", "#E3D4EA",
-  "C", 68.0, 98.0, 47.0, 65.0, "K-Means 演变模式", "#1B7F5A", "#F2FAF6", "#D0E7DB"
+  "C", 68.0, 98.0, 47.0, 65.0, "探索性波动分组", "#1B7F5A", "#F2FAF6", "#D0E7DB"
 )
 
 body_lines <- tibble::tribble(
@@ -29,11 +29,11 @@ body_lines <- tibble::tribble(
   "04", "AR(1) 预白化 MK 检验",
   "04", "Sen 斜率 · FFT 周期特征",
   "A", "Sen 斜率 ~ 多年均值",
-  "A", "回拟合 · AICc 带宽优选",
-  "B", "K=5 最近邻权重 · 自回归",
-  "B", "堆叠 OLS · 逐湖一步拟合",
-  "C", "趋势斜率 · 周期振幅",
-  "C", "变化速率 · 波动强度 · 轮廓系数"
+  "A", "官方 mgwr · AICc 带宽优选",
+  "B", "月份/湖泊固定效应 · K=5 邻域",
+  "B", "AR(1) 对比 · 湖泊聚类标准误",
+  "C", "Sen 斜率 · 月际差分 SD（8 维）",
+  "C", "k=2～8 轮廓系数 · Bootstrap 稳定性"
 )
 
 boxes <- bind_rows(top, methods)
@@ -81,7 +81,7 @@ p <- p +
   annotate("text", x = 50, y = 24.0, label = "综合认识",
            family = FONT, fontface = "bold", size = 5.2, colour = "white") +
   annotate("text", x = 50, y = 17.6,
-           label = "155 个湖泊水质演变的时空格局、模式分区与方法适用性",
+           label = "155 个湖泊水质时空格局、条件关联与方法适用性",
            family = FONT, size = 4.05, colour = "#EAF1F8") +
   # top row arrows
   annotate("segment", x = 24.25, xend = 26.25, y = 89.0, yend = 89.0,

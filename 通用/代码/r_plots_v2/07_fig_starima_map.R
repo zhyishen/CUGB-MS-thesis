@@ -6,9 +6,9 @@ coord <- read_revised("sample_sites.csv") |> select(Site, Longitude, Latitude)
 r2 <- r2 |> left_join(coord, by = "Site") |> pts_sf()
 
 bin_levels <- c("<0", "0.0–0.2", "0.2–0.4", "0.4–0.6", "0.6–0.8", "0.8–1.0")
-bin_cols <- c("<0" = "#B2182B", "0.0–0.2" = "#EF8A62",
-              "0.2–0.4" = "#FDDBC7", "0.4–0.6" = "#E8F1F5",
-              "0.6–0.8" = "#92C5DE", "0.8–1.0" = "#2166AC")
+bin_cols <- c("<0" = "#AEB6C1", "0.0–0.2" = "#B2182B",
+              "0.2–0.4" = "#EF8A62", "0.4–0.6" = "#E8F1F5",
+              "0.6–0.8" = "#92C5DE", "0.8–1.0" = "#1B7837")
 r2 <- r2 |>
   mutate(r2bin = cut(R2_one_step, breaks = c(-Inf, 0, 0.2, 0.4, 0.6, 0.8, 1.0001),
                      labels = bin_levels, right = FALSE))
@@ -31,7 +31,7 @@ for (j in seq_along(INDS)) {
       override.aes = list(shape = 21, size = 4.3, colour = "#455364", stroke = 0.26)
     )) +
     labs(title = ind_title(ind, letters4[j]),
-         subtitle = sprintf("中位 R² = %.2f · 负值 %d 湖", med, neg))
+         subtitle = sprintf("含固定效应组内 R² · 中位数 %.2f · R²<0 的湖泊 %d 个", med, neg))
   p <- finalize_map(p)
   p <- add_scalebar(p) |> add_inset()
   plots[[j]] <- p

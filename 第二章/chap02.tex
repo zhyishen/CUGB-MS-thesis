@@ -26,7 +26,7 @@
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=12cm]{第二章/图件/_trim/fig_flow.png}
+\includegraphics[width=15cm]{第二章/图件/_trim/fig_flow.png}
 \caption{全国湖泊水质演变趋势时空特征分析的技术流程}
 \label{fig:flow}
 \end{figure}
@@ -40,7 +40,7 @@
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=9.5cm]{第二章/图件/_trim/fig_sites.png}
+\includegraphics[width=12cm]{第二章/图件/_trim/fig_sites.png}
 \caption{全国 372 个湖泊监测站点的空间分布（灰色为未纳入分析的 217 个站点，蓝色为用于本章分析的 155 个长序列湖泊）}
 \label{fig:sites}
 \end{figure}
@@ -249,7 +249,9 @@ TN & 47 & 56 & 0.560 & $-1184.79$ & 66（28/38） & $-6.04\times10^{-3}\sim4.51\
 TP & 153 & 82 & 0.273 & $-2069.00$ & 85（85/0） & $-2.96\times10^{-4}\sim6.33\times10^{-6}$ \\
 \bottomrule
 \end{tabular}
-\end{table}局部斜率显著性经逐指标 FDR 校正后差异仍然明显（图~\ref{fig:mgwr_all}）：DO 的 FDR 显著湖泊最多（132 个，$85.2\%$），TN 为 66 个（$42.6\%$），TP 为 85 个（$54.8\%$），WT 为 0 个。这里与表~\ref{tab:mk} 的趋势显著性属不同层次的推断：MK 检验回答单个湖泊是否存在时间趋势，MGWR 局部检验回答“斜率与多年均值的共变关系在该处是否偏离零”，二者不能混用或相互替代。官方实现给出的默认校正阈值较保守，FDR 校正用于在逐指标多重比较下补充识别局部关联；但较高的 ENP（DO 的 27.79、TN 的 17.08、WT 的 14.54）提示全样本拟合使用了较多局部自由度，必须结合第~\ref{sec:result_cmp} 节的空间分块交叉验证解读，不能仅凭局部显著湖泊数量判断模型外推有效。
+\end{table}
+
+局部斜率显著性经逐指标 FDR 校正后差异仍然明显（图~\ref{fig:mgwr_all}）：DO 的 FDR 显著湖泊最多（132 个，$85.2\%$），TN 为 66 个（$42.6\%$），TP 为 85 个（$54.8\%$），WT 为 0 个。这里与表~\ref{tab:mk} 的趋势显著性属不同层次的推断：MK 检验回答单个湖泊是否存在时间趋势，MGWR 局部检验回答“斜率与多年均值的共变关系在该处是否偏离零”，二者不能混用或相互替代。官方实现给出的默认校正阈值较保守，FDR 校正用于在逐指标多重比较下补充识别局部关联；但较高的 ENP（DO 的 27.79、TN 的 17.08、WT 的 14.54）提示全样本拟合使用了较多局部自由度，必须结合第~\ref{sec:result_cmp} 节的空间分块交叉验证解读，不能仅凭局部显著湖泊数量判断模型外推有效。
 
 从系数方向与空间格局看，四项指标呈现不同的局部共变特征（图~\ref{fig:mgwr_all}）。WT 的局部斜率系数范围为 $-2.04\times10^{-2}\sim4.34\times10^{-3}$，但 FDR 校正后无一显著湖泊，不能据此判断多年均值与趋势斜率存在可辨识的局部关系。DO 的 132 个显著湖泊中正系数 57 个，集中于云南（18 个）、湖北（13 个）、湖南（10 个）、河南（4 个）等；负系数 75 个，集中于江苏（28 个）、安徽（16 个）、江西（14 个）、山东（10 个）等。TN 的 66 个显著湖泊中正系数 38 个，以云南（18 个）、山东（10 个）、江苏（3 个）等较多；负系数 28 个，主要在江苏（18 个）、浙江（9 个）和安徽（1 个）。TP 的 85 个 FDR 显著湖泊全部为负系数，主要分布在江苏（28 个）、云南（18 个）、安徽（11 个）、山东（10 个）、浙江（8 个）等，表明在本样本中多年平均 TP 较高的湖泊其 Sen 斜率更偏负值，呈“较高基数—更快下降”的描述性共变；这一关系可能包含均值回归成分，不能解释为高基数导致下降或政策效应。
 
@@ -285,7 +287,7 @@ TP & 0.4960 & 0.1166 & 0.307 & 0.171 & 30 \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=15cm]{第二章/图件/_trim/step4_starima/fig_starima_4in1.png}
-\caption{含月份与湖泊固定效应的 STAR(1) 逐湖组内一步拟合优度 $R^2$ 空间分布（（a）WT、（b）DO、（c）TN、（d）TP；左侧为空间分布，圆点颜色为逐湖 $R^2$ 的分档，红色为低、绿色为高，灰色为 $R^2<0$ 的无技能湖泊，右侧为直方图；各子图标题标注中位数与失效湖泊数）}
+\caption{含月份与湖泊固定效应的 STAR(1) 逐湖组内一步拟合优度 $R^2$ 空间分布（（a）WT、（b）DO、（c）TN、（d）TP；圆点按逐湖 $R^2$ 分档着色，红色为低、青绿色为高，灰色为 $R^2<0$ 的无技能湖泊；各子图标注中位数与 $R^2<0$ 的湖泊数）}
 \label{fig:starima_all}
 \end{figure}
 
@@ -327,7 +329,7 @@ TP 月际差分标准差（归一化） & 0.0301 & 0.0644 \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=15cm]{第二章/图件/_trim/step5_cluster/fig_cluster_mapbox.png}
-\caption{探索性二分组（$k=2$，轮廓系数 0.191）的空间分布与月际波动对比（左：低波动组 71 湖、高波动组 84 湖；右：四项指标归一化序列的月际差分标准差箱线图，已剔除离群点显示；该分组仅作探索性描述，不构成稳定湖泊类型）}
+\caption{探索性二分组（$k=2$，轮廓系数 0.191）的空间分布与月际波动对比（左：低波动组 71 湖、高波动组 84 湖；右：四项指标归一化序列的月际差分标准差，以湖泊散点、小提琴图和箱线图展示，箱线图不重复显示离群点；该分组仅作探索性描述，不构成稳定湖泊类型）}
 \label{fig:cluster_map}
 \end{figure}
 
@@ -335,14 +337,14 @@ TP 月际差分标准差（归一化） & 0.0301 & 0.0644 \\
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=11cm]{第二章/图件/_trim/step5_cluster/fig_cluster_series.png}
+\includegraphics[width=12.5cm]{第二章/图件/_trim/step5_cluster/fig_cluster_series.png}
 \caption{探索性低/高波动组的逐月水质序列（细线为组内各湖归一化序列，黑色粗线为组内均值；按指标分行，左列为低波动组、右列为高波动组）}
 \label{fig:cluster_series}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=11cm]{第二章/图件/_trim/step5_cluster/fig_cluster_seasonal.png}
+\includegraphics[width=15cm]{第二章/图件/_trim/step5_cluster/fig_cluster_seasonal.png}
 \caption{探索性低/高波动组的季节气候态（组内均值 $\pm$ 组内标准差；按指标分行，左列为低波动组、右列为高波动组，数值为归一化口径）}
 \label{fig:cluster_seasonal}
 \end{figure}

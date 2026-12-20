@@ -18,11 +18,11 @@ suppressPackageStartupMessages({
 suppressMessages(sf::sf_use_s2(FALSE))
 
 ROOT <- normalizePath(".")
-FIG_DIR <- file.path(ROOT, "第二章", "图件", "_trim_R2")
+FIG_DIR <- file.path(ROOT, "第二章", "图件", "_trim")
 if (!dir.exists(FIG_DIR)) dir.create(FIG_DIR, recursive = TRUE)
 # Editable vector source keeps a separate working copy of every figure.
 SVG_DRAFT_DIR <- file.path(ROOT, "第二章", "交付文档",
-                           "第二章R图_可编辑底稿_20261216", "svg")
+                           "第二章R图_可编辑底稿_20261220", "svg")
 R_IN <- file.path(ROOT, "通用", "数据", "r_inputs")
 
 FONT <- "Microsoft YaHei"
@@ -37,8 +37,8 @@ IND_EN <- c(WT = "Water temperature", DO = "Dissolved oxygen",
             TN = "Total nitrogen", TP = "Total phosphorus")
 IND_UNIT <- c(WT = "°C", DO = "mg/L", TN = "mg/L", TP = "mg/L")
 INDS <- c("WT", "DO", "TN", "TP")
-CL_COL <- c("平稳型" = "#2A9D8F", "高波动型" = "#E76F51")
-CL_NAME <- c("1" = "平稳型", "0" = "高波动型")
+CL_COL <- c("低波动组" = "#2A9D8F", "高波动组" = "#E76F51")
+CL_NAME <- c("0" = "低波动组", "1" = "高波动组")
 TREND_COL <- c(increasing = "#D55E00", decreasing = "#0072B2", none = "#BFC8D4")
 
 theme_set(
