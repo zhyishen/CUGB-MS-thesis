@@ -291,7 +291,7 @@ def run_deep(mats, dates, sites, model_name, force=False):
 
 
 def metrics_from_predictions(models, rates_mats, dates):
-    """Long metrics table + horizon table; writes to 第二模块前期预研/数据/."""
+    """Long metrics table + horizon table; writes to 第三章前期预研/数据/."""
     rows = []
     for rt in ["monthly", "annual"]:
         for model in models:

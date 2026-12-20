@@ -4,8 +4,13 @@ import re
 import json
 import sys
 from pathlib import Path
-import fitz
 import docx
+
+try:
+    import fitz
+except ImportError:  # current DSH runtime has pypdf but not PyMuPDF
+    fitz = None
+    from pypdf import PdfReader
 
 
 def norm(s):
@@ -27,13 +32,19 @@ def printed_number(lines):
 
 def main(pdf_path, docx_path, out_json):
     d = docx.Document(docx_path)
-    pdf = fitz.open(pdf_path)
+    if fitz is not None:
+        pdf = fitz.open(pdf_path)
+        page_texts = [pg.get_text() for pg in pdf]
+    else:
+        reader = PdfReader(pdf_path)
+        page_texts = [pg.extract_text() or "" for pg in reader.pages]
+        pdf = page_texts
     pages = []
-    for i, page in enumerate(pdf):
-        lines = page_lines(page)
+    for i, page_text in enumerate(page_texts):
+        lines = [x.strip() for x in page_text.splitlines() if x.strip()]
         pn, kind = printed_number(lines)
         pages.append({"idx": i + 1, "lines": lines, "printed": pn, "kind": kind,
-                      "norm": norm(page.get_text())})
+                      "norm": norm(page_text)})
     # TOC entries
     toc = []
     for p in d.paragraphs:

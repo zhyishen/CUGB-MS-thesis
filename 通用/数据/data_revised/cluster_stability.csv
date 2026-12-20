@@ -1,0 +1,11 @@
+﻿diagnostic,value
+best_k_by_silhouette,7
+best_silhouette,0.23072512760225064
+silhouette_k2,0.19063540889017433
+mean_abs_cohen_d_slope,0.17672758021190965
+mean_abs_cohen_d_diff_std,1.227413700118777
+seed_ari_min,1.0
+bootstrap_ari_p05,0.10448458204886997
+bootstrap_ari_median,0.8864557444847301
+bootstrap_ari_p95,1.0
+bootstrap_ari_share_ge_0.75,0.8

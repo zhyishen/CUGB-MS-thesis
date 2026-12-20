@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Revised technical-flow diagram for Fig. 2.1 (155-lake, new QC, STAR(1))."""
+"""Technical-flow diagram for final Chapter 2 (AR(1)-MK, official MGWR, STAR(1)+FE)."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -62,26 +62,26 @@ box(18, 65.0, 82, 80.5, "数据预处理",
     num=2, title_size=11.2, line_size=8.2)
 
 box(18, 44.5, 82, 60.0, "非参数趋势检验与强度量化",
-    ["AR(1) 预白化 → Mann-Kendall 检验（P < 0.05）",
+    ["AR(1) 预白化 → Mann–Kendall 检验（P < 0.05）",
      "Sen 斜率 → 155 湖 × 4 指标趋势量化矩阵"],
     num=3, title_size=11.2, line_size=8.2)
 
 box(2.0, 22.0, 49.0, 38.0, "MGWR 空间异质性分析",
     ["Sen 斜率为因变量 · 多年均值为协变量",
-     "回拟合 + AICc 带宽优选 → 局部系数"],
+     "官方 mgwr 2.2.1 · AICc → 局部系数（描述性）"],
     num=4, title_size=10.4, line_size=7.7)
 
 box(51.0, 22.0, 98.0, 38.0, "STAR(1) 时空联动分析",
-    ["K = 5 最近邻空间权重 · 时间自回归",
-     "堆叠 OLS → 时空联动与逐湖一步拟合"],
+    ["K = 5 最近邻空间权重 · 月份与湖泊固定效应",
+     "堆叠 OLS · 湖泊聚类标准误 → 一步拟合"],
     num=5, title_size=10.4, line_size=7.7)
 
-box(18, 5.5, 82, 18.5, "K-Means 演变模式聚类",
-    ["趋势斜率 + 周期振幅 + 变化速率 + 波动强度",
-     "k-means++ · 轮廓系数 → 平稳型 / 高波动型"],
+box(18, 5.5, 82, 18.5, "K-Means 探索性波动分组",
+    ["Sen 趋势斜率 + 月际差分标准差（每指标 2 项）",
+     "轮廓系数偏弱 → 低波动组 / 高波动组（仅探索）"],
     num=6, title_size=11.2, line_size=8.2)
 
-box(22, -5.5, 78, -0.8, "155 个长序列湖泊水质演变时空格局与模式分区", [],
+box(22, -5.5, 78, -0.8, "155 个长序列湖泊水质演变时空格局与探索性波动分组", [],
     num=None, title_size=9.0, fill="#E9EEF5", lw=0.8)
 
 # arrows

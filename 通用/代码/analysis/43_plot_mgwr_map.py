@@ -41,13 +41,13 @@ for j, (ax, ind) in enumerate(zip(axes.ravel(), INDS)):
         # add min/max text near colorbar
         ax.text(0.035, 0.145, f"range: {v[sig].min():.2e} to {v[sig].max():.2e}", transform=ax.transAxes, fontsize=7, color="#333333")
     else:
-        ax.text(0.035, 0.12, "no locally significant coefficient (all |t| ≤ 1.96)", transform=ax.transAxes, fontsize=8.5, color="#333333")
-    handles = [Line2D([0], [0], marker="o", color="none", markerfacecolor="#bdbdbd", markeredgecolor="none", markersize=4.5, label=f"not significant (|t|≤1.96, n={155-nsig})")]
+        ax.text(0.035, 0.12, "no local coefficient survives FDR q<0.05", transform=ax.transAxes, fontsize=8.5, color="#333333")
+    handles = [Line2D([0], [0], marker="o", color="none", markerfacecolor="#bdbdbd", markeredgecolor="none", markersize=4.5, label=f"not significant (FDR q≥0.05, n={155-nsig})")]
     if nsig > 0:
-        handles.insert(0, Line2D([0], [0], marker="o", color="none", markerfacecolor="#6baed6", markeredgecolor="#333333", markeredgewidth=0.5, markersize=5.5, label=f"significant (|t|>1.96, n={nsig})"))
+        handles.insert(0, Line2D([0], [0], marker="o", color="none", markerfacecolor="#6baed6", markeredgecolor="#333333", markeredgewidth=0.5, markersize=5.5, label=f"FDR significant (q<0.05, n={nsig})"))
     ax.legend(handles=handles, loc="lower left", fontsize=7.6, framealpha=0.9, bbox_to_anchor=(0.005, 0.005), borderpad=0.5)
     ax.text(0.0, 1.085, f"({'abcd'[j]}) {CN[ind][0]}（{ind}）", transform=ax.transAxes, fontsize=15, fontweight="bold")
-    ax.text(0.0, 1.025, f"MGWR baseline-mean coefficient — {CN[ind][1]} (sig. n={nsig}; gray n={155-nsig})", transform=ax.transAxes, fontsize=10.2, fontweight="bold")
+    ax.text(0.0, 1.025, f"MGWR baseline-mean coefficient — {CN[ind][1]} (FDR sig. n={nsig}; gray n={155-nsig})", transform=ax.transAxes, fontsize=10.2, fontweight="bold")
 fig.subplots_adjust(left=0.03, right=0.985, top=0.93, bottom=0.015, hspace=0.19, wspace=0.06)
 fig.savefig(os.path.join(OUT, "fig_mgwr_4in1.png"), dpi=220)
 plt.close(fig)

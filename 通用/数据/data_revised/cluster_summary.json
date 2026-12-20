@@ -1,0 +1,31 @@
+{
+  "n_lakes": 155,
+  "feature_count": 8,
+  "feature_names": [
+    "WT_sen_year",
+    "DO_sen_year",
+    "TN_sen_year",
+    "TP_sen_year",
+    "WT_diff_std",
+    "DO_diff_std",
+    "TN_diff_std",
+    "TP_diff_std"
+  ],
+  "best_k_by_silhouette": 7,
+  "best_silhouette": 0.23072512760225064,
+  "exploratory_k": 2,
+  "silhouette_k2": 0.19063540889017433,
+  "cluster_counts": {
+    "低波动组": 71,
+    "高波动组": 84
+  },
+  "mean_abs_cohen_d_slope": 0.17672758021190965,
+  "mean_abs_cohen_d_diff_std": 1.227413700118777,
+  "seed_ari_min": 1.0,
+  "bootstrap_n": 100,
+  "bootstrap_ari_p05": 0.10448458204886997,
+  "bootstrap_ari_median": 0.8864557444847301,
+  "bootstrap_ari_p95": 1.0,
+  "bootstrap_ari_share_ge_0.75": 0.8,
+  "note": "exploratory only; weak and unstable cluster structure; not a formal lake typology"
+}

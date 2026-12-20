@@ -8,7 +8,7 @@ CITE_ORDER = [
     "sen1968slope", "hounslow2018wq", "yue2002prewhitening", "brunsdon1996gwr",
     "fotheringham2002gwr", "fotheringham2017mgwr", "pfeifer1980starima",
     "macqueen1967kmeans", "rousseeuw1987silhouette",
-    "rousseeuw1993alternatives", "cooley1965fft",
+    "rousseeuw1993alternatives", "cooley1965fft", "oshan2019mgwr",
 ]
 CITE_NUM = {k: i + 1 for i, k in enumerate(CITE_ORDER)}
 

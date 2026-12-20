@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from chapter_parser import parse_chapter
 from tex_inline import segments, plain
 
-ARCHIVE_DOCX = Path("第二章/历史版本/archive/before_rerun_20261214/第二章.docx")
+ARCHIVE_DOCX = Path(os.environ.get("CH2_TEMPLATE", "第二章/历史版本/archive/before_rerun_20261214/第二章.docx"))
 TEX = Path(os.environ.get("CH2_TEX", "第二章/chap02.tex"))
 OUT = Path(os.environ.get("CH2_OUT", "analysis_output/ch2_regenerated.docx"))
 
@@ -212,9 +212,13 @@ def main():
         if tag(ch) == "sdt" and "TOC" in "".join((t.text or "") for t in ch.iter(qn("w:instrText"))):
             toc_sdt = ch
             break
-    if toc_sdt is None:
-        raise RuntimeError("TOC sdt not found")
-    toc_paras = [x for x in toc_sdt.iter() if tag(x) == "p"]
+    if toc_sdt is not None:
+        toc_paras = [x for x in toc_sdt.iter() if tag(x) == "p"]
+    else:
+        # Later previews already contain a static TOC instead of an SDT.
+        toc_paras = [x for x in children if tag(x) == "p" and (get_style_id(x) or "").upper().startswith("TOC")]
+        if not toc_paras or "目" not in p_text(toc_paras[0]):
+            raise RuntimeError("neither TOC sdt nor static TOC paragraphs found")
     toc_new = staticize_toc(body, toc_paras, blocks)
 
     # figure list paragraphs and table list paragraphs are the a0 paragraphs before chapter 1
@@ -336,21 +340,8 @@ def main():
             prev_type = "para"
         elif t == "eq":
             p = deepcopy(eq_tpls[eq_i])
-            if b.get("label") == "eq:starima":
-                # add "c +" after the equals sign in the archived OMML equation
-                omath = p.find(".//{" + M + "}oMath")
-                kids = list(omath)
-                # children: y_t, '=', Phi_1, ...; locate the equals run
-                eq_idx = next(i for i, c in enumerate(kids) if "".join(x.text or "" for x in c.iter("{" + M + "}t")).strip() == "=")
-                base = kids[eq_idx]
-                c_run = deepcopy(base)
-                t_nodes = [x for x in c_run.iter("{" + M + "}t")]
-                t_nodes[0].text = "c"
-                plus_run = deepcopy(base)
-                t_nodes = [x for x in plus_run.iter("{" + M + "}t")]
-                t_nodes[0].text = "+"
-                omath.insert(eq_idx + 1, c_run)
-                omath.insert(eq_idx + 2, plus_run)
+            # Equation templates come from CH2_TEMPLATE.  Its STAR(1) equation was
+            # patched to the fixed-effects specification used by the final text.
             new_chapter.append(p)
             eq_i += 1
             prev_type = "eq"
@@ -394,6 +385,36 @@ def main():
             clear_runs(c2)
             add_text_run(c2, "表 " + b["number"] + " " + plain(b.get("caption") or "", label_map))
             tb = deepcopy(tbl_tpl)
+            # Resize the archived table to this revision's column count by
+            # dropping trailing template columns (e.g. old Table 2.5 had six
+            # columns, the revised eight-feature table has three).
+            expected_cols = len(b["rows"][0])
+            grid = tb.find(qn("w:tblGrid"))
+            gcols = grid.findall(qn("w:gridCol")) if grid is not None else []
+            current_cols = len(gcols) if gcols else len(tb.findall(qn("w:tr"))[0].findall(qn("w:tc")))
+            if expected_cols > current_cols:
+                raise RuntimeError(f"table {b['number']} needs more columns than template")
+            if expected_cols < current_cols:
+                removed_w = 0
+                for gcol in gcols[expected_cols:]:
+                    removed_w += int(gcol.get(qn("w:w")))
+                    grid.remove(gcol)
+                if gcols and removed_w:
+                    # Re-spread removed width over the retained columns so the
+                    # table continues to use the original text width.
+                    share = removed_w // expected_cols
+                    for gcol in gcols[:expected_cols]:
+                        gcol.set(qn("w:w"), str(int(gcol.get(qn("w:w"))) + share))
+                for tr in tb.findall(qn("w:tr")):
+                    tcs = tr.findall(qn("w:tc"))
+                    for tc in tcs[expected_cols:]:
+                        tr.remove(tc)
+                    tcw_share = removed_w // expected_cols
+                    for tc in tcs[:expected_cols]:
+                        tcpr = tc.find(qn("w:tcPr"))
+                        tcw = tcpr.find(qn("w:tcW")) if tcpr is not None else None
+                        if tcw is not None:
+                            tcw.set(qn("w:w"), str(int(tcw.get(qn("w:w"))) + tcw_share))
             # The archived Table 2.4 carries a trailing empty 7th column that
             # the revised 6-column table does not have.  Drop it (and its grid
             # column) so the new content fills exactly six columns.
@@ -422,6 +443,31 @@ def main():
                             tcw = tcpr.find(qn("w:tcW")) if tcpr is not None else None
                             if tcw is not None:
                                 tcw.set(qn("w:w"), str(int(tcw.get(qn("w:w"))) + removed_w))
+            # Final-layout column widths (twips; total 8505 = original text width)
+            # for tables whose revised headings/values need a different balance.
+            custom_widths = {
+                "2.3": [550, 950, 950, 750, 1000, 1600, 2705],
+                "2.6": [650, 850, 820, 1050, 1100, 800, 1785, 1450],
+                "2.7": [500, 1050, 900, 780, 780, 2250, 1120, 1125],
+            }
+            if b["number"] in custom_widths:
+                widths = custom_widths[b["number"]]
+                grid = tb.find(qn("w:tblGrid"))
+                gcols = grid.findall(qn("w:gridCol"))
+                if len(gcols) != len(widths):
+                    raise RuntimeError(f"width map mismatch for table {b['number']}")
+                for gcol, width in zip(gcols, widths):
+                    gcol.set(qn("w:w"), str(width))
+                for tr in tb.findall(qn("w:tr")):
+                    tcs = tr.findall(qn("w:tc"))
+                    if len(tcs) != len(widths):
+                        raise RuntimeError(f"cell width map mismatch for table {b['number']}")
+                    for tc, width in zip(tcs, widths):
+                        tcpr = tc.find(qn("w:tcPr"))
+                        if tcpr is not None:
+                            tcw = tcpr.find(qn("w:tcW"))
+                            if tcw is not None:
+                                tcw.set(qn("w:w"), str(width))
             trs = tb.findall(qn("w:tr"))
             need_rows = len(b["rows"])
             if len(trs) < need_rows:
@@ -477,17 +523,19 @@ def main():
     # ---- bibliography ----
     bibps = [p for p in doc.paragraphs if p.style is not None and p.style.name == "Bibliography"]
     # doc.paragraphs excludes TOC sdt content; references are normal body paragraphs.
-    if len(bibps) != 16:
-        # after staticize? do this before staticizing TOC is fine; check count
-        raise RuntimeError("bibliography paragraphs: " + str(len(bibps)))
-    ref14 = "Rousseeuw P. J., Croux C. Alternatives to the Median Absolute Deviation. Journal of the American Statistical Association, 1993, 88, 1273–1283."
-    old16 = bibps[15].text
-    # old16 is [16] Cooley; bibps[14] is old [15] Liu and must be dropped
-    ref15 = re.sub(r"^\[16\]", "[15]", old16)
-    rpr = make_rpr_from_template(bibps[13]._p)
-    set_paragraph_text(bibps[13]._p, "[14] " + ref14, rpr)
-    set_paragraph_text(bibps[14]._p, ref15, rpr)
-    body.remove(bibps[15]._p)
+    if len(bibps) not in (15, 16):
+        raise RuntimeError("unexpected bibliography paragraph count: " + str(len(bibps)))
+    ref16 = ("Oshan T. M., Li Z., Kang W., Wolf L. J., Fotheringham A. S. "
+             "mgwr: A Python Implementation of Multiscale Geographically Weighted Regression "
+             "for Investigating Process Spatial Heterogeneity and Scale. "
+             "ISPRS International Journal of Geo-Information, 2019, 8, 269.")
+    rpr = make_rpr_from_template(bibps[-1]._p)
+    if len(bibps) == 15:
+        p16 = deepcopy(bibps[-1]._p)
+        set_paragraph_text(p16, "[16] " + ref16, rpr)
+        bibps[-1]._p.addnext(p16)
+    else:
+        set_paragraph_text(bibps[-1]._p, "[16] " + ref16, rpr)
 
     # ---- figure list and table list ----
     figs = [b for b in blocks if b["type"] == "figure"]
@@ -515,10 +563,16 @@ def main():
         r = OxmlElement("w:r"); r.append(deepcopy(rpr)); r.append(OxmlElement("w:tab")); p.append(r)
         add_text_run(p, oldp, rpr)
 
-    # ---- staticize TOC (replace sdt) ----
-    parent = toc_sdt.getparent()
-    ti = list(parent).index(toc_sdt)
-    parent.remove(toc_sdt)
+    # ---- staticize TOC (replace sdt or old static entries) ----
+    if toc_sdt is not None:
+        parent = toc_sdt.getparent()
+        ti = list(parent).index(toc_sdt)
+        parent.remove(toc_sdt)
+    else:
+        parent = toc_paras[0].getparent()
+        ti = list(parent).index(toc_paras[0])
+        for p in toc_paras:
+            parent.remove(p)
     for off, p in enumerate(toc_new):
         parent.insert(ti + off, p)
 

@@ -1,0 +1,9 @@
+# Chapter 2 revision environment (2026-12-20); Python 3.10
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.15.2
+statsmodels==0.14.6
+scikit-learn==1.7.2
+mgwr==2.2.1
+matplotlib==3.10.9
+pyproj==3.7.1

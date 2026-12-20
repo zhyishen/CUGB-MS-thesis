@@ -42,7 +42,7 @@ for j, ind in enumerate(INDS):
             ax.scatter(x[m], y[m], s=23, c=colors[k], edgecolors="#444444", linewidths=0.35, zorder=5)
     med = float(np.median(v)); neg = int((v < 0).sum())
     ax.text(0.0, 1.087, f"({'abcd'[j]}) {CN[ind][0]}（{ind}）", transform=ax.transAxes, fontsize=15, fontweight="bold")
-    ax.text(0.0, 1.028, f"STAR(1) one-step fit: {CN[ind][1]}\n(per-lake R², median={med:.2f}; gray = R²<0, n={neg})", transform=ax.transAxes, fontsize=9.5, fontweight="bold", va="bottom")
+    ax.text(0.0, 1.028, f"STAR(1) with month+lake FE: {CN[ind][1]}\n(per-lake one-step R², median={med:.2f}; gray = R²<0, n={neg})", transform=ax.transAxes, fontsize=9.5, fontweight="bold", va="bottom")
     counts = [int((idx == k).sum()) for k in range(len(labels))]
     ypos = np.arange(len(labels))
     hax.barh(ypos, counts, color=colors, edgecolor="#555555", linewidth=0.4, height=0.78)

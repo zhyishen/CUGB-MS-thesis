@@ -1,63 +1,56 @@
-# data_revised：第二章修订版分析输出
+# data_revised：第二章 2026-12-20 定稿版分析输出
 
-本目录由 `通用/代码/analysis/20_preprocess.py` 起的一组脚本从原始 `Lakedata.csv`
-重新计算得到，不是对原 `data/` 的后处理。原 `data/` 保留为修订前版本，便于对照。
+本目录由 `通用/代码/analysis/` 中的脚本重新计算。**2026-12-20 最终定稿口径：应作者要求，趋势检验恢复原 AR(1) 预白化 Mann-Kendall＋Sen；MGWR/GWR、STAR(1)、聚类的修订保留。** 更早的旧基线（2026-12-14 版、随机留出）保存在 `analysis_output/revision_20261220/baseline/data_revised/`（本地备份，不入库）和 Git 历史提交 `21b06f5`。本轮中途曾试算的 HAC/FDR 趋势结果没有进入定稿，也不得与当前 `trend_matrix.csv` 混用。
 
-## 数据与样本
+运行环境：`C:\ProgramData\anaconda3\envs\benchmark\python.exe`（Python 3.10，numpy 1.26.4、pandas 2.3.3、scipy 1.15.2、statsmodels 0.14.6、scikit-learn 1.7.2、mgwr 2.2.1、matplotlib 3.10.9、pyproj 3.7.1）。在仓库根目录运行。
 
-- 原始数据：`C:\Users\Administrator\Nutstore\1\我的坚果云\科研相关\湖泊论文\chinalake\Lakedata.csv`
-  （GB18030 编码，26,490 条记录、372 个站点、2016-01—2023-12）。
+## 数据与样本（未变）
+
+- 原始数据：`Lakedata.csv`（GB18030，26,490 条记录、372 个站点、2016-01—2023-12）；原始文件路径由 `20_preprocess.py` 顶部的 `RAW` 常量指定，换机复算前需改成本机路径。
 - 去重：按（Site, Year, Month）取四项指标算术平均，得 25,882 条（净减少 608 条）。
-- 分析样本：2016-01 与 2023-12 四项指标均有实测，且四项指标各自缺失均不超过 12 个月
-  的 155 个长序列湖泊（覆盖率≥87.5%；最长连续缺失≤5 个月）。
-- 不进行任何端点外推或跨站空间插补；所有缺失与异常置缺均在序列内部线性插值。
-- 异常识别：对每站—指标先以 Sen 斜率去趋势，再按日历月取中位数；残差超过
-  max(4×MAD, 指标绝对阈值) 判为统计异常，超出物理范围判为物理异常。
-  绝对阈值：WT 1.5℃、DO 1.0 mg/L、TN 0.2 mg/L、TP 0.02 mg/L。
+- 分析样本：2016-01 与 2023-12 四项指标均有实测，且四项指标各自缺失均不超过 12 个月，最终 155 个长序列湖泊。
+- 不进行端点外推或跨站空间插补；原始缺失与判为离群而置缺的观测均在序列内部线性插值。异常判据为去趋势后的日历月残差超过 max(4×MAD, 绝对阈值) 或超出物理范围。
+- 原始缺失 928（1.56%），异常标记 1,063（1.81%），填补 1,991，残余缺失 0。
 
-## 主要输出
+## 类别、文件与最终口径
 
 | 文件 | 内容 |
 |---|---|
-| `standardized_long_dataset.csv` | 155 湖 × 96 月长面板（原始量纲与 Min-Max 归一化） |
-| `sample_sites.csv` | 155 个样本站点的坐标与元数据 |
-| `qc_report_by_series.csv` | 每站—指标原始缺失、异常标记、插值数量 |
-| `outliers_log.csv` | 1,063 个被标记观测的明细 |
-| `preprocess_summary.json` | 预处理汇总数字 |
-| `fft_features.csv` | FFT 主导周期与年周期振幅 |
-| `trend_matrix.csv` | AR(1) 预白化 MK 检验 + Sen 斜率（155×4） |
-| `spatial_W_knn5.csv` | 155 湖 K=5 最近邻反距离行归一化权重矩阵 |
-| `starima_coefficients.csv` | STAR(1) 系数、标准误、t 值、p 值 |
-| `starima_r2_by_lake.csv`、`starima_fitted.csv` | 逐湖一步拟合 R² 与拟合序列 |
-| `mgwr_tvalues.csv`、`mgwr_summary.csv` | MGWR 局部系数、t 值、带宽与拟合指标 |
-| `model_compare_spatial.csv` | OLS/GWR/MGWR 同标尺对比（80/20 湖泊留出，seed=42） |
-| `model_compare_temporal.csv` | AR(1)/STAR(1) 同标尺对比（2023 年留出） |
-| `cluster_features.csv`、`cluster_results.csv`、`cluster_k_selection.csv` | K-Means 特征、结果与轮廓系数 |
+| `standardized_long_dataset.csv`、`sample_sites.csv`、`minmax_scalers.csv` | 155 湖 × 96 月面板、原始量纲与 Min-Max 归一化、样本与缩放参数 |
+| `qc_report_by_series.csv`、`outliers_log.csv`、`preprocess_summary.json`、`fft_features.csv` | 质控、FFT 特征（样本口径未变） |
+| `trend_matrix.csv` | **恢复为原 AR(1) 预白化 MK＋Sen 口径**：620 个检验的 `MK_Z/MK_P/significant/trend` 与 `sen_slope`（原始量纲/月）；未做多重比较校正。WT 0、DO 8、TN 26、TP 52 个显著（原始 P<0.05） |
+| `spatial_W_knn5.csv` | 155 湖 K=5 最近邻反距离行归一化权重 |
+| `starima_coefficients.csv`、`starima_r2_by_lake.csv`、`starima_fitted.csv`、`model_compare_temporal.csv` | 本轮新 STAR(1)/AR(1) 口径保留：二者均含日历月与湖泊固定效应，系数标准误按湖泊聚类；R² 为组内口径；2023 一步留出重估全部系数（含固定效应） |
+| `gwr_summary.csv`、`mgwr_summary.csv`、`mgwr_tvalues.csv` | 官方 `mgwr` 2.2.1 的 GWR/MGWR，使用原始量纲 Sen 斜率/月（未季节调整）作因变量；Albers 等面积投影（km），自适应双平方核，AICc；局部斜率作逐指标 BH-FDR |
+| `model_compare_spatial.csv` | OLS/GWR/MGWR 全样本 R²、调整 R²、AICc、ENP、RMSE；`test_R2`/`test_RMSE` 为 K-Means 空间分块交叉验证（8 块 × 3 套种子 42/43/44）的均值及标准差。MGWR 测试预测由训练折拟合系数曲面近似得到 |
+| `cluster_features.csv`、`cluster_results.csv`、`cluster_feature_means.csv`、`cluster_k_selection.csv`、`cluster_summary.json`、`cluster_stability.csv`、`cluster_seed_stability.csv` | 8 维去冗余探索性聚类：四项原 Sen 斜率/年＋四项归一化序列月际差分标准差；k=2..8 轮廓系数、探索性 k=2 低/高波动分组、100 次湖泊 Bootstrap 与 6 个种子 ARI |
 
-## 复现
+## 复现命令
 
-使用带 numpy/pandas/matplotlib 的 Python（本机为
-`D:\ai\JingshenAgent\resources\jingshen-runtime\python\python.exe`），在仓库根目录依次运行：
-
+```powershell
+$py = 'C:\ProgramData\anaconda3\envs\benchmark\python.exe'
+& $py '通用\代码\analysis\22_trend.py'
+& $py '通用\代码\analysis\23_starima.py'
+& $py '通用\代码\analysis\25_mgwr_gwr.py'
+& $py '通用\代码\analysis\26_spatial_validation.py'
+& $py '通用\代码\analysis\24_cluster.py'
+& $py '通用\代码\analysis\41_plot_ts.py'
+& $py '通用\代码\analysis\42_plot_trend_maps.py'
+& $py '通用\代码\analysis\43_plot_mgwr_map.py'
+& $py '通用\代码\analysis\44_plot_starima_map.py'
+& $py '通用\代码\analysis\45_plot_starima_example.py'
+& $py '通用\代码\analysis\46_plot_cluster.py'
+& $py '通用\代码\analysis\47_plot_model_cmp.py'
+& $py '通用\代码\analysis\49_plot_flow.py'
 ```
-python 通用/代码/analysis/20_preprocess.py
-python 通用/代码/analysis/22_trend.py
-python 通用/代码/analysis/23_starima.py
-python 通用/代码/analysis/25_mgwr_gwr.py
-python 通用/代码/analysis/24_cluster.py
-```
 
-作图脚本为 `通用/代码/analysis/40_plot_*.py` 至 `48_plot_sites.py`，输出到
-`第二章/图件/_trim/` 中被 `第二章/chap02.tex` 引用的 14 张图。其中 `fig_flow.png`
-也已按 155 湖样本与新的质控/建模流程重绘（`49_plot_flow.py`），14 张图均为当前版本。
+`21_trend_lib.py`、`22_trend.py`、`41_plot_ts.py`、`42_plot_trend_maps.py` 已按作者要求恢复原趋势实现；`20_preprocess.py` 与质控数据本轮未重跑。`24_cluster.py` 的斜率特征改用原 `trend_matrix.sen_slope×12`，`25/26` 直接用原 `sen_slope` 重算；因此最终数值与 2026-12-20 中途 HAC 试算版不同。
 
-## 注意事项
+## 最终关键数值（均以本目录 CSV 为准）
 
-- GWR/MGWR 由 `通用/代码/analysis/11_gwr_test.py` 与 `25_mgwr_gwr.py` 用 numpy 实现，
-  自适应双平方核、AICc 网格选带宽；GWR 公式与存档结果逐值对齐验证过，
-  MGWR 在存档带宽下的 R² 与局部系数与存档一致（四指标 R² 误差<0.001），
-  AICc 相差约 5 以内；但不等同于 mgwr 官方包的输出，局部 t 检验为局部加权最小二乘近似。
-- 注意：原 `data/mgwr_tvalues.csv` 的 `t_baseline_mean` 与系数列错位（该列实际对应
-  `local_intercept`），旧稿的 MGWR 显著湖泊数是按截距 t 得到的；本目录的
-  `mgwr_tvalues.csv` 已按多年均值斜率的 t 正确保存。
-- 155 湖样本以长江流域为主（101 个），不可外推到全部 372 个站点。
+- **趋势（原口径）**：WT 0/155；DO 8（5.2%，全部上升）；TN 26（16.8%，11 升/15 降）；TP 52（33.5%，48 降/4 升）。全 620 次检验原始 P<0.05 共 86 个，未进行多重比较校正。
+- **STAR(1) 固定效应**：Φ₁ WT 0.3602、DO 0.4522、TN 0.5734、TP 0.4960；Θ₁ 0.1668、0.1526、0.1582、0.1166，均 P<0.001；组内 R² 0.898/0.559/0.460/0.307。AR(1) 的组内 R² 0.897/0.554/0.451/0.301。2023 测试 R² STAR 0.936/0.632/0.789/0.705，AR(1) 0.936/0.640/0.794/0.699。
+- **官方 MGWR（原 Sen 斜率）**：WT 带宽(64,58)、R² 0.270、调整 R² 0.194、AICc −873.49、ENP 14.54、FDR 显著 0；DO (20,45)、0.609、0.523、−1005.52、27.79、132（75 负/57 正）；TN (47,56)、0.560、0.505、−1184.79、17.08、66（28 负/38 正）；TP (153,82)、0.273、0.239、−2069.00、6.78、85（85 负/0 正）。GWR 全样本 R² 0.179/0.496/0.547/0.249；MGWR 四项的 R²、调整 R²、AICc 均优于对应 GWR/OLS。
+- **空间分块 CV R²**：WT OLS −0.106/GWR −0.519/MGWR −1.037；DO −0.295/−0.372/−0.390；TN −0.183/−0.946/−0.542；TP 0.054/0.088/0.041。仅 TP 三模型为正且 GWR 最高；WT/DO/TN 均为负且 OLS 最高；MGWR 未在任何指标取得最优折外表现。
+- **探索性聚类（原 Sen 斜率）**：k=2..8 轮廓系数 0.191、0.204、0.207、0.210、0.220、0.231、0.210；最高 k=7。k=2 低波动组 71、高波动组 84，轮廓系数 0.191；月际差分标准差组间绝对 Cohen d 1.08～1.40，Sen 斜率仅 0.12～0.33；Bootstrap ARI 中位数 0.886、5% 分位 0.104、ARI≥0.75 的比例 0.80。仅作探索性描述，不作正式类型学。
+- 2026-12-20 中途 HAC/FDR 试算输出只在 `analysis_output/revision_20261220/` 的构建日志/临时文件中，已被最终数据覆盖，不作为论文依据。

@@ -11,9 +11,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 DATA_DIR = ROOT / "通用" / "数据" / "data_revised"
-OUT_DIR = ROOT / "第二模块前期预研" / "数据"
-FIG_DIR = ROOT / "第二模块前期预研" / "图件"
-SVG_DRAFT_DIR = ROOT / "第二模块前期预研" / "图件可编辑底稿_20261216" / "svg"
+OUT_DIR = ROOT / "第三章前期预研" / "数据"
+FIG_DIR = ROOT / "第三章前期预研" / "图件"
+SVG_DRAFT_DIR = ROOT / "第三章前期预研" / "图件可编辑底稿_20261216" / "svg"
 SVG_DRAFT_DIR.mkdir(parents=True, exist_ok=True)
 OUT_DIR.mkdir(exist_ok=True)
 FIG_DIR.mkdir(parents=True, exist_ok=True)
