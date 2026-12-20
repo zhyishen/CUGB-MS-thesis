@@ -32,14 +32,21 @@ analysis_output\module2_venv\Scripts\python.exe -m pip install -r 第三章前�
    - 训练/评估 ETS、Kalman、TCN、PatchTST 与持续性基准；
    - 输出 `pred_*`、`model_metrics.csv`、`model_rmse_by_horizon.csv`、`abrupt_event_metrics.csv`、`deep_validation.csv`。
    - 可用 `--force` 重算已有缓存。
-4. `第三章前期预研/代码/04a_cluster_figures.py`、`第三章前期预研/代码/04b_model_figures.py`
-   - 生成 `fig03` 及 `fig04`–`fig09`。
+4. `第三章前期预研/代码/04a_cluster_figures.py`、`第三章前期预研/代码/04b_model_figures.py`（旧 Matplotlib 版本）
+   - 原先生成 `fig03` 及 `fig04`–`fig09`；2026-12-20 起正式图已改由 `代码/r_plots/` 的 R/ggplot2 脚本生成，这两份 Python 脚本只作历史与回退。
 
 公共常量/色板/路径在 `common.py`。TCN 与 PatchTST 在 `deep_models.py`（小型 CPU 原型，非官方实现）。
 
 ## 图件底稿
 
-`common.py` 的 `save_fig()` 会同时写出最终 PNG（`第三章前期预研/图件/`）和可编辑 SVG 底稿（`第三章前期预研/图件可编辑底稿_20261216/svg/`），文字保留为可编辑文本。仅刷新 SVG 时设置 `$env:M2_DRAFT_ONLY='1'` 后重跑对应绘图脚本；底稿目录另含脚本快照和对应关系说明。第二章 R 图的同类底稿在 `第二章/交付文档/第二章R图_可编辑底稿_20261216/`。
+**当前正式图件为 R/ggplot2 版本。** 图 1–9 的 PNG 在 `第三章前期预研/图件/`，可编辑 SVG 在 `第三章前期预研/图件可编辑底稿_20261220/svg/`。重绘命令：
+
+```powershell
+$env:R_LIBS_USER='C:\Users\zhyis\AppData\Local\R\win-library\4.6'
+& 'C:\Program Files\R\R-4.6.2\bin\Rscript.exe' '第三章前期预研\代码\r_plots\99_render_all.R'
+```
+
+脚本说明与逐图对应见 `第三章前期预研/代码/r_plots/README.md`。旧的 `common.py/save_fig()` 会写 `图件可编辑底稿_20261216/` 并覆盖同名 PNG，仅限回退使用；不要与 R 图混用。第二章当前 R 底稿在 `第二章/交付文档/第二章R图_可编辑底稿_20261220/`。
 
 ## 时间切分
 

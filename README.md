@@ -29,9 +29,12 @@
 第三章前期预研/             “湖泊水质演变速率的时空特征分析”前期预研
                            （对应开题报告第二研究内容，拟作为论文第三章）
   第三章前期预研报告_20261216.md
-  图件/                      9 张预研图
-  图件可编辑底稿_20261216/     SVG 底稿、代码快照与说明
+  图件/                      9 张当前正式预研图（2026-12-20 全部由 R/ggplot2 重绘）
+  图件可编辑底稿_20261220/     当前 9 张 R 图的可编辑 SVG 与说明
+  图件可编辑底稿_20261216/     旧 Matplotlib SVG、代码快照与说明（历史）
+  图件对标与R重绘说明_20261220.md  同类论文图件对照、制图要素与 R 重绘记录
   代码/                       该研究内容的 Python 代码
+  代码/r_plots/              当前方法 2 的 R/ggplot2 绘图脚本与说明
   数据/                       该研究内容的结果表
 
 通用/                        跨章节、模板及支撑资料
@@ -116,14 +119,22 @@ $env:R_LIBS_USER='C:\Users\zhyis\AppData\Local\R\win-library\4.6'
 
 **正式图现在全部来自 R。** 不要运行 `analysis/41_plot_ts.py` 至 `49_plot_flow.py` 的旧 Python 绘图命令后再编译，否则会用 Python 图覆盖正式 R 图；这些脚本仅保留作数据核对与回退预览。重绘 R 图前若新环境未装包，先按 `通用/代码/r_plots_v2/requirements_R.txt` 安装（`install.packages(c("ggplot2","dplyr","tidyr","readr","patchwork","sf","scales","ggrepel","systemfonts","ragg","ggspatial","ggtext","ggridges","svglite"))`）。本机 R bin 已加入用户 PATH，`Rscript` 可直接调用。逐图对应关系和 SVG 底稿见 `第二章/交付文档/第二章R图_可编辑底稿_20261220/README.md`。
 
-### 第三章前期预研图（未改）
+### 重绘第三章前期预研（方法 2）R 图
 
-虚拟环境 `analysis_output/module2_venv/` 与脚本 `第三章前期预研/代码/04a_cluster_figures.py`、`04b_model_figures.py` 保留；本轮只改第二章，未重跑第三模块预研。
+9 张正式预研图现由 R 4.6.2 / ggplot2 4.0.5 重绘，使用第二章同一套 R 主题、配色、底图和字体。输入为 `第三章前期预研/数据/` 既有结果，未重算模型。运行：
+
+```powershell
+$env:R_LIBS_USER='C:\Users\zhyis\AppData\Local\R\win-library\4.6'
+& 'C:\Program Files\R\R-4.6.2\bin\Rscript.exe' '第三章前期预研\代码\r_plots\99_render_all.R'
+```
+
+PNG 写回 `第三章前期预研/图件/`，SVG 写入 `第三章前期预研/图件可编辑底稿_20261220/svg/`。图 8(a) 全国点位图带中国底图、南海插图、经纬网与经纬度标注、指北针和 0–1000 km 比例尺。原 Python 绘图脚本 01、04a、04b 仅保留回退，运行会覆盖 R 图；详细说明见 `第三章前期预研/代码/r_plots/README.md` 与 `第三章前期预研/图件对标与R重绘说明_20261220.md`。
 
 ## 说明
 
 - 2026-12-20 定稿中趋势检验恢复原 AR(1)-MK＋Sen，保留官方 MGWR/GWR+空间验证、STAR(1) 固定效应、8 维探索性聚类等修订；未改原始数据、155 湖样本与质控口径。
 - 2026-12-20 后续重绘：R 4.6.2 与 14 个 CRAN 绘图包已装入用户库，14 张正式图统一改由 R 生成并替换到正文；Word/PDF 与 `main.pdf` 已随 R 图重新生成。Python 图备份保存在本地 `analysis_output/revision_20261220/python_figures_before_R/`。
+- 2026-12-20 方法 2 预研图重绘：9 张预研图也全部改用 R/ggplot2；原报告、图件 PNG 与 SVG 底稿已同步，数值结果未改。旧 Matplotlib 版备份在 `analysis_output/revision_20261220/third_prestudy_figures_before_R/`。
 - 本轮开始前的基线（旧 AR1-MK、自编 MGWR、随机留出、20 维聚类结果）保存在本地 `analysis_output/revision_20261220/baseline/` 与 Git 历史提交 `21b06f5`；中途 HAC/FDR 试算未进入定稿。
 - 历史文档中仍出现旧路径名（`code/`、`figs/`、`deliverables/`、`chapters/`）或旧结果数字，属于当时的记录；当前正式内容以本 README、`第二章/chap02.tex` 与 `通用/数据/data_revised/` 为准。
 - 第三章前期预研对应开题报告第二研究内容，正式第三章正文尚未形成；`analysis_output/module2_venv/` 和 `M2_DRAFT_ONLY` 等原有本机环境、变量标识未随目录重命名。
