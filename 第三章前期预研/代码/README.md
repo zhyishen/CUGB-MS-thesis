@@ -46,7 +46,7 @@ $env:R_LIBS_USER='C:\Users\zhyis\AppData\Local\R\win-library\4.6'
 & 'C:\Program Files\R\R-4.6.2\bin\Rscript.exe' '第三章前期预研\代码\r_plots\99_render_all.R'
 ```
 
-脚本说明与逐图对应见 `第三章前期预研/代码/r_plots/README.md`。旧的 `common.py/save_fig()` 会写 `图件可编辑底稿_20261216/` 并覆盖同名 PNG，仅限回退使用；不要与 R 图混用。第二章当前 R 底稿在 `第二章/交付文档/第二章R图_可编辑底稿_20261220/`。
+脚本说明与逐图对应见 `第三章前期预研/代码/r_plots/README.md`。旧的 `common.py/save_fig()` 仍指向已从仓库移除的 `图件可编辑底稿_20261216/`，运行旧绘图脚本会本地重建该目录并覆盖同名 PNG，仅限回退使用；不要与 R 图混用。第二章当前 R 底稿在 `第二章/交付文档/第二章R图_可编辑底稿_20261220/`。
 
 ## 时间切分
 

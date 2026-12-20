@@ -8,7 +8,7 @@
 - [代码/r_plots/](代码/r_plots/)：当前 R 绘图脚本（`00_common.R`、`01_rates_figures.R`、`02_model_figures.R`、`03_cluster_figures.R`、`99_render_all.R`）和逐图说明。
 - `代码/`：方法 2 的 Python 分析、预测与旧 Matplotlib 绘图代码（原 `code/module2/`）。旧绘图脚本 01/04a/04b 仍可运行但会覆盖 R 图，仅作回退，不应在定稿流程中调用。
 - `数据/`：模型指标、预测结果、聚类结果等（原 `data_module2/`），本轮 R 重绘未改任何数值。
-- `图件可编辑底稿_20261216/`：旧 Matplotlib SVG 与代码快照（历史，不是当前正式图）。
+- 旧 `图件可编辑底稿_20261216/`（Matplotlib SVG 与代码快照）已作为旧过程材料从当前仓库移除；如需追溯，见 Git 历史 `25e9bcc` 或本地 `analysis_output/revision_20261220/third_prestudy_figures_before_R/`。
 
 ## R 重绘（2026-12-20）
 
