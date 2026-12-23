@@ -28,12 +28,12 @@ New-Item -ItemType Directory -Path $BibStage -Force | Out-Null
 
 Write-Output '[1/4] xelatex (first pass)'
 Invoke-Xelatex (Join-Path $logs 'xelatex_pass1.log')
-foreach ($pair in @(@((Join-Path $template 'main.aux'), 'main.aux'), @((Join-Path $root '第一章\chap01.aux'), 'chap01.aux'), @((Join-Path $root '第二章\chap02.aux'), 'chap02.aux'), @((Join-Path $root '通用\论文章节\ack.aux'), 'ack.aux'), @((Join-Path $root '通用\论文章节\appendix01.aux'), 'appendix01.aux'), @((Join-Path $root '通用\参考文献\ref\refs.bib'), 'refs.bib'), @((Join-Path $template 'cugthesis-numeric.bst'), 'cugthesis-numeric.bst'))) {
+foreach ($pair in @(@((Join-Path $template 'main.aux'), 'main.aux'), @((Join-Path $root '第一章\01_论文稿\chap01.aux'), 'chap01.aux'), @((Join-Path $root '第二章\01_论文稿\chap02.aux'), 'chap02.aux'), @((Join-Path $root '通用\论文章节\ack.aux'), 'ack.aux'), @((Join-Path $root '通用\论文章节\appendix01.aux'), 'appendix01.aux'), @((Join-Path $root '通用\参考文献\ref\refs.bib'), 'refs.bib'), @((Join-Path $template 'cugthesis-numeric.bst'), 'cugthesis-numeric.bst'))) {
     if (-not (Test-Path -LiteralPath $pair[0])) { throw "Missing build input: $($pair[0])" }
     Copy-Item -LiteralPath $pair[0] -Destination (Join-Path $BibStage $pair[1]) -Force
 }
 $aux = [IO.File]::ReadAllText((Join-Path $BibStage 'main.aux'), $utf8)
-$aux = $aux.Replace('../../第一章/chap01.aux', 'chap01.aux').Replace('../../第二章/chap02.aux', 'chap02.aux').Replace('../论文章节/ack.aux', 'ack.aux').Replace('../论文章节/appendix01.aux', 'appendix01.aux').Replace('../参考文献/ref/refs', 'refs')
+$aux = $aux.Replace('../../第一章/01_论文稿/chap01.aux', 'chap01.aux').Replace('../../第二章/01_论文稿/chap02.aux', 'chap02.aux').Replace('../论文章节/ack.aux', 'ack.aux').Replace('../论文章节/appendix01.aux', 'appendix01.aux').Replace('../参考文献/ref/refs', 'refs')
 [IO.File]::WriteAllText((Join-Path $BibStage 'main.aux'), $aux, $utf8)
 
 Write-Output '[2/4] bibtex in ASCII staging directory'
