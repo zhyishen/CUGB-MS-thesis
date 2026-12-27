@@ -2,7 +2,8 @@
 """Parse 第二章/01_论文稿/chap02.tex into editable blocks for the Word rebuild.
 
 Only handles the LaTeX constructs used by the revised chapter: chapter/section/
-subsection headings, paragraphs, figure/table/equation environments.
+subsection headings, unnumbered chapter-local appendix headings, paragraphs,
+figure/table/equation environments.
 """
 import re
 from pathlib import Path
@@ -93,6 +94,20 @@ def parse_chapter(path):
             flush_para()
             title, _ = extract_command_arg(line, "\\chapter")
             blocks.append({"type": "chapter", "title": title})
+            i += 1
+            continue
+        if line.startswith("\\section*{"):
+            flush_para()
+            title, _ = extract_command_arg(line, "\\section*")
+            blocks.append({"type": "appendix", "title": title})
+            i += 1
+            continue
+        if (
+            line.startswith("\\addcontentsline{")
+            or line.startswith("\\phantomsection")
+            or line.startswith("\\clearpage")
+            or line.startswith("\\newpage")
+        ):
             i += 1
             continue
         if line.startswith("\\section{"):
@@ -220,6 +235,8 @@ def parse_chapter(path):
             b["number"] = f"2.{sec}.{sub}"
             for lab in b.get("labels", []):
                 label_map[lab] = f"2.{sec}.{sub}"
+        elif t == "appendix":
+            sub = 0
         elif t == "figure":
             fig_no += 1
             b["number"] = f"2.{fig_no}"

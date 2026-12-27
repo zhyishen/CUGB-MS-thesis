@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Restructure chap02.tex into the reference thesis's per-chapter template:
-2.1 前言 -> 2.2 研究数据与方法 -> 2.3 结果 -> 2.4 讨论 -> 2.5 本章小结.
+"""Historical first-pass restructurer (superseded 2026-12-27).
+
+Kept for provenance of the earlier 2.1--2.5 reorder.  The current chapter uses
+the mentor-approved eight-method/seven-result outline plus appendices A--D;
+see 第二章/05_说明与校验/第二章导师提纲结构重排_20261227.md.  Do not rerun this
+file against the current chap02.tex: its old section assertions no longer hold.
 """
 import re
 from pathlib import Path

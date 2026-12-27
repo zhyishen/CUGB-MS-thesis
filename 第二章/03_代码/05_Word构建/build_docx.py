@@ -84,6 +84,16 @@ def set_keep_next(p):
         ppr.append(OxmlElement("w:keepNext"))
 
 
+def set_page_break_before(p):
+    """Start a paragraph (used for appendix headings) on a new page."""
+    ppr = p.find(qn("w:pPr"))
+    if ppr is None:
+        ppr = OxmlElement("w:pPr")
+        p.insert(0, ppr)
+    if ppr.find(qn("w:pageBreakBefore")) is None:
+        ppr.append(OxmlElement("w:pageBreakBefore"))
+
+
 def add_citation_run(p, text, citation_rpr):
     r = OxmlElement("w:r")
     r.append(deepcopy(citation_rpr))
@@ -160,7 +170,10 @@ def staticize_toc(body, old_toc_paras, blocks):
     ci = next(i for i, (t, _, _) in enumerate(entries) if t.startswith("第二章"))
     bi = next(i for i, (t, _, _) in enumerate(entries) if t.strip() == "参考文献")
     before = entries[:ci]
-    after = entries[bi:]
+    # The archived template has an empty thesis-level "附录A 补充材料".
+    # Chapter 2 now supplies its own four appendices, so keep the back-matter
+    # entries after the bibliography but not that obsolete placeholder entry.
+    after = [entry for entry in entries[bi:] if not entry[0].strip().startswith("附录")]
     toc1_tpl = entries[ci][2]
     toc2_tpl = next(p for t, _, p in entries if re.match(r"^2\.\d+ ", t) and not re.match(r"^2\.\d+\.\d+ ", t))
     toc3_tpl = next(p for t, _, p in entries if re.match(r"^2\.\d+\.\d+ ", t))
@@ -181,6 +194,8 @@ def staticize_toc(body, old_toc_paras, blocks):
             result.append(_make_toc_entry(toc2_tpl, f"{b['number']} {b['title']}", "0"))
         elif b["type"] == "subsection":
             result.append(_make_toc_entry(toc3_tpl, f"{b['number']} {b['title']}", "0"))
+        elif b["type"] == "appendix":
+            result.append(_make_toc_entry(toc2_tpl, b["title"], "0"))
     for title, page, p in after:
         result.append(_make_toc_entry(p, title, page))
     return result
@@ -277,6 +292,26 @@ def main():
     assert len(eq_tpls) == 7, len(eq_tpls)
     assert len(figure_pairs) == 14, len(figure_pairs)
     assert len(table_pairs) == 8, len(table_pairs)
+    # The archived template preserves the pre-restructure order.  Section
+    # restructuring moves tables/equations between 2.2, 2.3 and the appendices,
+    # so templates must be selected by their stable label rather than position.
+    old_eq_labels = [
+        "eq:mk_s", "eq:mk_var", "eq:prewhitening", "eq:sen",
+        "eq:mgwr", "eq:starima", "eq:silhouette",
+    ]
+    old_fig_labels = [
+        "fig:flow", "fig:sites", "fig:preprocess", "fig:ts_all", "fig:mk_all",
+        "fig:sen_all", "fig:mgwr_all", "fig:starima_all", "fig:starima_example",
+        "fig:cluster_map", "fig:cluster_series", "fig:cluster_seasonal",
+        "fig:cluster_scatter", "fig:model_cmp",
+    ]
+    old_tab_labels = [
+        "tab:preprocessing", "tab:mk", "tab:mgwr", "tab:starima", "tab:cluster",
+        "tab:cmp_spatial", "tab:cmp_temporal", "tab:method_compare",
+    ]
+    eq_templates = dict(zip(old_eq_labels, eq_tpls))
+    figure_templates = dict(zip(old_fig_labels, figure_pairs))
+    table_templates = dict(zip(old_tab_labels, table_pairs))
 
     # citation run rPr from an old body paragraph
     citation_rpr = None
@@ -330,6 +365,13 @@ def main():
             add_text_run(p, f"{b['number']} {plain(b['title'], label_map)}", heading_rprs["3"])
             new_chapter.append(p)
             prev_type = "head"
+        elif t == "appendix":
+            p = deepcopy(heads["2"])
+            clear_runs(p)
+            add_text_run(p, plain(b["title"], label_map), heading_rprs["2"])
+            set_page_break_before(p)
+            new_chapter.append(p)
+            prev_type = "head"
         elif t == "p":
             style_id = "FirstParagraph" if prev_type in ("chapter", "head", "eq") else "a0"
             p = deepcopy(bodies[style_id])
@@ -339,14 +381,18 @@ def main():
             new_chapter.append(p)
             prev_type = "para"
         elif t == "eq":
-            p = deepcopy(eq_tpls[eq_i])
+            if not b.get("label") or b["label"] not in eq_templates:
+                raise RuntimeError(f"equation template label not found: {b.get('label')}")
+            p = deepcopy(eq_templates[b["label"]])
             # Equation templates come from CH2_TEMPLATE.  Its STAR(1) equation was
             # patched to the fixed-effects specification used by the final text.
             new_chapter.append(p)
             eq_i += 1
             prev_type = "eq"
         elif t == "figure":
-            draw_p, cap_p = figure_pairs[fig_i]
+            if not b.get("label") or b["label"] not in figure_templates:
+                raise RuntimeError(f"figure template label not found: {b.get('label')}")
+            draw_p, cap_p = figure_templates[b["label"]]
             d2 = deepcopy(draw_p)
             c2 = deepcopy(cap_p)
             clear_runs(c2)
@@ -380,7 +426,9 @@ def main():
             fig_i += 1
             prev_type = "figcap"
         elif t == "table":
-            cap_tpl, tbl_tpl = table_pairs[tab_i]
+            if not b.get("label") or b["label"] not in table_templates:
+                raise RuntimeError(f"table template label not found: {b.get('label')}")
+            cap_tpl, tbl_tpl = table_templates[b["label"]]
             c2 = deepcopy(cap_tpl)
             clear_runs(c2)
             add_text_run(c2, "表 " + b["number"] + " " + plain(b.get("caption") or "", label_map))
@@ -418,7 +466,7 @@ def main():
             # The archived Table 2.4 carries a trailing empty 7th column that
             # the revised 6-column table does not have.  Drop it (and its grid
             # column) so the new content fills exactly six columns.
-            if b["number"] == "2.4":
+            if b["label"] == "tab:starima":
                 grid = tb.find(qn("w:tblGrid"))
                 removed_w = 0
                 if grid is not None:
@@ -446,12 +494,12 @@ def main():
             # Final-layout column widths (twips; total 8505 = original text width)
             # for tables whose revised headings/values need a different balance.
             custom_widths = {
-                "2.3": [550, 950, 950, 750, 1000, 1600, 2705],
-                "2.6": [650, 850, 820, 1050, 1100, 800, 1785, 1450],
-                "2.7": [500, 1050, 900, 780, 780, 2250, 1120, 1125],
+                "tab:mgwr": [550, 950, 950, 750, 1000, 1600, 2705],
+                "tab:cmp_spatial": [650, 850, 820, 1050, 1100, 800, 1785, 1450],
+                "tab:cmp_temporal": [500, 1050, 900, 780, 780, 2250, 1120, 1125],
             }
-            if b["number"] in custom_widths:
-                widths = custom_widths[b["number"]]
+            if b["label"] in custom_widths:
+                widths = custom_widths[b["label"]]
                 grid = tb.find(qn("w:tblGrid"))
                 gcols = grid.findall(qn("w:gridCol"))
                 if len(gcols) != len(widths):
@@ -484,7 +532,7 @@ def main():
                     raise RuntimeError(f"table {b['number']} row {ri} cells {len(tcs)} != {len(cells)}")
                 for tc, cell_tex in zip(tcs, cells):
                     txt = plain(cell_tex, label_map)
-                    if b["number"] == "2.4" and ri == 0:
+                    if b["label"] == "tab:starima" and ri == 0:
                         # Keep the archived table's plain-digit header style
                         # (Φ1 / Θ1) so the narrow columns do not wrap.
                         txt = txt.replace("Φ₁", "Φ1").replace("Θ₁", "Θ1")
@@ -562,6 +610,16 @@ def main():
         add_text_run(p, "表 " + b["number"] + " " + plain(b.get("caption") or "", label_map), rpr)
         r = OxmlElement("w:r"); r.append(deepcopy(rpr)); r.append(OxmlElement("w:tab")); p.append(r)
         add_text_run(p, oldp, rpr)
+
+    # Remove the archived empty thesis-level appendix placeholder.  The four
+    # chapter-2 appendices (A-D) already appear immediately after section 2.5.
+    for p in list(doc.paragraphs):
+        if p.style is not None and p.style.name == "Heading 1" and p.text.strip() == "附录A 补充材料":
+            el = p._p
+            nxt = el.getnext()
+            if nxt is not None and tag(nxt) == "p" and p_text(nxt).strip() == "此处填入附录内容。":
+                doc.element.body.remove(nxt)
+            doc.element.body.remove(el)
 
     # ---- staticize TOC (replace sdt or old static entries) ----
     if toc_sdt is not None:
