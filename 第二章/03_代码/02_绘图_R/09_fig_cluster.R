@@ -24,7 +24,7 @@ map <- base_china(label_size = 4.6) +
     override.aes = list(shape = 21, size = 4.9, colour = "white", stroke = 0.34)
   )) +
   labs(title = "探索性低/高波动组的空间分布",
-       subtitle = sprintf("155 个长序列湖泊 · k = 2 · 轮廓系数 %.3f", sil))
+       subtitle = sprintf("155 个监测点位（75 个湖泊） · k = 2 · 轮廓系数 %.3f", sil))
 map <- finalize_map(map)
 map <- add_scalebar(map) |> add_inset()
 
@@ -44,7 +44,7 @@ bp <- ggplot(fl, aes(cluster_name, value, fill = cluster_name, colour = cluster_
   scale_fill_manual(values = CL_COL) +
   scale_colour_manual(values = CL_COL) +
   labs(title = "月际波动特征对比",
-       subtitle = "归一化序列一阶差分的标准差 · 小提琴图、箱线图与湖泊散点",
+       subtitle = "归一化序列一阶差分的标准差 · 小提琴图、箱线图与监测点位散点",
        x = NULL, y = NULL) +
   theme(panel.grid.major.x = element_blank(),
         axis.text.x = element_text(size = 8.8),
@@ -78,7 +78,7 @@ p_series <- ggplot(pd, aes(date, value, group = Site)) +
              labeller = labeller(indicator = ind_lab, cluster_name = cluster_lab)) +
   scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
   labs(title = "探索性低/高波动组的逐月水质序列",
-       subtitle = "细线：组内各湖归一化序列；黑线：组内均值；按指标分行，左低波动组、右高波动组",
+       subtitle = "细线：组内各监测点位归一化序列；黑线：组内均值；按指标分行，左低波动组、右高波动组",
        x = "年份", y = "归一化值") +
   theme(panel.grid.major.x = element_line(colour = "#F0F3F6", linewidth = 0.18),
         strip.text = element_text(hjust = 0, face = "bold", size = 9.5),

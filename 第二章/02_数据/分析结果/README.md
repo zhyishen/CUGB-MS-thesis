@@ -8,7 +8,7 @@
 
 - 原始数据：根目录 `原始数据/Lakedata.csv`（GB18030，26,490 条记录、372 个站点、2016-01—2023-12），原始文件只读；`20_preprocess.py` 通过仓库相对路径读取它。
 - 去重：按（Site, Year, Month）取四项指标算术平均，得 25,882 条（净减少 608 条）。
-- 分析样本：2016-01 与 2023-12 四项指标均有实测，且四项指标各自缺失均不超过 12 个月，最终 155 个长序列湖泊。
+- 分析样本：2016-01 与 2023-12 四项指标均有实测，且四项指标各自缺失均不超过 12 个月，最终 155 个长序列监测点位，分属 75 个湖泊。
 - 不进行端点外推或跨站空间插补；原始缺失与判为离群而置缺的观测均在序列内部线性插值。异常判据为去趋势后的日历月残差超过 max(4×MAD, 绝对阈值) 或超出物理范围。
 - 原始缺失 928（1.56%），异常标记 1,063（1.81%），填补 1,991，残余缺失 0。
 
@@ -16,11 +16,11 @@
 
 | 文件 | 内容 |
 |---|---|
-| `standardized_long_dataset.csv`、`sample_sites.csv`、`minmax_scalers.csv` | 155 湖 × 96 月面板、原始量纲与 Min-Max 归一化、样本与缩放参数 |
+| `standardized_long_dataset.csv`、`sample_sites.csv`、`minmax_scalers.csv` | 155 个监测点位（75 个湖泊）× 96 月面板、原始量纲与 Min-Max 归一化、样本与缩放参数 |
 | `qc_report_by_series.csv`、`outliers_log.csv`、`preprocess_summary.json`、`fft_features.csv` | 质控、FFT 特征（样本口径未变） |
 | `trend_matrix.csv` | **恢复为原 AR(1) 预白化 MK＋Sen 口径**：620 个检验的 `MK_Z/MK_P/significant/trend` 与 `sen_slope`（原始量纲/月）；未做多重比较校正。WT 0、DO 8、TN 26、TP 52 个显著（原始 P<0.05） |
-| `spatial_W_knn5.csv` | 155 湖 K=5 最近邻反距离行归一化权重 |
-| `starima_coefficients.csv`、`starima_r2_by_lake.csv`、`starima_fitted.csv`、`model_compare_temporal.csv` | 本轮新 STAR(1)/AR(1) 口径保留：二者均含日历月与湖泊固定效应，系数标准误按湖泊聚类；R² 为组内口径；2023 一步留出重估全部系数（含固定效应） |
+| `spatial_W_knn5.csv` | 155 个监测点位 K=5 最近邻反距离行归一化权重 |
+| `starima_coefficients.csv`、`starima_r2_by_lake.csv`、`starima_fitted.csv`、`model_compare_temporal.csv` | 本轮新 STAR(1)/AR(1) 口径保留：二者均含日历月与站点固定效应，系数标准误按站点聚类；R² 为组内口径；2023 一步留出重估全部系数（含固定效应） |
 | `gwr_summary.csv`、`mgwr_summary.csv`、`mgwr_tvalues.csv` | 官方 `mgwr` 2.2.1 的 GWR/MGWR，使用原始量纲 Sen 斜率/月（未季节调整）作因变量；Albers 等面积投影（km），自适应双平方核，AICc；局部斜率作逐指标 BH-FDR |
 | `model_compare_spatial.csv` | OLS/GWR/MGWR 全样本 R²、调整 R²、AICc、ENP、RMSE；`test_R2`/`test_RMSE` 为 K-Means 空间分块交叉验证（8 块 × 3 套种子 42/43/44）的均值及标准差。MGWR 测试预测由训练折拟合系数曲面近似得到 |
 | `cluster_features.csv`、`cluster_results.csv`、`cluster_feature_means.csv`、`cluster_k_selection.csv`、`cluster_summary.json`、`cluster_stability.csv`、`cluster_seed_stability.csv` | 8 维去冗余探索性聚类：四项原 Sen 斜率/年＋四项归一化序列月际差分标准差；k=2..8 轮廓系数、探索性 k=2 低/高波动分组、100 次湖泊 Bootstrap 与 6 个种子 ARI |

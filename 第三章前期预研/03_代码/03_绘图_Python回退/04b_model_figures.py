@@ -53,7 +53,7 @@ def fig_model_rmse():
             ax.axvline(j + 0.5 - 0.02, color="#E5E7EB", linewidth=0.6, zorder=0)
     axes[0].legend(loc="upper center", bbox_to_anchor=(1.08, -0.14), ncol=5,
                    frameon=False, fontsize=9.2, handletextpad=0.35, columnspacing=1.3)
-    fig.suptitle("ETS、Kalman、TCN、PatchTST 的速率预测误差（155 湖；误差线为 95% CI）",
+    fig.suptitle("ETS、Kalman、TCN、PatchTST 的速率预测误差（155 个监测点位，75 个湖泊；误差线为 95% CI）",
                  x=0.016, ha="left", fontsize=16, fontweight="bold", y=1.02)
     fig.subplots_adjust(top=0.86, bottom=0.24, wspace=0.20, left=0.065, right=0.99)
     save_fig(fig, "fig04_model_rmse.png")

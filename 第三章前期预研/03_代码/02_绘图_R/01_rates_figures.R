@@ -93,7 +93,7 @@ p <- ggplot() +
   scale_fill_manual(values = IND_COL, guide = "none") +
   scale_x_continuous(limits = c(-0.50, 0.50), breaks = NULL, expand = c(0, 0)) +
   scale_y_continuous(expand = expansion(mult = c(0.06, 0.15))) +
-  labs(title = sprintf("月际与年际变化速率分布（155 湖 × 4 指标）"),
+  labs(title = sprintf("月际与年际变化速率分布（155 个监测点位 × 4 指标，75 个湖泊）"),
        x = NULL, y = "速率（标准化值差分）") +
   theme(strip.text = element_text(face = "bold", size = 9.8),
         panel.grid.major.x = element_blank(),

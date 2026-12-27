@@ -22,7 +22,7 @@ body_lines <- tibble::tribble(
   ~id, ~line,
   "01", "372 个监测站点",
   "01", "2016—2023 · 96 个月",
-  "02", "155 个湖泊进入分析",
+  "02", "155 个监测点位（75 个湖泊）",
   "02", "首末实测 · 缺失 ≤ 12 个月",
   "03", "重复值合并 · 线性插值",
   "03", "季节—趋势残差 + MAD",
@@ -30,8 +30,8 @@ body_lines <- tibble::tribble(
   "04", "Sen 斜率 · FFT 周期特征",
   "A", "Sen 斜率 ~ 多年均值",
   "A", "官方 mgwr · AICc 带宽优选",
-  "B", "月份/湖泊固定效应 · K=5 邻域",
-  "B", "AR(1) 对比 · 湖泊聚类标准误",
+  "B", "月份/站点固定效应 · K=5 邻域",
+  "B", "AR(1) 对比 · 站点聚类标准误",
   "C", "Sen 斜率 · 月际差分 SD（8 维）",
   "C", "k=2～8 轮廓系数 · Bootstrap 稳定性"
 )
@@ -81,7 +81,7 @@ p <- p +
   annotate("text", x = 50, y = 24.0, label = "综合认识",
            family = FONT, fontface = "bold", size = 5.2, colour = "white") +
   annotate("text", x = 50, y = 17.6,
-           label = "155 个湖泊水质时空格局、条件关联与方法适用性",
+           label = "75 个湖泊 155 个监测点位的水质时空格局与模型适用性",
            family = FONT, size = 4.05, colour = "#EAF1F8") +
   # top row arrows
   annotate("segment", x = 24.25, xend = 26.25, y = 89.0, yend = 89.0,

@@ -929,7 +929,7 @@
 <polyline points='46.32,581.18 50.57,581.18 ' style='stroke-width: 0.53; stroke: #9AA6B5; stroke-linecap: butt;' />
 <text x='425.52' y='768.95' text-anchor='middle' style='font-size: 10.50px;fill: #374151; font-family: "Microsoft YaHei";' textLength='21.00px' lengthAdjust='spacingAndGlyphs'>年份</text>
 <text transform='translate(15.91,399.60) rotate(-90.00)' text-anchor='middle' style='font-size: 10.50px;fill: #374151; font-family: "Microsoft YaHei";' textLength='42.00px' lengthAdjust='spacingAndGlyphs'>归一化值</text>
-<text x='7.97' y='34.67' style='font-size: 10.00px;fill: #6B7280; font-family: "Microsoft YaHei";' textLength='380.00px' lengthAdjust='spacingAndGlyphs'>细线：组内各湖归一化序列；黑线：组内均值；按指标分行，左低波动组、右高波动组</text>
+<text x='7.97' y='34.67' style='font-size: 10.00px;fill: #6B7280; font-family: "Microsoft YaHei";' textLength='410.00px' lengthAdjust='spacingAndGlyphs'>细线：组内各监测点位归一化序列；黑线：组内均值；按指标分行，左低波动组、右高波动组</text>
 <text x='7.97' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='232.09px' lengthAdjust='spacingAndGlyphs'>探索性低/高波动组的逐月水质序列</text>
 </g>
 </g>

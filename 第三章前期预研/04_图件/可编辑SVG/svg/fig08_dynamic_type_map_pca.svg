@@ -485,7 +485,7 @@
 <text x='177.26' y='600.98' style='font-size: 8.20px; font-family: "Microsoft YaHei";' textLength='78.03px' lengthAdjust='spacingAndGlyphs'>渐变稳定型（n=64）</text>
 <text x='278.44' y='600.98' style='font-size: 8.20px; font-family: "Microsoft YaHei";' textLength='86.22px' lengthAdjust='spacingAndGlyphs'>高频强波动型（n=33）</text>
 <text x='177.26' y='618.65' style='font-size: 8.20px; font-family: "Microsoft YaHei";' textLength='78.03px' lengthAdjust='spacingAndGlyphs'>低频缓变型（n=58）</text>
-<text x='12.95' y='58.26' style='font-size: 8.70px;fill: #6B7280; font-family: "Microsoft YaHei";' textLength='213.59px' lengthAdjust='spacingAndGlyphs'>155 个长序列湖泊；黑圈为孤立森林异常湖泊（n=10）</text>
+<text x='12.95' y='58.26' style='font-size: 8.70px;fill: #6B7280; font-family: "Microsoft YaHei";' textLength='278.48px' lengthAdjust='spacingAndGlyphs'>155 个监测点位（75 个湖泊）；黑圈为孤立森林异常监测点位（n=10）</text>
 <text x='12.95' y='44.53' style='font-size: 12.50px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='16.97px' lengthAdjust='spacingAndGlyphs'>(a)</text>
 <text x='33.64' y='44.53' style='font-size: 12.50px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='112.50px' lengthAdjust='spacingAndGlyphs'>动态类型的空间分布</text>
 </g>
@@ -708,7 +708,8 @@
 <text x='637.27' y='44.53' style='font-size: 12.50px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='26.05px' lengthAdjust='spacingAndGlyphs'>PCA</text>
 <text x='667.03' y='44.53' style='font-size: 12.50px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='25.00px' lengthAdjust='spacingAndGlyphs'>排序</text>
 <text x='12.95' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='27.75px' lengthAdjust='spacingAndGlyphs'>155</text>
-<text x='45.17' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='300.00px' lengthAdjust='spacingAndGlyphs'>个湖泊的动态变化类型：空间分布与特征空间</text>
+<text x='45.17' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='108.50px' lengthAdjust='spacingAndGlyphs'>个监测点位（75</text>
+<text x='158.14' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='315.00px' lengthAdjust='spacingAndGlyphs'>个湖泊）的动态变化类型：空间分布与特征空间</text>
 </g>
 </g>
 </svg>

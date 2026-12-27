@@ -32,7 +32,7 @@ for (j in seq_along(INDS)) {
     scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
     labs(
       title = ind_title(ind, letters4[j]),
-      subtitle = sprintf("155 湖均值 · 阴影为 10–90%% 区间 · 线性趋势 %+.4f %s/年",
+      subtitle = sprintf("155 个监测点位均值 · 阴影为 10–90%% 区间 · 线性趋势 %+.4f %s/年",
                          slope_yr, IND_UNIT[[ind]]),
       x = if (j > 2) "月份" else NULL,
       y = paste0(IND_CN[[ind]], "（", IND_UNIT[[ind]], "）")

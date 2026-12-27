@@ -68,7 +68,7 @@ p_temporal <- ggplot() +
                      limits = c(0.45, 4.55), expand = c(0, 0)) +
   scale_x_continuous(limits = c(-0.02, 1.0), breaks = seq(0, 1, 0.2)) +
   labs(title = "(b) 时序模型",
-       subtitle = "逐湖一步拟合 R² 中位数；箭头由 AR(1) 指向 STAR(1)",
+      subtitle = "逐点位一步拟合 R² 中位数；箭头由 AR(1) 指向 STAR(1)",
        x = expression(R^2), y = NULL) +
   theme(panel.grid.major.y = element_blank(),
         legend.position = "bottom", legend.title = element_blank())

@@ -41,7 +41,7 @@ for (j in seq_along(INDS)) {
       )
     ) +
     labs(title = ind_title(ind, letters4[j]),
-         subtitle = sprintf("显著上升 %d 湖 · 显著下降 %d 湖 · 不显著 %d 湖",
+    subtitle = sprintf("显著上升 %d 个 · 显著下降 %d 个 · 不显著 %d 个监测点位",
                             up, down, nt))
 
   pm <- finalize_map(pm)
@@ -69,7 +69,7 @@ for (j in seq_along(INDS)) {
     scale_colour_manual(values = c("FALSE" = "#A8B3C1", "TRUE" = "#25313F"),
                         guide = "none") +
     labs(title = ind_title(ind, letters4[j]),
-         subtitle = sprintf("黑边 = MK 显著（%d 湖）；蓝 = 下降，橙 = 上升",
+    subtitle = sprintf("黑边 = MK 显著（%d 个监测点位）；蓝 = 下降，橙 = 上升",
                             up + down))
 
   ps <- finalize_map(ps)

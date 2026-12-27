@@ -14,8 +14,8 @@ pa <- ggplot(miss_long, aes(missing, indicator, fill = indicator)) +
   scale_fill_manual(values = IND_COL) +
   scale_x_continuous(limits = c(0, 96), breaks = seq(0, 96, 20)) +
   scale_y_discrete(expand = expansion(add = c(0.55, 1.05))) +
-  labs(title = "(a) 修复前逐湖缺失月数", subtitle = "372 站；每座山脊为一个指标，竖线为中位数",
-       x = "每湖缺失月数（共 96 月）", y = NULL) +
+  labs(title = "(a) 修复前逐监测点位缺失月数", subtitle = "372 站；每座山脊为一个指标，竖线为中位数",
+       x = "每监测点位缺失月数（共 96 月）", y = NULL) +
   theme(panel.grid.major.y = element_blank(),
         panel.grid.major.x = element_line(colour = "#EDF1F5", linewidth = 0.2),
         axis.text.y = element_text(size = 10.5, face = "bold"),
@@ -60,7 +60,7 @@ pb <- ggplot(plot_df, aes(date, rate, colour = series, linewidth = series)) +
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 7.4), breaks = seq(0, 6, 2),
                      expand = expansion(mult = c(0, 0.02))) +
-  labs(title = "(b) 月异常检出率", subtitle = "155 湖样本；季节—趋势残差判据",
+  labs(title = "(b) 月异常检出率", subtitle = "155 个监测点位（75 个湖泊）；季节—趋势残差判据",
        x = "月份", y = "异常率（%）") +
   guides(colour = guide_legend(nrow = 1, byrow = TRUE,
                                override.aes = list(linewidth = c(0.4, 0.4, 0.4, 0.4, 0.9)))) +

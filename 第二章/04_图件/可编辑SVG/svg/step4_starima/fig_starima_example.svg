@@ -514,9 +514,9 @@
 <line x1='556.25' y1='451.92' x2='566.45' y2='451.92' style='stroke-width: 1.17; stroke: #D55E00; stroke-dasharray: 6.26,6.26; stroke-linecap: butt;' />
 <text x='520.25' y='455.51' style='font-size: 9.50px;fill: #1F2937; font-family: "Microsoft YaHei";' textLength='28.50px' lengthAdjust='spacingAndGlyphs'>观测值</text>
 <text x='573.96' y='455.51' style='font-size: 9.50px;fill: #1F2937; font-family: "Microsoft YaHei";' textLength='47.50px' lengthAdjust='spacingAndGlyphs'>一步拟合值</text>
-<text x='301.06' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='165.00px' lengthAdjust='spacingAndGlyphs'>含月份与湖泊固定效应的</text>
-<text x='470.53' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='59.95px' lengthAdjust='spacingAndGlyphs'>STAR(1)</text>
-<text x='534.95' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='240.00px' lengthAdjust='spacingAndGlyphs'>逐湖一步拟合示例（水温，归一化）</text>
+<text x='293.56' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='165.00px' lengthAdjust='spacingAndGlyphs'>含月份与站点固定效应的</text>
+<text x='463.03' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='59.95px' lengthAdjust='spacingAndGlyphs'>STAR(1)</text>
+<text x='527.45' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='255.00px' lengthAdjust='spacingAndGlyphs'>逐点位一步拟合示例（水温，归一化）</text>
 </g>
 </g>
 </svg>

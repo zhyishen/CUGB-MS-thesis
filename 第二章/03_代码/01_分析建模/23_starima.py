@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Revised STAR(1) / AR(1) models for Chapter 2 (season and lake fixed effects).
 
-Specification (per indicator, normalized panel, T=96 months, N=155 lakes):
+Specification (per indicator, normalized panel, T=96 months, N=155 monitoring sites belonging to 75 lakes):
     y_it = alpha_i + delta_month(t) + Phi1*y_i,t-1
            + Theta1*(W y_{.,t-1})_i + eps_it
 where alpha_i are lake fixed effects, delta_month are calendar-month fixed

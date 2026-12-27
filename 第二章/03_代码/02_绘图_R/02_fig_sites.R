@@ -3,22 +3,22 @@ source("第二章/03_代码/02_绘图_R/01_common.R")
 sites <- readr::read_csv(file.path(R_IN, "all_sites_coords.csv"), show_col_types = FALSE) |>
   mutate(in_sample = Site %in% read_revised("sample_sites.csv")$Site,
          group = factor(ifelse(in_sample,
-                               "长序列分析湖泊（155 湖）",
+                               "分析监测点位（155个，75个湖泊）",
                                "未纳入分析（217 站）"),
                         levels = c("未纳入分析（217 站）",
-                                   "长序列分析湖泊（155 湖）")))
+                                   "分析监测点位（155个，75个湖泊）")))
 s_sf <- pts_sf(sites)
 
 p <- base_china(label_size = 4.4) +
   geom_sf(data = s_sf, aes(colour = group, size = group), stroke = 0.18) +
   scale_colour_manual(values = c("未纳入分析（217 站）" = "#B8C0CC",
-                                 "长序列分析湖泊（155 湖）" = "#005A9C")) +
+                                 "分析监测点位（155个，75个湖泊）" = "#005A9C")) +
   scale_size_manual(values = c("未纳入分析（217 站）" = 1.55,
-                               "长序列分析湖泊（155 湖）" = 2.65), guide = "none") +
+                               "分析监测点位（155个，75个湖泊）" = 2.65), guide = "none") +
   guides(colour = guide_legend(override.aes = list(size = c(3.2, 4.8), stroke = 0.25))) +
   labs(
     title = "全国湖泊水质监测站点与本章分析样本",
-    subtitle = "372 个监测站点中，155 个长序列湖泊纳入水质演变分析"
+    subtitle = "372 个监测站点中，155 个监测点位（隶属75个湖泊）纳入水质演变分析"
   ) +
   theme(
     plot.margin = margin(22, 12, 8, 12),

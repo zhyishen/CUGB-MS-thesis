@@ -40,7 +40,7 @@ for j, (site, miss, tag) in enumerate(examples):
     axr.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     axr.tick_params(labelsize=9)
     axr.grid(alpha=0.25)
-fig.suptitle("STAR(1)（含月份与湖泊固定效应）逐湖一步拟合示例（水温，归一化）", fontsize=14, fontweight="bold", y=0.98)
+fig.suptitle("STAR(1)（含月份与站点固定效应）逐点位一步拟合示例（水温，归一化）", fontsize=14, fontweight="bold", y=0.98)
 fig.subplots_adjust(left=0.06, right=0.985, top=0.90, bottom=0.09)
 fig.savefig(os.path.join(OUT, "fig_starima_example.png"), dpi=220)
 plt.close(fig)

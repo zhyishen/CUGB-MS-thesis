@@ -25,13 +25,13 @@ for (j in seq_along(INDS)) {
   p <- base_china(label_size = 4.2) +
     geom_sf(data = g, aes(fill = r2bin), shape = 21, size = 2.9,
             colour = "#455364", stroke = 0.26, show.legend = (j == 1)) +
-    scale_fill_manual(values = bin_cols, drop = FALSE, name = "逐湖 R²") +
+  scale_fill_manual(values = bin_cols, drop = FALSE, name = "逐点位 R²") +
     guides(fill = guide_legend(
       nrow = 1, byrow = TRUE,
       override.aes = list(shape = 21, size = 4.3, colour = "#455364", stroke = 0.26)
     )) +
     labs(title = ind_title(ind, letters4[j]),
-         subtitle = sprintf("含固定效应组内 R² · 中位数 %.2f · R²<0 的湖泊 %d 个", med, neg))
+    subtitle = sprintf("含固定效应组内 R² · 中位数 %.2f · R²<0 的监测点位 %d 个", med, neg))
   p <- finalize_map(p)
   p <- add_scalebar(p) |> add_inset()
   plots[[j]] <- p

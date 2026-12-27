@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Figure 2.4: monthly national-mean series with inter-lake 10-90% band (155 lakes)."""
+"""Figure 2.4: monthly national-mean series with inter-lake 10-90% band (155 monitoring sites across 75 lakes)."""
 import os, sys
 import numpy as np, pandas as pd
 import matplotlib
@@ -30,7 +30,7 @@ for ax, ind in zip(axes.ravel(), ["WT", "DO", "TN", "TP"]):
             label=f"Trend {slope*12:+.4f} {CN[ind][2]}/yr")
     cn, en, unit = CN[ind]
     ax.text(0.0, 1.125, f"({chr(97 + ['WT','DO','TN','TP'].index(ind))}) {cn}（{ind}）", transform=ax.transAxes, fontsize=15.5, fontweight="bold")
-    ax.text(0.0, 1.045, f"Monthly series of {en}, 2016–2023 (155 lakes)", transform=ax.transAxes, fontsize=10.5, fontweight="bold")
+    ax.text(0.0, 1.045, f"Monthly series of {en}, 2016–2023 (155 monitoring sites across 75 lakes)", transform=ax.transAxes, fontsize=10.5, fontweight="bold")
     ax.set_ylabel(f"{en} ({unit})", fontsize=10)
     ax.set_xlabel("Month", fontsize=10)
     ax.xaxis.set_major_locator(mdates.YearLocator())

@@ -49,7 +49,7 @@ p <- (panels[[1]]$top | panels[[2]]$top) /
   (panels[[1]]$res | panels[[2]]$res) +
   plot_layout(heights = c(2.6, 1), guides = "collect") +
   plot_annotation(
-    title = "含月份与湖泊固定效应的 STAR(1) 逐湖一步拟合示例（水温，归一化）",
+  title = "含月份与站点固定效应的 STAR(1) 逐点位一步拟合示例（水温，归一化）",
     theme = theme(plot.title = ggtext::element_markdown(family = FONT, face = "bold",
                                                          size = 15, hjust = 0.5))
   ) &

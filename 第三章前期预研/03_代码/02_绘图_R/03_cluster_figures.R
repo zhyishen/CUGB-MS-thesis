@@ -102,7 +102,7 @@ pmap <- base_china(label_size = 4.0) +
   guides(fill = guide_legend(nrow = 2, byrow = TRUE,
                              override.aes = list(shape = 21, size = 4.3, colour = "white", stroke = 0.25))) +
   labs(title = "(a) 动态类型的空间分布",
-       subtitle = sprintf("155 个长序列湖泊；黑圈为孤立森林异常湖泊（n=%d）", iso_n)) +
+       subtitle = sprintf("155 个监测点位（75 个湖泊）；黑圈为孤立森林异常监测点位（n=%d）", iso_n)) +
   theme_map +
   theme(legend.position = "bottom", legend.text = element_text(size = 8.2),
         legend.key.height = unit(0.34, "cm"), legend.key.width = unit(0.40, "cm"),
@@ -143,7 +143,7 @@ p_pca <- ggplot(lake, aes(PC1, PC2, colour = cluster_name)) +
 
 p <- (pmap | p_pca) + plot_layout(widths = c(1.12, 1)) +
   plot_annotation(
-    title = "155 个湖泊的动态变化类型：空间分布与特征空间",
+    title = "155 个监测点位（75 个湖泊）的动态变化类型：空间分布与特征空间",
     theme = theme(plot.title = ggtext::element_markdown(face = "bold", size = 15, colour = "#111827"))
   )
 save_png(p, "fig08_dynamic_type_map_pca.png", width = 14.2, height = 8.8, dpi = 220)
@@ -189,7 +189,7 @@ p_iso <- ggplot(iso, aes(iso_score, Site, fill = cluster_name)) +
             size = 2.65, family = FONT, colour = "#374151") +
   scale_fill_manual(values = CL3_COL, breaks = CL3_ORDER, labels = CL3_ORDER, name = NULL) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.16))) +
-  labs(title = sprintf("(b) 孤立森林判定的异常湖泊（n=%d）", nrow(iso)),
+  labs(title = sprintf("(b) 孤立森林判定的异常监测点位（n=%d）", nrow(iso)),
        x = "孤立森林异常评分（越大越异常）", y = NULL) +
   theme(panel.grid.major.y = element_blank(),
         axis.text.y = element_text(size = 8.3),

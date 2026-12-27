@@ -503,7 +503,7 @@
 <text x='207.41' y='377.67' text-anchor='middle' style='font-size: 11.50px; font-family: "Microsoft YaHei";' textLength='34.73px' lengthAdjust='spacingAndGlyphs'>-0.076</text>
 <text x='263.92' y='377.67' text-anchor='middle' style='font-size: 11.50px; font-family: "Microsoft YaHei";' textLength='6.75px' lengthAdjust='spacingAndGlyphs'>0</text>
 <text x='320.42' y='377.67' text-anchor='middle' style='font-size: 11.50px; font-family: "Microsoft YaHei";' textLength='29.77px' lengthAdjust='spacingAndGlyphs'>0.076</text>
-<text x='22.61' y='35.03' style='font-size: 9.20px;fill: #6B7280; font-family: "Microsoft YaHei";' textLength='200.20px' lengthAdjust='spacingAndGlyphs'>黑边 = MK 显著（0 湖）；蓝 = 下降，橙 = 上升</text>
+<text x='22.61' y='35.03' style='font-size: 9.20px;fill: #6B7280; font-family: "Microsoft YaHei";' textLength='236.95px' lengthAdjust='spacingAndGlyphs'>黑边 = MK 显著（0 个监测点位）；蓝 = 下降，橙 = 上升</text>
 <text x='22.61' y='22.79' style='font-size: 13.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='17.64px' lengthAdjust='spacingAndGlyphs'>(a)</text>
 <text x='44.12' y='22.79' style='font-size: 13.00px; font-weight: bold;fill: #E69F00; font-family: "Microsoft YaHei";' textLength='8.48px' lengthAdjust='spacingAndGlyphs'>●</text>
 <text x='56.48' y='22.79' style='font-size: 13.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='74.31px' lengthAdjust='spacingAndGlyphs'>水温（WT）</text>
@@ -925,7 +925,7 @@
 <text x='699.99' y='377.67' text-anchor='middle' style='font-size: 11.50px; font-family: "Microsoft YaHei";' textLength='34.73px' lengthAdjust='spacingAndGlyphs'>-0.047</text>
 <text x='756.49' y='377.67' text-anchor='middle' style='font-size: 11.50px; font-family: "Microsoft YaHei";' textLength='6.75px' lengthAdjust='spacingAndGlyphs'>0</text>
 <text x='813.00' y='377.67' text-anchor='middle' style='font-size: 11.50px; font-family: "Microsoft YaHei";' textLength='29.77px' lengthAdjust='spacingAndGlyphs'>0.047</text>
-<text x='515.19' y='35.03' style='font-size: 9.20px;fill: #6B7280; font-family: "Microsoft YaHei";' textLength='200.20px' lengthAdjust='spacingAndGlyphs'>黑边 = MK 显著（8 湖）；蓝 = 下降，橙 = 上升</text>
+<text x='515.19' y='35.03' style='font-size: 9.20px;fill: #6B7280; font-family: "Microsoft YaHei";' textLength='236.95px' lengthAdjust='spacingAndGlyphs'>黑边 = MK 显著（8 个监测点位）；蓝 = 下降，橙 = 上升</text>
 <text x='515.19' y='22.79' style='font-size: 13.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='18.78px' lengthAdjust='spacingAndGlyphs'>(b)</text>
 <text x='537.84' y='22.79' style='font-size: 13.00px; font-weight: bold;fill: #0072B2; font-family: "Microsoft YaHei";' textLength='8.48px' lengthAdjust='spacingAndGlyphs'>●</text>
 <text x='550.20' y='22.79' style='font-size: 13.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='85.94px' lengthAdjust='spacingAndGlyphs'>溶解氧（DO）</text>
@@ -1347,7 +1347,7 @@
 <text x='207.41' y='752.30' text-anchor='middle' style='font-size: 11.50px; font-family: "Microsoft YaHei";' textLength='34.73px' lengthAdjust='spacingAndGlyphs'>-0.026</text>
 <text x='263.92' y='752.30' text-anchor='middle' style='font-size: 11.50px; font-family: "Microsoft YaHei";' textLength='6.75px' lengthAdjust='spacingAndGlyphs'>0</text>
 <text x='320.42' y='752.30' text-anchor='middle' style='font-size: 11.50px; font-family: "Microsoft YaHei";' textLength='29.77px' lengthAdjust='spacingAndGlyphs'>0.026</text>
-<text x='22.61' y='409.66' style='font-size: 9.20px;fill: #6B7280; font-family: "Microsoft YaHei";' textLength='205.59px' lengthAdjust='spacingAndGlyphs'>黑边 = MK 显著（26 湖）；蓝 = 下降，橙 = 上升</text>
+<text x='22.61' y='409.66' style='font-size: 9.20px;fill: #6B7280; font-family: "Microsoft YaHei";' textLength='242.34px' lengthAdjust='spacingAndGlyphs'>黑边 = MK 显著（26 个监测点位）；蓝 = 下降，橙 = 上升</text>
 <text x='22.61' y='397.41' style='font-size: 13.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='16.84px' lengthAdjust='spacingAndGlyphs'>(c)</text>
 <text x='43.33' y='397.41' style='font-size: 13.00px; font-weight: bold;fill: #009E73; font-family: "Microsoft YaHei";' textLength='8.48px' lengthAdjust='spacingAndGlyphs'>●</text>
 <text x='55.69' y='397.41' style='font-size: 13.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='71.16px' lengthAdjust='spacingAndGlyphs'>总氮（TN）</text>
@@ -1769,7 +1769,7 @@
 <text x='699.99' y='752.30' text-anchor='middle' style='font-size: 11.50px; font-family: "Microsoft YaHei";' textLength='41.48px' lengthAdjust='spacingAndGlyphs'>-0.0022</text>
 <text x='756.49' y='752.30' text-anchor='middle' style='font-size: 11.50px; font-family: "Microsoft YaHei";' textLength='6.75px' lengthAdjust='spacingAndGlyphs'>0</text>
 <text x='813.00' y='752.30' text-anchor='middle' style='font-size: 11.50px; font-family: "Microsoft YaHei";' textLength='36.52px' lengthAdjust='spacingAndGlyphs'>0.0022</text>
-<text x='515.19' y='409.66' style='font-size: 9.20px;fill: #6B7280; font-family: "Microsoft YaHei";' textLength='205.59px' lengthAdjust='spacingAndGlyphs'>黑边 = MK 显著（52 湖）；蓝 = 下降，橙 = 上升</text>
+<text x='515.19' y='409.66' style='font-size: 9.20px;fill: #6B7280; font-family: "Microsoft YaHei";' textLength='242.34px' lengthAdjust='spacingAndGlyphs'>黑边 = MK 显著（52 个监测点位）；蓝 = 下降，橙 = 上升</text>
 <text x='515.19' y='397.41' style='font-size: 13.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='18.77px' lengthAdjust='spacingAndGlyphs'>(d)</text>
 <text x='537.83' y='397.41' style='font-size: 13.00px; font-weight: bold;fill: #CC79A7; font-family: "Microsoft YaHei";' textLength='8.48px' lengthAdjust='spacingAndGlyphs'>●</text>
 <text x='550.19' y='397.41' style='font-size: 13.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='68.67px' lengthAdjust='spacingAndGlyphs'>总磷（TP）</text>

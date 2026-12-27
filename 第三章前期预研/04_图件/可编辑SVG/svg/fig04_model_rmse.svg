@@ -310,9 +310,10 @@
 <text x='628.13' y='397.91' style='font-size: 9.50px;fill: #1F2937; font-family: "Microsoft YaHei";' textLength='41.14px' lengthAdjust='spacingAndGlyphs'>PatchTST</text>
 <text x='15.94' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='229.81px' lengthAdjust='spacingAndGlyphs'>ETS、Kalman、TCN、PatchTST</text>
 <text x='250.22' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='147.75px' lengthAdjust='spacingAndGlyphs'>的速率预测误差（155</text>
-<text x='402.44' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='90.00px' lengthAdjust='spacingAndGlyphs'>湖；误差线为</text>
-<text x='496.91' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='32.47px' lengthAdjust='spacingAndGlyphs'>95%</text>
-<text x='533.85' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='30.12px' lengthAdjust='spacingAndGlyphs'>CI）</text>
+<text x='402.44' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='108.50px' lengthAdjust='spacingAndGlyphs'>个监测点位，75</text>
+<text x='515.41' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='120.00px' lengthAdjust='spacingAndGlyphs'>个湖泊；误差线为</text>
+<text x='639.88' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='32.47px' lengthAdjust='spacingAndGlyphs'>95%</text>
+<text x='676.82' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='30.12px' lengthAdjust='spacingAndGlyphs'>CI）</text>
 </g>
 </g>
 </svg>

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Module 2 pre-study: ETS, Kalman, TCN and PatchTST rate models.
 
-Evaluation protocol (chronological, 155 lakes x 4 indicators):
+Evaluation protocol (chronological, 155 monitoring sites across 75 lakes x 4 indicators):
   fit/early-stop: monthly d1 (2016-02..2021-12), annual d12 (2017-01..2021-12)
   inner validation for deep models: 2021
   test: 2022-01..2023-12 (24 months)

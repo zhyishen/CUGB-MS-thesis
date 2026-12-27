@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Figure 2.8: STAR(1) per-lake one-step R2 maps + histograms (155 lakes)."""
+"""Figure 2.8: STAR(1) per-lake one-step R2 maps + histograms (155 monitoring sites across 75 lakes)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np, pandas as pd

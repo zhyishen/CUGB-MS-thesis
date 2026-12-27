@@ -369,10 +369,11 @@
 <polyline points='50.43,262.51 54.68,262.51 ' style='stroke-width: 0.53; stroke: #9AA6B5; stroke-linecap: butt;' />
 <text transform='translate(15.91,249.91) rotate(-90.00)' text-anchor='middle' style='font-size: 10.50px;fill: #374151; font-family: "Microsoft YaHei";' textLength='105.00px' lengthAdjust='spacingAndGlyphs'>速率（标准化值差分）</text>
 <text x='7.97' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='207.75px' lengthAdjust='spacingAndGlyphs'>月际与年际变化速率分布（155</text>
-<text x='220.19' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='15.00px' lengthAdjust='spacingAndGlyphs'>湖</text>
-<text x='239.66' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='11.42px' lengthAdjust='spacingAndGlyphs'>×</text>
-<text x='255.55' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='9.25px' lengthAdjust='spacingAndGlyphs'>4</text>
-<text x='269.27' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='45.00px' lengthAdjust='spacingAndGlyphs'>指标）</text>
+<text x='220.19' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='75.00px' lengthAdjust='spacingAndGlyphs'>个监测点位</text>
+<text x='299.66' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='11.42px' lengthAdjust='spacingAndGlyphs'>×</text>
+<text x='315.55' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='9.25px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text x='329.27' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='63.50px' lengthAdjust='spacingAndGlyphs'>指标，75</text>
+<text x='397.24' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='60.00px' lengthAdjust='spacingAndGlyphs'>个湖泊）</text>
 </g>
 </g>
 </svg>

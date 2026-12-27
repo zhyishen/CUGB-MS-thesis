@@ -131,7 +131,7 @@
 <text x='453.72' y='345.74' text-anchor='middle' style='font-size: 9.50px;fill: #4B5563; font-family: "Microsoft YaHei";' textLength='22.31px' lengthAdjust='spacingAndGlyphs'>2023</text>
 <text x='508.17' y='345.74' text-anchor='middle' style='font-size: 9.50px;fill: #4B5563; font-family: "Microsoft YaHei";' textLength='22.31px' lengthAdjust='spacingAndGlyphs'>2024</text>
 <text transform='translate(23.88,189.62) rotate(-90.00)' text-anchor='middle' style='font-size: 10.50px;fill: #374151; font-family: "Microsoft YaHei";' textLength='53.31px' lengthAdjust='spacingAndGlyphs'>水温（°C）</text>
-<text x='15.94' y='42.18' style='font-size: 9.40px;fill: #5F6B7A; font-family: "Microsoft YaHei";' textLength='254.44px' lengthAdjust='spacingAndGlyphs'>155 湖均值 · 阴影为 10–90% 区间 · 线性趋势 +0.2685 °C/年</text>
+<text x='15.94' y='42.18' style='font-size: 9.40px;fill: #5F6B7A; font-family: "Microsoft YaHei";' textLength='292.00px' lengthAdjust='spacingAndGlyphs'>155 个监测点位均值 · 阴影为 10–90% 区间 · 线性趋势 +0.2685 °C/年</text>
 <text x='15.94' y='27.29' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='20.36px' lengthAdjust='spacingAndGlyphs'>(a)</text>
 <text x='40.77' y='27.29' style='font-size: 15.00px; font-weight: bold;fill: #E69F00; font-family: "Microsoft YaHei";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>●</text>
 <text x='55.02' y='27.29' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='85.75px' lengthAdjust='spacingAndGlyphs'>水温（WT）</text>
@@ -190,7 +190,7 @@
 <text x='988.68' y='345.74' text-anchor='middle' style='font-size: 9.50px;fill: #4B5563; font-family: "Microsoft YaHei";' textLength='22.31px' lengthAdjust='spacingAndGlyphs'>2023</text>
 <text x='1043.13' y='345.74' text-anchor='middle' style='font-size: 9.50px;fill: #4B5563; font-family: "Microsoft YaHei";' textLength='22.31px' lengthAdjust='spacingAndGlyphs'>2024</text>
 <text transform='translate(550.99,189.62) rotate(-90.00)' text-anchor='middle' style='font-size: 10.50px;fill: #374151; font-family: "Microsoft YaHei";' textLength='78.94px' lengthAdjust='spacingAndGlyphs'>溶解氧（mg/L）</text>
-<text x='543.04' y='42.18' style='font-size: 9.40px;fill: #5F6B7A; font-family: "Microsoft YaHei";' textLength='267.95px' lengthAdjust='spacingAndGlyphs'>155 湖均值 · 阴影为 10–90% 区间 · 线性趋势 +0.0196 mg/L/年</text>
+<text x='543.04' y='42.18' style='font-size: 9.40px;fill: #5F6B7A; font-family: "Microsoft YaHei";' textLength='305.52px' lengthAdjust='spacingAndGlyphs'>155 个监测点位均值 · 阴影为 10–90% 区间 · 线性趋势 +0.0196 mg/L/年</text>
 <text x='543.04' y='27.29' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='21.67px' lengthAdjust='spacingAndGlyphs'>(b)</text>
 <text x='569.18' y='27.29' style='font-size: 15.00px; font-weight: bold;fill: #0072B2; font-family: "Microsoft YaHei";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>●</text>
 <text x='583.43' y='27.29' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='99.16px' lengthAdjust='spacingAndGlyphs'>溶解氧（DO）</text>
@@ -250,7 +250,7 @@
 <text x='508.17' y='691.90' text-anchor='middle' style='font-size: 9.50px;fill: #4B5563; font-family: "Microsoft YaHei";' textLength='22.31px' lengthAdjust='spacingAndGlyphs'>2024</text>
 <text x='287.89' y='705.37' text-anchor='middle' style='font-size: 10.50px;fill: #374151; font-family: "Microsoft YaHei";' textLength='21.00px' lengthAdjust='spacingAndGlyphs'>月份</text>
 <text transform='translate(23.88,535.78) rotate(-90.00)' text-anchor='middle' style='font-size: 10.50px;fill: #374151; font-family: "Microsoft YaHei";' textLength='68.44px' lengthAdjust='spacingAndGlyphs'>总氮（mg/L）</text>
-<text x='15.94' y='388.34' style='font-size: 9.40px;fill: #5F6B7A; font-family: "Microsoft YaHei";' textLength='265.05px' lengthAdjust='spacingAndGlyphs'>155 湖均值 · 阴影为 10–90% 区间 · 线性趋势 -0.0032 mg/L/年</text>
+<text x='15.94' y='388.34' style='font-size: 9.40px;fill: #5F6B7A; font-family: "Microsoft YaHei";' textLength='302.61px' lengthAdjust='spacingAndGlyphs'>155 个监测点位均值 · 阴影为 10–90% 区间 · 线性趋势 -0.0032 mg/L/年</text>
 <text x='15.94' y='373.45' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='19.44px' lengthAdjust='spacingAndGlyphs'>(c)</text>
 <text x='39.85' y='373.45' style='font-size: 15.00px; font-weight: bold;fill: #009E73; font-family: "Microsoft YaHei";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>●</text>
 <text x='54.10' y='373.45' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='82.09px' lengthAdjust='spacingAndGlyphs'>总氮（TN）</text>
@@ -313,7 +313,7 @@
 <text x='1043.13' y='691.90' text-anchor='middle' style='font-size: 9.50px;fill: #4B5563; font-family: "Microsoft YaHei";' textLength='22.31px' lengthAdjust='spacingAndGlyphs'>2024</text>
 <text x='822.86' y='705.37' text-anchor='middle' style='font-size: 10.50px;fill: #374151; font-family: "Microsoft YaHei";' textLength='21.00px' lengthAdjust='spacingAndGlyphs'>月份</text>
 <text transform='translate(550.99,535.78) rotate(-90.00)' text-anchor='middle' style='font-size: 10.50px;fill: #374151; font-family: "Microsoft YaHei";' textLength='68.44px' lengthAdjust='spacingAndGlyphs'>总磷（mg/L）</text>
-<text x='543.04' y='388.34' style='font-size: 9.40px;fill: #5F6B7A; font-family: "Microsoft YaHei";' textLength='265.05px' lengthAdjust='spacingAndGlyphs'>155 湖均值 · 阴影为 10–90% 区间 · 线性趋势 -0.0019 mg/L/年</text>
+<text x='543.04' y='388.34' style='font-size: 9.40px;fill: #5F6B7A; font-family: "Microsoft YaHei";' textLength='302.61px' lengthAdjust='spacingAndGlyphs'>155 个监测点位均值 · 阴影为 10–90% 区间 · 线性趋势 -0.0019 mg/L/年</text>
 <text x='543.04' y='373.45' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='21.66px' lengthAdjust='spacingAndGlyphs'>(d)</text>
 <text x='569.17' y='373.45' style='font-size: 15.00px; font-weight: bold;fill: #CC79A7; font-family: "Microsoft YaHei";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>●</text>
 <text x='583.42' y='373.45' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='79.23px' lengthAdjust='spacingAndGlyphs'>总磷（TP）</text>

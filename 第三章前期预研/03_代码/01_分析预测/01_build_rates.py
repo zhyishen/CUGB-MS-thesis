@@ -134,7 +134,7 @@ def fig_rate_distributions(rm, ra):
                 ax.set_ylabel("")
             ax.text(0.03, 0.96, f"SD = {v.std(ddof=1):.3f}\nP95|Δ| = {np.quantile(np.abs(v), 0.95):.3f}",
                     transform=ax.transAxes, va="top", fontsize=8.4, color="#4B5563")
-    fig.suptitle("月际与年际变化速率分布（155 湖 × 4 指标）", x=0.016, ha="left",
+    fig.suptitle("月际与年际变化速率分布（155 个监测点位 × 4 指标，75 个湖泊）", x=0.016, ha="left",
                  fontsize=16, fontweight="bold", y=1.015)
     fig.subplots_adjust(left=0.055, right=0.985, top=0.86, bottom=0.08, wspace=0.25, hspace=0.30)
     save_fig(fig, "fig02_rate_distributions.png")

@@ -54,8 +54,8 @@ for i, ind in enumerate(INDS):
     dlabel = "Δ≈0.000" if abs(delta) < 0.0005 else f"Δ={delta:+.3f}"
     a2.text(i + 0.03, max(ya, ys) + 0.105, dlabel, ha="center", va="bottom", fontsize=8.5, color="#238b45" if delta >= 0 else "#b2182b")
 a2.set_xticks(range(4)); a2.set_xticklabels([CN[i] for i in INDS], fontsize=12)
-a2.set_ylabel("逐湖组内 $R^2$ 中位数", fontsize=13)
-a2.set_title("(b) 时序模型：逐湖一步拟合 $R^2$ 中位数（含固定效应）", fontsize=14)
+a2.set_ylabel("逐点位组内 $R^2$ 中位数", fontsize=13)
+a2.set_title("(b) 时序模型：逐点位一步拟合 $R^2$ 中位数（含固定效应）", fontsize=14)
 a2.set_ylim(-0.08, 1.08); a2.set_xlim(-0.45, 3.45)
 a2.grid(axis="y", alpha=0.25)
 h2 = [Line2D([0], [0], marker="o", color="none", markerfacecolor="#fdae6b", markeredgecolor="#b35806", markersize=10, label="AR(1)"),

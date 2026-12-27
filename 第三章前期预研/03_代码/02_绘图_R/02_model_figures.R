@@ -46,7 +46,7 @@ p_annual <- rmse_panel(rmse_summary("annual"),
 p <- (p_month | p_annual) + plot_layout(guides = "collect") &
   theme(legend.position = "bottom", legend.title = element_blank())
 p <- p + plot_annotation(
-  title = "ETS、Kalman、TCN、PatchTST 的速率预测误差（155 湖；误差线为 95% CI）",
+  title = "ETS、Kalman、TCN、PatchTST 的速率预测误差（155 个监测点位，75 个湖泊；误差线为 95% CI）",
   theme = theme(plot.title = ggtext::element_markdown(face = "bold", size = 15,
                                           colour = "#111827"))
 )

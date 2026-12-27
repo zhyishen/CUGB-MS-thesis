@@ -119,7 +119,7 @@ def fig_cluster_map_pca():
                s=80, facecolors="none", edgecolors="#111827", linewidths=1.1, zorder=6)
     h, l = ax.get_legend_handles_labels()
     h.append(Line2D([0], [0], marker="o", color="none", markerfacecolor="none",
-                    markeredgecolor="#111827", markersize=8, label="孤立森林异常湖泊"))
+                    markeredgecolor="#111827", markersize=8, label="孤立森林异常监测点位"))
     ax.legend(handles=h, loc="lower left", fontsize=8.2, framealpha=0.94,
               borderpad=0.45, labelspacing=0.35, handletextpad=0.5)
     ax.set_title("(a) 动态类型的空间分布", loc="left", pad=20)
@@ -140,7 +140,7 @@ def fig_cluster_map_pca():
     ax.set_ylabel("PC2（17.7%）")
     ax.set_title("(b) 动态特征空间的 PCA 排序", loc="left")
     ax.legend(loc="upper right", fontsize=8.4, handletextpad=0.4)
-    fig.suptitle("155 个湖泊的动态变化类型：空间分布与特征空间", x=0.016, ha="left",
+    fig.suptitle("155 个监测点位（75 个湖泊）的动态变化类型：空间分布与特征空间", x=0.016, ha="left",
                  fontsize=16.5, fontweight="bold", y=1.01)
     save_fig(fig, "fig08_dynamic_type_map_pca.png")
 
@@ -176,7 +176,7 @@ def fig_profiles_anomalies():
     ax.set_yticks(y)
     ax.set_yticklabels(top.Site, fontsize=8.3)
     ax.set_xlabel("孤立森林异常评分（越大越异常）")
-    ax.set_title(f"(b) 孤立森林判定的异常湖泊（n={len(top)}）", loc="left", fontsize=12.5)
+    ax.set_title(f"(b) 孤立森林判定的异常监测点位（n={len(top)}）", loc="left", fontsize=12.5)
     for yi, v in zip(y, top.iso_score):
         ax.text(v + 0.0015, yi, f"{v:.3f}", va="center", fontsize=7.7, color="#374151")
     ax.set_xlim(0, top.iso_score.max() * 1.25)

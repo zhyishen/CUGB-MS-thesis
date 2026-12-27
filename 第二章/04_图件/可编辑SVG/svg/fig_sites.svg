@@ -660,14 +660,14 @@
 <rect x='11.96' y='68.39' width='732.09' height='439.56' style='stroke-width: 0.75; stroke: #D5DCE6;' />
 </g>
 <g clip-path='url(#cpMC4wMHw3NTYuMDB8MC4wMHw1MjUuNjA=)'>
-<rect x='22.94' y='429.98' width='180.99' height='34.02' style='stroke-width: 0.00; stroke: none; fill: #FFFFFF; fill-opacity: 0.90;' />
+<rect x='22.94' y='429.98' width='230.60' height='34.02' style='stroke-width: 0.00; stroke: none; fill: #FFFFFF; fill-opacity: 0.90;' />
 <rect x='22.94' y='429.98' width='21.26' height='17.01' style='stroke-width: 0.00; stroke: none; fill: #FFFFFF;' />
 <circle cx='33.57' cy='438.48' r='3.59' style='stroke-width: 0.35; stroke: #B8C0CC; fill: #B8C0CC;' />
 <rect x='22.94' y='446.99' width='21.26' height='17.01' style='stroke-width: 0.00; stroke: none; fill: #FFFFFF;' />
 <circle cx='33.57' cy='455.49' r='5.30' style='stroke-width: 0.35; stroke: #005A9C; fill: #005A9C;' />
 <text x='49.68' y='443.32' style='font-size: 12.80px; font-family: "Microsoft YaHei";' textLength='128.66px' lengthAdjust='spacingAndGlyphs'>未纳入分析（217 站）</text>
-<text x='49.68' y='460.33' style='font-size: 12.80px; font-family: "Microsoft YaHei";' textLength='154.25px' lengthAdjust='spacingAndGlyphs'>长序列分析湖泊（155 湖）</text>
-<text x='11.96' y='62.47' style='font-size: 11.50px;fill: #5F6B7A; font-family: "Microsoft YaHei";' textLength='288.81px' lengthAdjust='spacingAndGlyphs'>372 个监测站点中，155 个长序列湖泊纳入水质演变分析</text>
+<text x='49.68' y='460.33' style='font-size: 12.80px; font-family: "Microsoft YaHei";' textLength='203.86px' lengthAdjust='spacingAndGlyphs'>分析监测点位（155个，75个湖泊）</text>
+<text x='11.96' y='62.47' style='font-size: 11.50px;fill: #5F6B7A; font-family: "Microsoft YaHei";' textLength='371.31px' lengthAdjust='spacingAndGlyphs'>372 个监测站点中，155 个监测点位（隶属75个湖泊）纳入水质演变分析</text>
 <text x='11.96' y='45.97' style='font-size: 19.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='323.00px' lengthAdjust='spacingAndGlyphs'>全国湖泊水质监测站点与本章分析样本</text>
 </g>
 </g>

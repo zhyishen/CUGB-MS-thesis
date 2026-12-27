@@ -16,7 +16,7 @@ $env:R_LIBS_USER='C:\Users\zhyis\AppData\Local\R\win-library\4.6'
 - `fig01_rate_derivation.svg`：月际/年际速率构造（富水水库水温示例）
 - `fig02_rate_distributions.svg`：八面板速率小提琴/箱线分布
 - `fig03_fft_structure.svg`：频段功率构成与平均功率谱（加 Q25–Q75 带）
-- `fig04_model_rmse.svg`：五模型月际/年际预测 RMSE（湖泊级均值±95% CI）
+- `fig04_model_rmse.svg`：五模型月际/年际预测 RMSE（监测点位级均值±95% CI）
 - `fig05_forecast_examples.svg`：富水水温月际一步与年际 24 步示例
 - `fig06_annual_horizon_error.svg`：四指标 RMSE 随预测步长变化
 - `fig07_abrupt_response.svg`：极端月事件的 AUROC 热图与召回率

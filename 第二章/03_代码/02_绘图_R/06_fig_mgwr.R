@@ -37,7 +37,7 @@ for (j in seq_along(INDS)) {
           label.theme = element_text(size = 11.5)
         )
       ) +
-      labs(subtitle = sprintf("显著 %d 湖 · 不显著 %d 湖 · 局部系数范围 %.2g ～ %.2g",
+  labs(subtitle = sprintf("显著 %d 个 · 不显著 %d 个监测点位 · 局部系数范围 %.2g ～ %.2g",
                               nsig, 155 - nsig, rg[1], rg[2]))
   } else {
     p <- p +

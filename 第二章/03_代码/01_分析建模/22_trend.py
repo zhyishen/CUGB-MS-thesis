@@ -34,7 +34,7 @@ for ind in INDS:
           "p .01-.05", ((s.MK_P >= .01) & (s.MK_P < .05)).sum(),
           "mean|Z|", round(g.MK_Z.abs().mean(), 2),
           "slope range", round(g.sen_slope.min(), 4), round(g.sen_slope.max(), 4))
-print("\n=== national-mean series (155 lakes) ===")
+print("\n=== national-mean series (155 monitoring sites across 75 lakes) ===")
 for ind in INDS:
     m = panel.groupby("date")[ind].mean()
     x = (m.index.year + (m.index.month - 1) / 12).values
