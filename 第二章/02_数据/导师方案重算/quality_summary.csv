@@ -1,0 +1,5 @@
+﻿indicator,raw_missing,physical_anomaly,statistical_anomaly,A_missing_after_qc,B_imputed_cells,C_imputed_cells,endpoint_candidates
+WT,398,1,147,399,546,399,7
+DO,154,0,200,154,354,154,6
+TN,168,0,340,168,508,168,5
+TP,208,0,375,208,583,208,5

@@ -1,10 +1,36 @@
-# 第二章正式 R 图件（2026-12-20 定稿口径）
+# 第二章图件 SVG 底稿与重绘说明
 
-本目录的 `svg/` 是最终第二章（`f191393` 正文口径，趋势检验为原 AR(1) 预白化 MK＋Sen）由 R 4.6.2 / ggplot2 生成的 14 张可编辑矢量底稿。正式 220 dpi PNG 同时写入 `第二章/04_图件/正式PNG/`，由 `第二章/01_论文稿/chap02.tex` 直接引用；即文章的正式图现为 R 生成，不再是 Python 预览。
+本目录同时保存当前导师方案重算图件和 2026-12-20 旧版底稿。当前正文共引用 14 张图：其中 8 张新图在 `svg/导师方案_20261227/`，由 `第二章/03_代码/10_导师方案图件_R/01_render_revision_figures.R` 生成；另外 6 张保留图是站点图（图 2.2）及附录 C/D 的 MGWR、K-Means 图，仍使用旧路径。旧的 14 张图全部保留作历史追溯，但当前正文只引用其中这 6 张。
+
+当前 8 张新图的 220 dpi PNG 写入 `第二章/04_图件/正式PNG/导师方案_20261227/`，SVG 写入 `第二章/04_图件/可编辑SVG/svg/导师方案_20261227/`。
+
+## 当前正文图件对应
+
+| 当前图号 | 当前 PNG/SVG 位置 | R 脚本 |
+|---|---|---|
+| 2.1 分析流程 | `导师方案_20261227/fig_flow_A` | `10_导师方案图件_R/01_render_revision_figures.R` |
+| 2.2 站点与样本 | `正式PNG/fig_sites.png`；`svg/fig_sites.svg` | `02_绘图_R/02_fig_sites.R` |
+| 2.3 质控标记 | `导师方案_20261227/fig_quality_A` | `10_导师方案图件_R/01_render_revision_figures.R` |
+| 2.4 季节变化 | `导师方案_20261227/fig_seasonal_A` | 同上 |
+| 2.5 季节 Sen 空间 | `导师方案_20261227/fig_sen_A` | 同上 |
+| 2.6 方向稳定性 | `导师方案_20261227/fig_stability_A` | 同上 |
+| 2.7 方法、推断与质控敏感性 | `导师方案_20261227/fig_sensitivity_A` | 同上 |
+| 2.8 Global Moran 与 LISA | `导师方案_20261227/fig_lisa_A` | 同上 |
+| 2.9 嵌套增量与条件验证 | `导师方案_20261227/fig_star_increment_A` | 同上 |
+| 2.10–2.14 附录 C/D | `step3_mgwr/fig_mgwr_4in1`；`step5_cluster/fig_cluster_*` | `02_绘图_R/06_fig_mgwr.R`、`09_fig_cluster.R` |
+
+子图路径中的 `.png` 与 `.svg` 扩展名分别对应 `正式PNG/` 与 `可编辑SVG/svg/`；新图路径均在 `导师方案_20261227/` 子目录下。
 
 ## 生成
 
-在仓库根目录运行：
+当前 8 张新图，在仓库根目录运行：
+
+```powershell
+$env:R_LIBS_USER = 'C:\Users\zhyis\AppData\Local\R\win-library\4.6'
+& 'C:\Program Files\R\R-4.6.2\bin\Rscript.exe' '第二章\03_代码\10_导师方案图件_R\01_render_revision_figures.R'
+```
+
+保留的站点图及附录 C/D 图由旧 R 入口重新生成：
 
 ```powershell
 $env:R_LIBS_USER='C:\Users\zhyis\AppData\Local\R\win-library\4.6'
@@ -13,9 +39,9 @@ $env:R_LIBS_USER='C:\Users\zhyis\AppData\Local\R\win-library\4.6'
 
 若本会话已重新打开 PowerShell，R 的 bin 已加入用户 PATH，可直接 `Rscript`。脚本依赖和版本见 `第二章/03_代码/02_绘图_R/requirements_R.txt`。只刷新 SVG、不覆盖正式 PNG 时设 `$env:R_FIG_DRAFT_ONLY='1'`。
 
-## 图—源文件对应
+## 2026-12-20 旧版图号—脚本—SVG 对应（历史，仅供底稿追溯）
 
-| 文中图号 | 正式图路径（相对 `第二章/04_图件/正式PNG/`） | R 脚本 | SVG 底稿（相对本目录 `svg/`） |
+| 旧图号 | 正式图路径（相对 `第二章/04_图件/正式PNG/`） | R 脚本 | SVG 底稿（相对本目录 `svg/`） |
 |---|---|---|---|
 | 2.1 技术流程 | `fig_flow.png` | `11_fig_flow.R` | `fig_flow.svg` |
 | 2.2 站点与样本 | `fig_sites.png` | `02_fig_sites.R` | `fig_sites.svg` |
@@ -32,7 +58,7 @@ $env:R_LIBS_USER='C:\Users\zhyis\AppData\Local\R\win-library\4.6'
 | 2.13 波动特征散点 | `step5_cluster/fig_cluster_scatter.png` | `09_fig_cluster.R` | `step5_cluster/fig_cluster_scatter.svg` |
 | 2.14 同标尺模型比较 | `fig_model_cmp_v2.png` | `10_fig_model_cmp.R` | `fig_model_cmp_v2.svg` |
 
-## 与修订前 R 预览的区别
+## 2026-12-20 旧底稿的 R 实现说明（历史；不描述当前 8 张新图）
 
 - 趋势图按恢复后的 AR(1)-MK＋Sen 结果绘制，不再展示季节 HAC/FDR。
 - MGWR 图以官方 `mgwr 2.2.1` 最终 FDR 显著性和原 Sen 斜率局部系数为准（DO 132、TN 66、TP 85、WT 0 个显著）。

@@ -23,6 +23,7 @@ from lxml import etree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from chapter_parser import parse_chapter
 from tex_inline import segments, plain
+import tex_inline
 
 ARCHIVE_DOCX = Path(os.environ.get("CH2_TEMPLATE", "第二章/05_说明与校验/历史版本/archive/before_rerun_20261214/第二章.docx"))
 TEX = Path(os.environ.get("CH2_TEX", "第二章/01_论文稿/chap02.tex"))
@@ -35,9 +36,46 @@ WP = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
 M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 XML = "http://www.w3.org/XML/1998/namespace"
 
+# The archived Word template has these sixteen references in this order.  They
+# are re-used as formatted reference text, while the final citation numbers and
+# order are derived from the current chap02.tex.
+TEMPLATE_CITE_ORDER = [
+    "ma2020china", "gilarranz2022lakes", "mann1945trend", "kendall1975rank",
+    "sen1968slope", "hounslow2018wq", "yue2002prewhitening", "brunsdon1996gwr",
+    "fotheringham2002gwr", "fotheringham2017mgwr", "pfeifer1980starima",
+    "macqueen1967kmeans", "rousseeuw1987silhouette", "rousseeuw1993alternatives",
+    "cooley1965fft",
+]
+NEW_WORD_REFS = {
+    "oshan2019mgwr": "Oshan T. M., Li Z., Kang W., Wolf L. J., Fotheringham A. S. mgwr: A Python Implementation of Multiscale Geographically Weighted Regression for Investigating Process Spatial Heterogeneity and Scale. ISPRS International Journal of Geo-Information, 2019, 8, 269.",
+    "moran1950notes": "Moran P. A. P. Notes on Continuous Stochastic Phenomena. Biometrika, 1950, 37, 17–23.",
+    "anselin1995local": "Anselin L. Local Indicators of Spatial Association—LISA. Geographical Analysis, 1995, 27, 93–115.",
+    "hirsch1982seasonal": "Hirsch R. M., Slack J. R., Smith R. A. Techniques of Trend Analysis for Monthly Water Quality Data. Water Resources Research, 1982, 18, 107–121.",
+    "benjamini1995fdr": "Benjamini Y., Hochberg Y. Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing. Journal of the Royal Statistical Society: Series B (Methodological), 1995, 57, 289–300.",
+    "benjamini2001control": "Benjamini Y., Yekutieli D. The Control of the False Discovery Rate in Multiple Testing under Dependency. The Annals of Statistics, 2001, 29, 1165–1188.",
+    "hirsch1984nonparametric": "Hirsch R. M., Slack J. R. A Nonparametric Trend Test for Seasonal Data with Serial Dependence. Water Resources Research, 1984, 20, 727–732.",
+    "hamed1998modified": "Hamed K. H., Rao A. R. A Modified Mann-Kendall Trend Test for Autocorrelated Data. Journal of Hydrology, 1998, 204, 182–196.",
+    "newey1987hac": "Newey W. K., West K. D. A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix. Econometrica, 1987, 55, 703–708.",
+}
+
 
 def tag(el):
     return etree.QName(el).localname
+
+
+def citation_order(path):
+    """Return citation keys in first-appearance order from the current chapter."""
+    text = Path(path).read_text(encoding="utf-8")
+    found = []
+    for line in text.splitlines():
+        if line.lstrip().startswith("%"):
+            continue
+        for group in re.findall(r"\\cite\{([^}]*)\}", line):
+            for key in group.split(","):
+                key = key.strip()
+                if key and key not in found:
+                    found.append(key)
+    return found
 
 
 def get_style_id(p):
@@ -202,6 +240,9 @@ def staticize_toc(body, old_toc_paras, blocks):
 
 
 def main():
+    cite_order = citation_order(TEX)
+    tex_inline.CITE_ORDER = cite_order
+    tex_inline.CITE_NUM = {k: i + 1 for i, k in enumerate(cite_order)}
     blocks, label_map = parse_chapter(str(TEX))
     doc = Document(str(ARCHIVE_DOCX))
     body = doc.element.body
@@ -310,8 +351,43 @@ def main():
         "tab:cmp_spatial", "tab:cmp_temporal", "tab:method_compare",
     ]
     eq_templates = dict(zip(old_eq_labels, eq_tpls))
-    figure_templates = dict(zip(old_fig_labels, figure_pairs))
-    table_templates = dict(zip(old_tab_labels, table_pairs))
+    figure_templates_old = dict(zip(old_fig_labels, figure_pairs))
+    table_templates_old = dict(zip(old_tab_labels, table_pairs))
+    # New figure/table labels in the recalculated chapter are mapped to the
+    # archived template slots with the same layout (templates themselves are
+    # generic image/table shells; captions and cell content are rebuilt).
+    figure_label_map = {
+        "fig:flow": "fig:flow",
+        "fig:sites": "fig:sites",
+        "fig:quality": "fig:preprocess",
+        "fig:seasonal": "fig:ts_all",
+        "fig:sen_map": "fig:mk_all",
+        "fig:stability": "fig:sen_all",
+        "fig:sensitivity": "fig:starima_all",
+        "fig:lisa": "fig:starima_example",
+        "fig:star_increment": "fig:model_cmp",
+        "fig:mgwr_all": "fig:mgwr_all",
+        "fig:cluster_map": "fig:cluster_map",
+        "fig:cluster_series": "fig:cluster_series",
+        "fig:cluster_seasonal": "fig:cluster_seasonal",
+        "fig:cluster_scatter": "fig:cluster_scatter",
+    }
+    table_label_map = {
+        "tab:quality": "tab:preprocessing",
+        "tab:seasonal_sen": "tab:mk",
+        "tab:method_sensitivity": "tab:starima",
+        "tab:basin": "tab:cmp_temporal",
+        "tab:star_nested": "tab:method_compare",
+        "tab:mgwr": "tab:mgwr",
+        "tab:cmp_spatial": "tab:cmp_spatial",
+        "tab:cluster": "tab:cluster",
+    }
+    figure_templates = {
+        new: figure_templates_old[old] for new, old in figure_label_map.items()
+    }
+    table_templates = {
+        new: table_templates_old[old] for new, old in table_label_map.items()
+    }
 
     # citation run rPr from an old body paragraph
     citation_rpr = None
@@ -384,6 +460,15 @@ def main():
             if not b.get("label") or b["label"] not in eq_templates:
                 raise RuntimeError(f"equation template label not found: {b.get('label')}")
             p = deepcopy(eq_templates[b["label"]])
+            number_nodes = [
+                t for t in p.iter(qn("w:t"))
+                if t.text and re.fullmatch(r"\(\d+\.\d+\)", t.text.strip())
+            ]
+            if len(number_nodes) != 1:
+                raise RuntimeError(
+                    f"equation number text not uniquely found for {b['label']}: {len(number_nodes)}"
+                )
+            number_nodes[0].text = f"({b['number']})"
             # Equation templates come from CH2_TEMPLATE.  Its STAR(1) equation was
             # patched to the fixed-effects specification used by the final text.
             new_chapter.append(p)
@@ -494,9 +579,14 @@ def main():
             # Final-layout column widths (twips; total 8505 = original text width)
             # for tables whose revised headings/values need a different balance.
             custom_widths = {
+                "tab:quality": [3500, 5005],
+                "tab:seasonal_sen": [1500, 2150, 1300, 1000, 850, 1705],
+                "tab:method_sensitivity": [1705, 1700, 1700, 1700, 1700],
+                "tab:basin": [650, 900, 850, 750, 750, 750, 2405, 1450],
+                "tab:star_nested": [1000, 2000, 2400, 3105],
                 "tab:mgwr": [550, 950, 950, 750, 1000, 1600, 2705],
                 "tab:cmp_spatial": [650, 850, 820, 1050, 1100, 800, 1785, 1450],
-                "tab:cmp_temporal": [500, 1050, 900, 780, 780, 2250, 1120, 1125],
+                "tab:cluster": [2000, 2500, 4005],
             }
             if b["label"] in custom_widths:
                 widths = custom_widths[b["label"]]
@@ -570,20 +660,28 @@ def main():
 
     # ---- bibliography ----
     bibps = [p for p in doc.paragraphs if p.style is not None and p.style.name == "Bibliography"]
-    # doc.paragraphs excludes TOC sdt content; references are normal body paragraphs.
-    if len(bibps) not in (15, 16):
+    # The archived template retains the old reference list (in the old citation
+    # order) and supplies the paragraph style.  Reorder the original entries
+    # and add the new methodological references according to the final chapter's
+    # actual first-citation order, so Word and LaTeX share the same numbering.
+    if len(bibps) != len(TEMPLATE_CITE_ORDER):
         raise RuntimeError("unexpected bibliography paragraph count: " + str(len(bibps)))
-    ref16 = ("Oshan T. M., Li Z., Kang W., Wolf L. J., Fotheringham A. S. "
-             "mgwr: A Python Implementation of Multiscale Geographically Weighted Regression "
-             "for Investigating Process Spatial Heterogeneity and Scale. "
-             "ISPRS International Journal of Geo-Information, 2019, 8, 269.")
-    rpr = make_rpr_from_template(bibps[-1]._p)
-    if len(bibps) == 15:
-        p16 = deepcopy(bibps[-1]._p)
-        set_paragraph_text(p16, "[16] " + ref16, rpr)
-        bibps[-1]._p.addnext(p16)
-    else:
-        set_paragraph_text(bibps[-1]._p, "[16] " + ref16, rpr)
+    refs = {}
+    for key, p in zip(TEMPLATE_CITE_ORDER, bibps):
+        refs[key] = re.sub(r"^\[\d+\]\s*", "", p_text(p._p).strip())
+    refs.update(NEW_WORD_REFS)
+    missing_refs = [k for k in cite_order if k not in refs]
+    if missing_refs:
+        raise RuntimeError("bibliography text missing for: " + ", ".join(missing_refs))
+    ref_template = deepcopy(bibps[0]._p)
+    rpr = make_rpr_from_template(bibps[0]._p)
+    for p in bibps:
+        body.remove(p._p)
+    bib_index = list(body).index(bib_heading)
+    for offset, key in enumerate(cite_order):
+        newp = deepcopy(ref_template)
+        set_paragraph_text(newp, f"[{offset + 1}] {refs[key]}", rpr)
+        body.insert(bib_index + 1 + offset, newp)
 
     # ---- figure list and table list ----
     figs = [b for b in blocks if b["type"] == "figure"]

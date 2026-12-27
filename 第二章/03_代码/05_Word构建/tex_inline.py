@@ -5,10 +5,13 @@ from chapter_parser import find_matching
 
 CITE_ORDER = [
     "ma2020china", "gilarranz2022lakes", "mann1945trend", "kendall1975rank",
-    "sen1968slope", "hounslow2018wq", "yue2002prewhitening", "brunsdon1996gwr",
-    "fotheringham2002gwr", "fotheringham2017mgwr", "pfeifer1980starima",
-    "macqueen1967kmeans", "rousseeuw1987silhouette",
-    "rousseeuw1993alternatives", "cooley1965fft", "oshan2019mgwr",
+    "sen1968slope", "hounslow2018wq", "yue2002prewhitening", "moran1950notes",
+    "anselin1995local", "pfeifer1980starima", "rousseeuw1993alternatives",
+    "hirsch1982seasonal", "benjamini1995fdr", "benjamini2001control",
+    "hirsch1984nonparametric", "hamed1998modified", "newey1987hac",
+    "fotheringham2017mgwr", "brunsdon1996gwr", "fotheringham2002gwr",
+    "oshan2019mgwr", "cooley1965fft", "macqueen1967kmeans",
+    "rousseeuw1987silhouette",
 ]
 CITE_NUM = {k: i + 1 for i, k in enumerate(CITE_ORDER)}
 

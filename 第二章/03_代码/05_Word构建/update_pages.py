@@ -81,7 +81,7 @@ def main(docx_in, page_map, docx_out):
             if t == "表清单":
                 state = "tab"
                 continue
-            if t == "第一章 绪论" or t == "第二章 湖泊水质演变趋势的时空特征分析":
+            if t == "第一章 绪论" or t.startswith("第二章"):
                 state = None
         if state and p.style.name == "Body Text":
             txt = p.text
