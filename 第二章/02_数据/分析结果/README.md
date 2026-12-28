@@ -1,6 +1,6 @@
-# 第二章 2026-12-20 旧 B 方案基线分析输出（历史，仅供附录 C/D 审计）
+# 第二章 2026-12-20 旧 B 方案基线分析输出（历史，仅供附录 C 审计、旧站点聚类底稿与一致性核对）
 
-> **时效说明（2026-12-27 更新）：** 导师 2026-12-23 复核后的重算已经完成。当前趋势、稳定性、空间自相关、FE/AR/STAR 嵌套与时间验证的正式输出在 [导师方案重算/](../导师方案重算/README.md)，当前方法说明见 [第二章导师方案重算说明_20261227.md](../../05_说明与校验/第二章导师方案重算说明_20261227.md)。本目录只保留 2026-12-20 旧 B 方案基线，用于附录 C、D 的 MGWR/GWR、K-Means 方法审计，以及 `04_star_analysis.py` 对标准化面板的数值一致性核对；**不能再用作第二章当前主推断**，尤其不能用本目录旧 AR(1)-MK 趋势或旧 STAR 留出验证替代新结果。
+> **时效说明（2026-12-27 更新，2026-12-28 补记）：** 导师 2026-12-23 复核后的重算已经完成。当前趋势、稳定性、空间自相关、FE/AR/STAR 嵌套、时间验证和 75 湖泊层级聚类输出的正式结果在 [导师方案重算/](../导师方案重算/README.md)，当前方法说明见 [第二章导师方案重算说明_20261227.md](../../05_说明与校验/第二章导师方案重算说明_20261227.md)。本目录只保留 2026-12-20 旧 B 方案基线，用于附录 C 的 MGWR/GWR 方法审计、原站点级聚类底稿，以及 `04_star_analysis.py` 对标准化面板的数值一致性核对；**不能再用作第二章当前主推断**，尤其不能用本目录旧 AR(1)-MK 趋势、旧 STAR 留出验证或旧站点级聚类替代新结果。
 
 本目录由 `第二章/03_代码/01_分析建模/` 中的脚本重新计算。**2026-12-20 旧口径：应作者要求，趋势检验恢复原 AR(1) 预白化 Mann-Kendall＋Sen；MGWR/GWR、STAR(1)、聚类的修订保留。** 更早的旧基线（2026-12-14 版、随机留出）保存在 `analysis_output/revision_20261220/baseline/data_revised/`（本地备份，不入库）和 Git 历史提交 `21b06f5`。本轮中途曾试算的 HAC/FDR 趋势结果没有进入旧定稿，也不得与当前 `trend_matrix.csv` 混用。
 
@@ -25,7 +25,7 @@
 | `starima_coefficients.csv`、`starima_r2_by_lake.csv`、`starima_fitted.csv`、`model_compare_temporal.csv` | 本轮新 STAR(1)/AR(1) 口径保留：二者均含日历月与站点固定效应，系数标准误按站点聚类；R² 为组内口径；2023 一步留出重估全部系数（含固定效应） |
 | `gwr_summary.csv`、`mgwr_summary.csv`、`mgwr_tvalues.csv` | 官方 `mgwr` 2.2.1 的 GWR/MGWR，使用原始量纲 Sen 斜率/月（未季节调整）作因变量；Albers 等面积投影（km），自适应双平方核，AICc；局部斜率作逐指标 BH-FDR |
 | `model_compare_spatial.csv` | OLS/GWR/MGWR 全样本 R²、调整 R²、AICc、ENP、RMSE；`test_R2`/`test_RMSE` 为 K-Means 空间分块交叉验证（8 块 × 3 套种子 42/43/44）的均值及标准差。MGWR 测试预测由训练折拟合系数曲面近似得到 |
-| `cluster_features.csv`、`cluster_results.csv`、`cluster_feature_means.csv`、`cluster_k_selection.csv`、`cluster_summary.json`、`cluster_stability.csv`、`cluster_seed_stability.csv` | 8 维去冗余探索性聚类：四项原 Sen 斜率/年＋四项归一化序列月际差分标准差；k=2..8 轮廓系数、探索性 k=2 低/高波动分组、100 次湖泊 Bootstrap 与 6 个种子 ARI |
+| `cluster_features.csv`、`cluster_results.csv`、`cluster_feature_means.csv`、`cluster_k_selection.csv`、`cluster_summary.json`、`cluster_stability.csv`、`cluster_seed_stability.csv` | 2026-12-20 旧站点层级聚类（历史底稿）：四项原 Sen 斜率/年＋四项归一化序列月际差分标准差；100 次站点层级 Bootstrap 与 6 个种子 ARI；现附录 D 已改为 75 个湖泊的 A 方案层级聚类，当前文件在 `../导师方案重算/cluster_lake_*` |
 
 ## 复现命令
 

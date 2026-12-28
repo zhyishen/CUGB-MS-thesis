@@ -586,7 +586,7 @@ def main():
                 "tab:star_nested": [1000, 2000, 2400, 3105],
                 "tab:mgwr": [550, 950, 950, 750, 1000, 1600, 2705],
                 "tab:cmp_spatial": [650, 850, 820, 1050, 1100, 800, 1785, 1450],
-                "tab:cluster": [2000, 2500, 4005],
+                "tab:cluster": [3300, 2650, 2555],
             }
             if b["label"] in custom_widths:
                 widths = custom_widths[b["label"]]

@@ -59,6 +59,23 @@
 | `star_strict_validation_155.csv` | 固定 155 站的 2023 年一步滚动与 12 步递推时间验证汇总 |
 | `star_strict_predictions_155.csv` | 上述验证的逐站逐月预测长表 |
 
+### 湖泊层级探索性聚类（Appendix D）
+
+本组文件以 **75 个候选水体**为观测单位，基于 A 方案实际观测构造湖泊月序列和 8 维特征；与站点层级的趋势、Moran/LISA 和 STAR 推断区分。聚类仅作探索性描述。
+
+| 文件 | 内容 |
+|---|---|
+| `cluster_lake_results.csv` | 75 个湖泊的聚类归属、标签、湖内站点数和按站内坐标中位数定位的质心 |
+| `cluster_lake_features.csv` | 75 个湖泊的 8 维特征：4 项 A 方案季节 Sen 斜率和 4 项湖泊归一化月序列月际差分标准差 |
+| `cluster_lake_monthly.csv` | 75×96×4 湖泊—指标—月长表，含原始湖泊月中位值、归一化值、参与站点数和所属聚类 |
+| `cluster_lake_k_selection.csv` | k=2..8 的轮廓系数与簇内平方和；k=2 最高（0.215） |
+| `cluster_lake_feature_means.csv`、`cluster_lake_cohen_d.csv` | 低/高波动组的 8 维均值和组间标准化均值差 |
+| `cluster_lake_stability.csv`、`cluster_lake_seed_stability.csv`、`cluster_lake_bootstrap.csv` | 固定种子、6 个随机种子与 100 次湖泊层级 Bootstrap 的稳定性结果 |
+| `cluster_lake_sensitivity.csv`、`cluster_lake_feature_sensitivity_site_median.csv` | 以“湖内站点特征中位数”替代“湖泊月序列”汇总后的敏感性对照 |
+| `cluster_lake_summary.json` | 样本、覆盖规则、k 选择、稳定性与敏感性摘要 |
+
+主规则在每个水体×指标×月至少有一半站点有效时，以站内中位数定义湖泊月值。75×96×4=28,800 个单元中最终 28,255 个有效；A 方案不插值。聚类结果为低波动组 44 个湖泊（104 站）和高波动组 31 个湖泊（51 站）；轮廓系数 0.215，湖泊 Bootstrap ARI 中位数为 0.493、5% 分位为 0.024，仅 27% 重采样 ARI≥0.75。替代汇总口径下为 40/35 个湖泊，与主解 ARI=0.795。分组不稳定，只作探索性描述。
+
 ### 月度和年度描述
 
 - `monthly_series_A.csv`：155 站×96 月的 A 方案逐月序列（长表）。
@@ -73,4 +90,4 @@
 
 ## 复现
 
-完整运行顺序和依赖见 [09_导师方案重算/README.md](../../03_代码/09_导师方案重算/README.md)。本目录由 `01_build_schemes.py` 直接读取原始数据后生成，其余脚本按依赖顺序读写；R 图件由 [10_导师方案图件_R/README.md](../../03_代码/10_导师方案图件_R/README.md) 的入口生成。旧 [分析结果/](../分析结果/README.md) 是 2026-12-20 的 B 方案基线，仅保留作附录 C、D 方法审计，不再作为当前主结论。
+完整运行顺序和依赖见 [09_导师方案重算/README.md](../../03_代码/09_导师方案重算/README.md)。本目录由 `01_build_schemes.py` 直接读取原始数据后生成，其余脚本按依赖顺序读写；R 图件由 [10_导师方案图件_R/README.md](../../03_代码/10_导师方案图件_R/README.md) 的入口生成。旧 [分析结果/](../分析结果/README.md) 是 2026-12-20 的 B 方案基线，仅保留作附录 C 的 MGWR/GWR 方法审计及原站点层级聚类底稿，不再作为当前主结论。
