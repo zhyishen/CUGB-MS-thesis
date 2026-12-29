@@ -9,119 +9,10 @@ ind_cn_title <- function(ind) {
          IND_CN[[ind]], "（", ind, "）")
 }
 
-# ===========================================================================
-# 1. Updated analysis-flow diagram
-# ===========================================================================
-top <- tibble::tribble(
-  ~id, ~xmin, ~xmax, ~ymin, ~ymax, ~title, ~accent, ~fill, ~border,
-  "01", 2.0, 24.0, 80.0, 98.0, "数据基础", "#2166AC", "#F4F8FC", "#D6E2EF",
-  "02", 26.5, 48.5, 80.0, 98.0, "长序列样本", "#1B7F5A", "#F2FAF6", "#D0E7DB",
-  "03", 51.0, 73.0, 80.0, 98.0, "A方案质控", "#A56716", "#FFF9EE", "#EEDDBB",
-  "04", 75.5, 97.5, 80.0, 98.0, "趋势与稳定性", "#7A4C8A", "#FAF5FB", "#E3D4EA"
-)
-methods <- tibble::tribble(
-  ~id, ~xmin, ~xmax, ~ymin, ~ymax, ~title, ~accent, ~fill, ~border,
-  "A", 2.0, 32.0, 47.0, 65.0, "空间分异与空间自相关", "#2166AC", "#F4F8FC", "#D6E2EF",
-  "B", 35.0, 65.0, 47.0, 65.0, "FE → AR → STAR 嵌套", "#7A4C8A", "#FAF5FB", "#E3D4EA",
-  "C", 68.0, 98.0, 47.0, 65.0, "增量价值与稳健性", "#1B7F5A", "#F2FAF6", "#D0E7DB"
-)
-body_lines <- tibble::tribble(
-  ~id, ~line,
-  "01", "372 个监测站点",
-  "01", "2016—2023 · 96 个月",
-  "02", "155 个监测站点 · 75 个湖泊",
-  "02", "首末实测 · 缺失 ≤ 12 个月",
-  "03", "站点物理越界置缺；统计异常标记",
-  "03", "A/B/C → 湖泊月度中位（≥半数站点）",
-  "04", "湖泊层级同月跨年 Sen 斜率",
-  "04", "逐年剔除 · 整年置换 · BH-FDR",
-  "A", "湖泊流域对比 · Global Moran · 探索性 LISA",
-  "A", "K=3/5/8/10 与同流域权重",
-  "B", "湖泊与日历月固定效应",
-  "B", "本站/邻站滞后 · 稳健标准误",
-  "C", "嵌套组内 R² 增量 · 严格时间验证",
-  "C", "K 值 / 同流域 / 稳健标准误敏感性"
-)
-boxes <- bind_rows(top, methods)
-body <- body_lines |>
-  left_join(boxes |> select(id, xmin, xmax, ymin, ymax), by = "id") |>
-  group_by(id) |>
-  mutate(y = seq(ymax[1] - 8.8, ymin[1] + 4.4, length.out = n())) |>
-  ungroup()
-
-p_flow <- ggplot() +
-  coord_cartesian(xlim = c(0, 100), ylim = c(9.5, 100), expand = FALSE) +
-  theme_void(base_family = FONT) +
-  theme(plot.margin = margin(5, 6, 5, 6))
-for (i in seq_len(nrow(boxes))) {
-  b <- boxes[i, ]
-  p_flow <- p_flow + annotation_custom(
-    grid::roundrectGrob(
-      r = unit(2.3, "mm"),
-      gp = grid::gpar(fill = b$fill, col = b$border, lwd = 0.65)
-    ),
-    xmin = b$xmin, xmax = b$xmax, ymin = b$ymin, ymax = b$ymax
-  )
-  p_flow <- p_flow + annotation_custom(
-    grid::rectGrob(gp = grid::gpar(fill = b$accent, col = NA)),
-    xmin = b$xmin + 1.8, xmax = b$xmin + 9.0,
-    ymin = b$ymax - 0.8, ymax = b$ymax - 0.25
-  )
-}
-p_flow <- p_flow +
-  geom_text(data = boxes, aes(x = xmin + 3.0, y = ymax - 3.2, label = id),
-            hjust = 0, size = 5.7, family = FONT, fontface = "bold", colour = "#8FA5BE") +
-  geom_text(data = boxes, aes(x = (xmin + xmax) / 2, y = ymax - 3.2, label = title),
-            size = 4.25, family = FONT, fontface = "bold", colour = "#172033") +
-  geom_text(data = body, aes(x = (xmin + xmax) / 2, y = y, label = line),
-            size = 3.45, family = FONT, colour = "#3E4C5E") +
-  annotation_custom(
-    grid::roundrectGrob(r = unit(2.3, "mm"),
-                        gp = grid::gpar(fill = "#173A5E", col = "#173A5E", lwd = 0.65)),
-    xmin = 4, xmax = 96, ymin = 12.2, ymax = 31
-  ) +
-  annotate("text", x = 50, y = 25.2, label = "三项核心问题导向的综合判断",
-           family = FONT, fontface = "bold", size = 4.9, colour = "white") +
-  annotate("text", x = 50, y = 18.0,
-           label = "指标与区域差异 · 趋势识别可靠性 · 地理邻近信息的增量建模价值",
-           family = FONT, size = 3.55, colour = "#EAF1F8") +
-  annotate("segment", x = 24.25, xend = 26.25, y = 89.0, yend = 89.0,
-           colour = "#7A8DA3", linewidth = 0.55,
-           arrow = grid::arrow(length = unit(0.09, "in"), type = "closed")) +
-  annotate("segment", x = 48.75, xend = 50.75, y = 89.0, yend = 89.0,
-           colour = "#7A8DA3", linewidth = 0.55,
-           arrow = grid::arrow(length = unit(0.09, "in"), type = "closed")) +
-  annotate("segment", x = 73.25, xend = 75.25, y = 89.0, yend = 89.0,
-           colour = "#7A8DA3", linewidth = 0.55,
-           arrow = grid::arrow(length = unit(0.09, "in"), type = "closed")) +
-  annotate("segment", x = 86.5, xend = 86.5, y = 80.0, yend = 73.2,
-           colour = "#7A8DA3", linewidth = 0.55) +
-  annotate("segment", x = 17, xend = 86.5, y = 73.2, yend = 73.2,
-           colour = "#7A8DA3", linewidth = 0.55) +
-  annotate("segment", x = 17, xend = 17, y = 73.2, yend = 65.2,
-           colour = "#7A8DA3", linewidth = 0.55,
-           arrow = grid::arrow(length = unit(0.09, "in"), type = "closed")) +
-  annotate("segment", x = 50, xend = 50, y = 73.2, yend = 65.2,
-           colour = "#7A8DA3", linewidth = 0.55,
-           arrow = grid::arrow(length = unit(0.09, "in"), type = "closed")) +
-  annotate("segment", x = 83, xend = 83, y = 73.2, yend = 65.2,
-           colour = "#7A8DA3", linewidth = 0.55,
-           arrow = grid::arrow(length = unit(0.09, "in"), type = "closed")) +
-  annotate("segment", x = 17, xend = 17, y = 47.0, yend = 39.2,
-           colour = "#7A8DA3", linewidth = 0.55) +
-  annotate("segment", x = 83, xend = 83, y = 47.0, yend = 39.2,
-           colour = "#7A8DA3", linewidth = 0.55) +
-  annotate("segment", x = 50, xend = 50, y = 47.0, yend = 39.2,
-           colour = "#7A8DA3", linewidth = 0.55) +
-  annotate("segment", x = 17, xend = 83, y = 39.2, yend = 39.2,
-           colour = "#7A8DA3", linewidth = 0.55) +
-  annotate("segment", x = 50, xend = 50, y = 39.2, yend = 31.3,
-           colour = "#7A8DA3", linewidth = 0.55,
-           arrow = grid::arrow(length = unit(0.09, "in"), type = "closed"))
-save_png(p_flow, file.path(out_dir, "fig_flow_A.png"), width = 10, height = 6.1, dpi = 220)
+# 1. Analysis-flow diagram removed from the current chapter (2026-12-29).
 
 # ===========================================================================
-# 2. Data-quality counts (A/B/C schemes)
+# 2. Data-quality counts (single observed-data scheme)
 # ===========================================================================
 qs <- read_sci("lake_quality_summary.csv")
 qs_long <- qs |>
@@ -143,14 +34,14 @@ p_quality <- ggplot(qs_long, aes(indicator, n, fill = type)) +
                                "有效站点不足半数" = "#D97706")) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
   labs(
-    title = "75 个湖泊 A 方案月值的缺失构成",
-    subtitle = "站点物理越界置缺、统计异常保留标记；湖泊月值在有效站点≥半数时取中位；B/C 为敏感性方案",
+    title = "75 个湖泊月值的缺测构成",
+    subtitle = "站点物理越界置缺、统计异常保留标记；湖泊月值在有效站点≥半数时取中位；缺测不作插补",
     x = NULL, y = "湖泊—指标—月单元数", fill = NULL
   )
 save_png(p_quality, file.path(out_dir, "fig_quality_A.png"), width = 10, height = 5.5, dpi = 220)
 
 # ===========================================================================
-# 3. Seasonal and interannual series under A
+# 3. Seasonal and interannual series
 # ===========================================================================
 ms <- read_sci("monthly_series_A.csv") |>
   mutate(date = as.Date(date), indicator = factor(indicator, levels = INDS))
@@ -263,7 +154,7 @@ p_stab <- ggplot(stab, aes(indicator, n, fill = sign)) +
 save_png(p_stab, file.path(out_dir, "fig_stability_A.png"), width = 11.5, height = 6.2, dpi = 220)
 
 # ===========================================================================
-# 6. Trend-method and preprocessing sensitivity
+# 6. Trend-method and inference sensitivity
 # ===========================================================================
 method_map <- c(
   M1_raw_MK = "原始MK", M2_simple_PW = "简单PW", M3_TFPW = "TFPW",
@@ -295,48 +186,14 @@ pa <- ggplot(method_all, aes(method, n, colour = indicator, group = indicator)) 
   scale_y_continuous(limits = c(0, 80), breaks = seq(0, 75, 25),
                      expand = expansion(mult = c(0, 0.03))) +
   labs(
-    title = "(a) 不同趋势检验与多重校正下 q75 < 0.05 的湖泊数",
+    title = "不同趋势检验与多重校正下 q75 < 0.05 的湖泊数",
     subtitle = "五种MK敏感性方法、整年置换及跨月协方差校正；每指标一个检验族（75个湖泊）",
     x = NULL, y = "显著湖泊数"
   ) +
   theme(axis.text.x = element_text(angle = 32, hjust = 1, size = 8.0),
         strip.text = element_text(size = 9.3))
 
-sens <- read_sci("processing_sensitivity_by_series.csv")
-wide <- sens |>
-  select(waterbody_id, indicator, scheme, diff_sd) |>
-  pivot_wider(names_from = scheme, values_from = diff_sd) |>
-  transmute(waterbody_id, indicator,
-            B = B / A, C_scheme = C / A) |>
-  pivot_longer(c(B, C_scheme), names_to = "scheme", values_to = "ratio") |>
-  mutate(indicator = factor(indicator, levels = INDS),
-         scheme = factor(scheme, levels = c("B", "C_scheme"),
-                         labels = c("B方案 / A方案", "C方案 / A方案")))
-med <- sens |>
-  select(waterbody_id, indicator, scheme, diff_sd) |>
-  pivot_wider(names_from = scheme, values_from = diff_sd) |>
-  transmute(waterbody_id, indicator, B = B / A, C_scheme = C / A) |>
-  pivot_longer(c(B, C_scheme), names_to = "scheme", values_to = "ratio") |>
-  group_by(indicator, scheme) |>
-  summarise(med = median(ratio), .groups = "drop") |>
-  mutate(scheme = factor(scheme, levels = c("B", "C_scheme"),
-                         labels = c("B方案 / A方案", "C方案 / A方案")))
-pb <- ggplot(wide, aes(indicator, ratio, fill = scheme)) +
-  geom_hline(yintercept = 1, colour = "#4B5563", linewidth = 0.35, linetype = "dashed") +
-  geom_boxplot(outlier.size = 0.35, linewidth = 0.35, width = 0.58,
-               colour = "#45515F") +
-  geom_point(data = med, aes(indicator, med), inherit.aes = FALSE,
-             shape = 18, size = 2.1, colour = "#111827") +
-  scale_fill_manual(values = c("B方案 / A方案" = "#E08214",
-                               "C方案 / A方案" = "#8073AC")) +
-  labs(
-    title = "(b) B/C处理方案对月际差分标准差的影响",
-    subtitle = "逐湖比值；菱形为该组中位数；B方案对TN、TP的湖泊月际波动压缩更明显",
-    x = NULL, y = "相对于A方案的月际差分标准差比值", fill = NULL
-  ) +
-  theme(axis.text.x = element_text(size = 10.5))
-p_sens <- pa / pb + plot_layout(heights = c(1.15, 1))
-save_png(p_sens, file.path(out_dir, "fig_sensitivity_A.png"), width = 14.5, height = 10.2, dpi = 220)
+save_png(pa, file.path(out_dir, "fig_sensitivity_A.png"), width = 14.5, height = 6.2, dpi = 220)
 
 # ===========================================================================
 # 7. Exploratory LISA maps and global Moran annotation
@@ -424,7 +281,7 @@ pa2 <- ggplot(k5, aes(model, R2_within, colour = indicator, group = indicator)) 
   scale_y_continuous(breaks = seq(0, 1, 0.2), limits = c(-0.02, 1.02)) +
   labs(
     title = "(a) 嵌套模型的组内 R²",
-    subtitle = "B方案湖泊完整归一化面板，同一转移集 n=7,125（75个湖泊）",
+    subtitle = "75个湖泊的观测完整转移行；K5下各指标n=6,161/6,702/6,710/6,636",
     x = "逐步加入的结构", y = "组内 R²"
   )
 
@@ -441,7 +298,7 @@ pb2 <- ggplot(delta, aes(indicator, delta, fill = indicator)) +
                      expand = expansion(mult = c(0, 0.04))) +
   labs(
     title = "(b) 加入邻站滞后后的组内 R² 增量",
-    subtitle = "STAR(1) − AR(1)；同一平稳转移集，K=5反距离权重",
+    subtitle = "STAR(1) − AR(1)；同一观测完整转移集，K=5反距离权重",
     x = NULL, y = "Δ 组内 R²"
   )
 

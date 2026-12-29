@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 """Seasonal Sen, direction stability, conditional inference, and sensitivity.
 
-Main estimate: A-scheme seasonal Sen slope (same calendar month across years).
+Main estimate: seasonal Sen slope on the single observed-data scheme
+(same calendar month across years).
 Inference: exact permutation of the eight annual 12-month vectors, followed by
 within-indicator BH-FDR, as a *conditional* supplement (only 8 years).
 Sensitivity: M1 raw MK, M2 simple pre-whitened MK (old baseline), M3 TFPW-MK,
-M4 Seasonal MK, M5 Hamed-Rao variance correction; B/C quality schemes; BY and
-whole-family BH adjustments.
+M4 Seasonal MK, M5 Hamed-Rao variance correction; method and inference
+sensitivity; BY and whole-family BH adjustments.
 """
 from pathlib import Path
 import itertools
@@ -19,7 +20,7 @@ from scipy.special import erfc
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "第二章" / "02_数据" / "导师方案重算"
 INDS = ["WT", "DO", "TN", "TP"]
-SCHEMES = ["A", "B", "C"]
+SCHEMES = ["A"]
 
 
 def p_from_z(z):
@@ -138,7 +139,6 @@ def main():
 
     rows = []
     serial = []
-    sens = []
     for scheme in SCHEMES:
         for site, site_group in q.groupby("waterbody_id", sort=False):
             for ind in INDS:
@@ -194,7 +194,7 @@ def main():
                         }
                     )
 
-                if scheme == "B":
+                if scheme == "A":
                     serial.append(
                         {
                             "waterbody_id": site,
@@ -212,22 +212,6 @@ def main():
                         }
                     )
 
-                clim = pd.Series(x).groupby(np.arange(96) % 12).mean()
-                sens.append(
-                    {
-                        "scheme": scheme,
-                        "waterbody_id": site,
-                        "waterbody_name": wb_names[site],
-                        "indicator": ind,
-                        "ordinary_sen_year": sl * 12,
-                        "seasonal_sen_year": ssl,
-                        "mean": float(np.nanmean(x)),
-                        "seasonal_amplitude": float(clim.max() - clim.min()),
-                        "diff_sd": float(np.nanstd(np.diff(x), ddof=1)),
-                        "n_valid": int(np.isfinite(x).sum()),
-                        "n_valid_diff_pairs": int((np.isfinite(x[:-1]) & np.isfinite(x[1:])).sum()),
-                    }
-                )
 
     tr = pd.DataFrame(rows)
     tr["q75"] = tr.groupby(["scheme", "method", "indicator"])["P"].transform(
@@ -266,7 +250,7 @@ def main():
     )
 
     serial_df = pd.DataFrame(serial)
-    serial_df.to_csv(OUT / "serial_diagnostics_B.csv", index=False, encoding="utf-8-sig")
+    serial_df.to_csv(OUT / "serial_diagnostics.csv", index=False, encoding="utf-8-sig")
     serial_summary = (
         serial_df.groupby("indicator")
         .agg(
@@ -278,55 +262,7 @@ def main():
         )
         .reset_index()
     )
-    serial_summary.to_csv(OUT / "serial_summary_B.csv", index=False, encoding="utf-8-sig")
-
-    sens_df = pd.DataFrame(sens)
-    sens_df.to_csv(OUT / "processing_sensitivity_by_series.csv", index=False, encoding="utf-8-sig")
-    a_sens = sens_df[sens_df["scheme"] == "A"].set_index(["waterbody_id", "indicator"])
-    ps_rows = []
-    for (scheme, ind), z in sens_df.groupby(["scheme", "indicator"], sort=False):
-        if scheme == "A":
-            sign_diff = 0
-            seasonal_sign_diff = 0
-        else:
-            idx = pd.MultiIndex.from_frame(z[["waterbody_id", "indicator"]])
-            sign_diff = int(
-                (
-                    np.sign(z["ordinary_sen_year"].to_numpy())
-                    != np.sign(a_sens.loc[idx, "ordinary_sen_year"].to_numpy())
-                ).sum()
-            )
-            seasonal_sign_diff = int(
-                (
-                    np.sign(z["seasonal_sen_year"].to_numpy())
-                    != np.sign(a_sens.loc[idx, "seasonal_sen_year"].to_numpy())
-                ).sum()
-            )
-        ps_rows.append(
-            {
-                "indicator": ind,
-                "scheme": scheme,
-                "n": len(z),
-                "median_ordinary_sen_year": z["ordinary_sen_year"].median(),
-                "median_seasonal_sen_year": z["seasonal_sen_year"].median(),
-                "sign_diff_vs_A": sign_diff,
-                "seasonal_sign_diff_vs_A": seasonal_sign_diff,
-                "median_seasonal_amplitude": z["seasonal_amplitude"].median(),
-                "median_diff_sd": z["diff_sd"].median(),
-                "diff_sd_ratio_vs_A": (
-                    1.0
-                    if scheme == "A"
-                    else float(
-                        np.nanmedian(
-                            z.set_index(["waterbody_id", "indicator"])["diff_sd"].to_numpy()
-                            / a_sens.loc[pd.MultiIndex.from_frame(z[["waterbody_id", "indicator"]]), "diff_sd"].to_numpy()
-                        )
-                    )
-                ),
-            }
-        )
-    ps = pd.DataFrame(ps_rows)
-    ps.to_csv(OUT / "processing_sensitivity_summary.csv", index=False, encoding="utf-8-sig")
+    serial_summary.to_csv(OUT / "serial_summary.csv", index=False, encoding="utf-8-sig")
 
     # A-scheme main trend/stability/exact-permutation analysis
     main_rows = []
@@ -482,8 +418,6 @@ def main():
     print(pd.DataFrame(exact_summary).query("adjustment in ['exact_p','q75','q300','BY75']").to_string(index=False))
     print("\nSerial summary:")
     print(serial_summary.to_string(index=False))
-    print("\nProcessing sensitivity:")
-    print(ps.to_string(index=False))
 
 
 if __name__ == "__main__":

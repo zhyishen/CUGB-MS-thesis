@@ -80,11 +80,9 @@
 <rect x='378.33' y='374.40' width='11.15' height='8.59' style='stroke-width: 1.21; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D97706;' />
 <text x='304.80' y='382.29' style='font-size: 9.50px;fill: #1F2937; font-family: "Microsoft YaHei";' textLength='66.50px' lengthAdjust='spacingAndGlyphs'>湖内站点全缺测</text>
 <text x='396.51' y='382.29' style='font-size: 9.50px;fill: #1F2937; font-family: "Microsoft YaHei";' textLength='76.00px' lengthAdjust='spacingAndGlyphs'>有效站点不足半数</text>
-<text x='7.97' y='34.67' style='font-size: 10.00px;fill: #6B7280; font-family: "Microsoft YaHei";' textLength='427.61px' lengthAdjust='spacingAndGlyphs'>站点物理越界置缺、统计异常保留标记；湖泊月值在有效站点≥半数时取中位；B/C 为敏感性方案</text>
+<text x='7.97' y='34.67' style='font-size: 10.00px;fill: #6B7280; font-family: "Microsoft YaHei";' textLength='407.42px' lengthAdjust='spacingAndGlyphs'>站点物理越界置缺、统计异常保留标记；湖泊月值在有效站点≥半数时取中位；缺测不作插补</text>
 <text x='7.97' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='18.50px' lengthAdjust='spacingAndGlyphs'>75</text>
-<text x='30.94' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='45.00px' lengthAdjust='spacingAndGlyphs'>个湖泊</text>
-<text x='80.41' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='11.28px' lengthAdjust='spacingAndGlyphs'>A</text>
-<text x='96.16' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='135.00px' lengthAdjust='spacingAndGlyphs'>方案月值的缺失构成</text>
+<text x='30.94' y='19.32' style='font-size: 15.00px; font-weight: bold;fill: #111827; font-family: "Microsoft YaHei";' textLength='150.00px' lengthAdjust='spacingAndGlyphs'>个湖泊月值的缺测构成</text>
 </g>
 </g>
 </svg>

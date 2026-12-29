@@ -1,14 +1,16 @@
 # -*- coding: utf-8 -*-
 """Lake-level STAR/AR/FE nested association models and 2023 time validation.
 
-The association panel is the complete B-scheme normalized panel, because the
-STAR design requires a complete time-transition set and is an in-sample
-conditional-association analysis.  The time validation uses only visible
-history: physical-range violations are set to missing, missing inputs are
-causally forward-filled, training targets are restricted to observed values,
-and the 75-lake panel is fixed.  Because the 75-lake panel itself was chosen
-using the full 2016--2023 record, validation is reported conditional on that
-pre-specified sample and is not a prospective independent test.
+All analyses use the chapter's single observed-data scheme.  For the
+in-sample association models, rows are restricted to observed lake months:
+the current value, one-month own lag, and all non-zero neighbours' one-month
+lags must be observed.  No value is imputed for this association analysis.
+The time validation uses observed 2023 targets and only visible history;
+prediction inputs are causally forward-filled solely to construct the
+recursive state, while training targets are restricted to observed values.
+Because the 75-lake panel itself was chosen using the full 2016--2023 record,
+validation is reported conditional on that pre-specified sample and is not a
+prospective independent test.
 """
 from pathlib import Path
 import math
@@ -44,6 +46,17 @@ def make_weights(D, k=5, basin=None):
             vals = 1.0 / np.maximum(dd[i, ids], 1e-9)
             W[i, ids] = vals / vals.sum()
     return W
+
+
+def observed_transition_mask(m, W):
+    """Rows where current, own lag and all non-zero neighbour lags are observed."""
+    n = m.shape[1]
+    closed = (W > 0) | np.eye(n, dtype=bool)
+    prev_obs = np.isfinite(m[:-1])
+    req = np.ones((m.shape[0] - 1, n), dtype=bool)
+    for j in range(n):
+        req[:, j] = prev_obs[:, closed[j]].all(axis=1)
+    return np.isfinite(m[1:]) & req
 
 
 def design_matrix(m, W, start, end, model="STAR", month=True):
@@ -144,20 +157,22 @@ def main():
     coefs = []
     residual_diag = []
     for ind in INDS:
-        b = q[q["indicator"] == ind].pivot(
-            index="t", columns="waterbody_id", values="B"
+        a = q[q["indicator"] == ind].pivot(
+            index="t", columns="waterbody_id", values="A"
         ).loc[:, lakes]
-        if b.isna().any().any():
-            raise RuntimeError("lake-level B scheme is not complete")
-        m = ((b - b.min().min()) / (b.max().max() - b.min().min())).to_numpy(dtype=float)
+        arr = a.to_numpy(dtype=float)
+        m = (arr - np.nanmin(arr)) / (np.nanmax(arr) - np.nanmin(arr))
+        m_safe = np.nan_to_num(m, nan=0.0)
         for wname, W in weights.items():
             models = ["FE1", "FE2", "AR", "STAR"] if wname == "K5" else ["STAR"]
+            mask = observed_transition_mask(m, W).ravel()
             for model in models:
                 design_model = "FE" if model in ("FE1", "FE2") else model
                 use_month = model != "FE1"
                 X, y, ids, tt = design_matrix(
-                    m, W, 1, 95, model=design_model, month=use_month
+                    m_safe, W, 1, 95, model=design_model, month=use_month
                 )
+                X, y, ids, tt = X[mask], y[mask], ids[mask], tt[mask]
                 beta, resid, inv = ols(X, y)
                 cov_lake, cov_two, cov_hac = covariance_terms(
                     X, resid, ids, tt, inv, len(lakes), 95
@@ -196,9 +211,15 @@ def main():
                     }
                 )
                 if wname == "K5" and model == "STAR":
-                    er = resid.reshape(95, len(lakes))
-                    l1 = [np.corrcoef(er[:-1, j], er[1:, j])[0, 1] for j in range(len(lakes))]
-                    l12 = [np.corrcoef(er[:-12, j], er[12:, j])[0, 1] for j in range(len(lakes))]
+                    full_resid = np.full(95 * len(lakes), np.nan)
+                    full_resid[mask] = resid
+                    er = full_resid.reshape(95, len(lakes))
+                    l1, l12 = [], []
+                    for j in range(len(lakes)):
+                        ok1 = np.isfinite(er[:-1, j]) & np.isfinite(er[1:, j])
+                        ok12 = np.isfinite(er[:-12, j]) & np.isfinite(er[12:, j])
+                        l1.append(np.corrcoef(er[:-1, j][ok1], er[1:, j][ok1])[0, 1])
+                        l12.append(np.corrcoef(er[:-12, j][ok12], er[12:, j][ok12])[0, 1])
                     residual_diag.append(
                         {
                             "indicator": ind,
@@ -217,7 +238,7 @@ def main():
         [
             {"check": "n_lakes", "value": len(lakes)},
             {"check": "n_sites_aggregated", "value": int(meta["n_sites"].sum())},
-            {"check": "B_missing_lake_months", "value": int(q["B"].isna().sum())},
+            {"check": "A_missing_lake_months", "value": int(q["A"].isna().sum())},
             {"check": "W5_rowsum_max_deviation", "value": float(np.max(np.abs(W5.sum(1) - 1)))},
             {"check": "W5_diag_max", "value": float(np.max(np.abs(np.diag(W5))))},
             {
@@ -315,7 +336,7 @@ def main():
     pd.DataFrame(pred_rows).to_csv(
         OUT / "star_strict_predictions_75.csv", index=False, encoding="utf-8-sig"
     )
-    print("lake transitions per indicator", len(lakes) * 95)
+    print("association models use observed lake transitions only; no association imputation")
     print("\nNested K5 fits:")
     print(
         fit_df.query("weight=='K5'")

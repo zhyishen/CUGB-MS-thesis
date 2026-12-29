@@ -297,6 +297,12 @@ def main():
                 fig_list.append(ch)
             elif in_tab:
                 tab_list.append(ch)
+    # The 2026-12-29 revision removes Figure 2.1 (analysis-flow diagram).
+    # Drop the corresponding archived figure-list entry before rebuilding the
+    # list from the 13 remaining figures.
+    if len(fig_list) == 14:
+        removed = fig_list.pop(0)
+        body.remove(removed)
 
     # ---- templates from old chapter ----
     heads = {}
@@ -686,7 +692,7 @@ def main():
     # ---- figure list and table list ----
     figs = [b for b in blocks if b["type"] == "figure"]
     tabs = [b for b in blocks if b["type"] == "table"]
-    assert len(fig_list) == len(figs) == 14, (len(fig_list), len(figs))
+    assert len(fig_list) == len(figs) == 13, (len(fig_list), len(figs))
     assert len(tab_list) == len(tabs) == 8, (len(tab_list), len(tabs))
     # old pages: derive from old list paragraph text (last digits)
     def old_page(p):

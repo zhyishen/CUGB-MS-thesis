@@ -25,7 +25,7 @@
 | `starima_coefficients.csv`、`starima_r2_by_lake.csv`、`starima_fitted.csv`、`model_compare_temporal.csv` | 本轮新 STAR(1)/AR(1) 口径保留：二者均含日历月与站点固定效应，系数标准误按站点聚类；R² 为组内口径；2023 一步留出重估全部系数（含固定效应） |
 | `gwr_summary.csv`、`mgwr_summary.csv`、`mgwr_tvalues.csv` | 官方 `mgwr` 2.2.1 的 GWR/MGWR，使用原始量纲 Sen 斜率/月（未季节调整）作因变量；Albers 等面积投影（km），自适应双平方核，AICc；局部斜率作逐指标 BH-FDR |
 | `model_compare_spatial.csv` | OLS/GWR/MGWR 全样本 R²、调整 R²、AICc、ENP、RMSE；`test_R2`/`test_RMSE` 为 K-Means 空间分块交叉验证（8 块 × 3 套种子 42/43/44）的均值及标准差。MGWR 测试预测由训练折拟合系数曲面近似得到 |
-| `cluster_features.csv`、`cluster_results.csv`、`cluster_feature_means.csv`、`cluster_k_selection.csv`、`cluster_summary.json`、`cluster_stability.csv`、`cluster_seed_stability.csv` | 2026-12-20 旧站点层级聚类（历史底稿）：四项原 Sen 斜率/年＋四项归一化序列月际差分标准差；100 次站点层级 Bootstrap 与 6 个种子 ARI；现附录 D 已改为 75 个湖泊的 A 方案层级聚类，当前文件在 `../导师方案重算/cluster_lake_*` |
+| `cluster_features.csv`、`cluster_results.csv`、`cluster_feature_means.csv`、`cluster_k_selection.csv`、`cluster_summary.json`、`cluster_stability.csv`、`cluster_seed_stability.csv` | 2026-12-20 旧站点层级聚类（历史底稿）：四项原 Sen 斜率/年＋四项归一化序列月际差分标准差；100 次站点层级 Bootstrap 与 6 个种子 ARI；现附录 D 已改为 75 个湖泊的统一观测口径聚类，当前文件在 `../导师方案重算/cluster_lake_*` |
 
 ## 复现命令
 
@@ -42,7 +42,7 @@ $env:R_LIBS_USER='C:\Users\zhyis\AppData\Local\R\win-library\4.6'
 
 `21_trend_lib.py`、`22_trend.py` 已按作者要求恢复原趋势实现；`20_preprocess.py` 与质控数据本轮未重跑。`24_cluster.py` 的斜率特征改用原 `trend_matrix.sen_slope×12`，`25/26` 直接用原 `sen_slope` 重算；因此最终数值与 2026-12-20 中途 HAC 试算版不同。
 
-**正式图件由 R 生成。** 上面的旧 R 脚本将 14 张历史图写入 `第二章/04_图件/正式PNG/`，SVG 写入 `第二章/04_图件/可编辑SVG/svg/`；当前正文只引用其中的站点图 `fig_sites.png`，其余 13 张当前图由 `10_导师方案图件_R/` 生成。依赖版本见 `第二章/03_代码/02_绘图_R/requirements_R.txt`。`第二章/03_代码/03_绘图_Python回退/` 的旧 matplotlib 绘图实现仅保留作数据核对与预览回退，输出改写到被忽略的 `analysis_output/legacy_python_png/`，不覆盖正式 R 图、不应在定稿流程中执行。
+**正式图件由 R 生成。** 上面的旧 R 脚本将 14 张历史图写入 `第二章/04_图件/正式PNG/`，SVG 写入 `第二章/04_图件/可编辑SVG/svg/`；当前正文只引用其中的站点图 `fig_sites.png`（现为图 2.1），其余 12 张当前图由 `10_导师方案图件_R/` 生成。依赖版本见 `第二章/03_代码/02_绘图_R/requirements_R.txt`。`第二章/03_代码/03_绘图_Python回退/` 的旧 matplotlib 绘图实现仅保留作数据核对与预览回退，输出改写到被忽略的 `analysis_output/legacy_python_png/`，不覆盖正式 R 图、不应在定稿流程中执行。
 
 ## 2026-12-20 旧基线关键数值（历史；均以本目录 CSV 为准）
 
