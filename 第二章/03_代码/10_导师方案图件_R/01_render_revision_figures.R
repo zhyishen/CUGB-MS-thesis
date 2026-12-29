@@ -29,16 +29,16 @@ body_lines <- tibble::tribble(
   ~id, ~line,
   "01", "372 个监测站点",
   "01", "2016—2023 · 96 个月",
-  "02", "155 个监测点位（75 个湖泊）",
+  "02", "155 个监测站点 · 75 个湖泊",
   "02", "首末实测 · 缺失 ≤ 12 个月",
-  "03", "物理越界置缺；统计异常标记",
-  "03", "A/B/C 三套处理方案",
-  "04", "同月跨年 Sen 斜率",
+  "03", "站点物理越界置缺；统计异常标记",
+  "03", "A/B/C → 湖泊月度中位（≥半数站点）",
+  "04", "湖泊层级同月跨年 Sen 斜率",
   "04", "逐年剔除 · 整年置换 · BH-FDR",
-  "A", "流域对比 · Global Moran · 探索性 LISA",
+  "A", "湖泊流域对比 · Global Moran · 探索性 LISA",
   "A", "K=3/5/8/10 与同流域权重",
-  "B", "站点与日历月固定效应",
-  "B", "本站滞后、邻站滞后 · 稳健标准误",
+  "B", "湖泊与日历月固定效应",
+  "B", "本站/邻站滞后 · 稳健标准误",
   "C", "嵌套组内 R² 增量 · 严格时间验证",
   "C", "K 值 / 同流域 / 稳健标准误敏感性"
 )
@@ -123,28 +123,29 @@ save_png(p_flow, file.path(out_dir, "fig_flow_A.png"), width = 10, height = 6.1,
 # ===========================================================================
 # 2. Data-quality counts (A/B/C schemes)
 # ===========================================================================
-qs <- read_sci("quality_summary.csv")
+qs <- read_sci("lake_quality_summary.csv")
 qs_long <- qs |>
-  select(indicator, raw_missing, statistical_anomaly, physical_anomaly) |>
+  select(indicator, A_no_observation, A_below_half_coverage) |>
   pivot_longer(-indicator, names_to = "type", values_to = "n") |>
   mutate(
     indicator = factor(indicator, levels = INDS),
-    type = factor(type,
-                  levels = c("raw_missing", "statistical_anomaly", "physical_anomaly"),
-                  labels = c("原始缺失", "统计异常标记", "物理越界"))
+    type = factor(
+      type,
+      levels = c("A_no_observation", "A_below_half_coverage"),
+      labels = c("湖内站点全缺测", "有效站点不足半数")
+    )
   )
 p_quality <- ggplot(qs_long, aes(indicator, n, fill = type)) +
   geom_col(position = position_dodge(width = 0.78), width = 0.70) +
   geom_text(aes(label = n), position = position_dodge(width = 0.78),
             vjust = -0.25, size = 3.4, colour = "#374151") +
-  scale_fill_manual(values = c("原始缺失" = "#8793A3",
-                               "统计异常标记" = "#D97706",
-                               "物理越界" = "#B2182B")) +
+  scale_fill_manual(values = c("湖内站点全缺测" = "#8793A3",
+                               "有效站点不足半数" = "#D97706")) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
   labs(
-    title = "155 个监测点位的质量控制标记数量",
-    subtitle = "A方案仅将物理越界置缺；统计异常保留实测值并加标记；B/C为敏感性方案",
-    x = NULL, y = "单元格数", fill = NULL
+    title = "75 个湖泊 A 方案月值的缺失构成",
+    subtitle = "站点物理越界置缺、统计异常保留标记；湖泊月值在有效站点≥半数时取中位；B/C 为敏感性方案",
+    x = NULL, y = "湖泊—指标—月单元数", fill = NULL
   )
 save_png(p_quality, file.path(out_dir, "fig_quality_A.png"), width = 10, height = 5.5, dpi = 220)
 
@@ -166,7 +167,7 @@ for (j in seq_along(INDS)) {
     scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
     labs(
       title = ind_cn_title(ind),
-      subtitle = sprintf("季节振幅 %.3g %s · 峰值 %d 月 · 年均范围 %.3g～%.3g",
+    subtitle = sprintf("75 湖泊 · 季节振幅 %.3g %s · 峰值 %d 月 · 年均范围 %.3g～%.3g",
                          lab$seasonal_amplitude, IND_UNIT[[ind]], lab$peak_month,
                          lab$annual_min, lab$annual_max),
       x = if (j > 2) "月份" else NULL,
@@ -182,11 +183,9 @@ save_png(p_season, file.path(out_dir, "fig_seasonal_A.png"), width = 15, height 
 # 4. Seasonal Sen effect map (A scheme)
 # ===========================================================================
 trend <- read_sci("trend_seasonal_sen_A.csv")
-meta <- read_sci("sample_sites_A.csv")
 trend <- trend |>
-  left_join(meta |> select(Site, Longitude, Latitude, Province, Basin), by = "Site") |>
   mutate(indicator = factor(indicator, levels = INDS),
-         sig = factor(q155 < 0.05, levels = c(FALSE, TRUE)))
+         sig = factor(q75 < 0.05, levels = c(FALSE, TRUE)))
 letters4 <- letters[1:4]
 sen_plots <- vector("list", 4)
 for (j in seq_along(INDS)) {
@@ -195,7 +194,7 @@ for (j in seq_along(INDS)) {
   g_sf <- pts_sf(g)
   lim <- max(abs(g$seasonal_sen_year), na.rm = TRUE)
   if (lim == 0) lim <- 1
-  ns <- sum(g$q155 < 0.05)
+  ns <- sum(g$q75 < 0.05)
   pos <- sum(g$seasonal_sen_year > 0)
   neg <- sum(g$seasonal_sen_year < 0)
   zero <- sum(g$seasonal_sen_year == 0)
@@ -217,7 +216,7 @@ for (j in seq_along(INDS)) {
                       drop = FALSE, guide = "none") +
     labs(
       title = ind_title(ind, letters4[j]),
-      subtitle = sprintf("中位 %+.3g/年 · 正/零/负 = %d/%d/%d · q155 显著 %d/155",
+      subtitle = sprintf("中位 %+.3g/年 · 正/零/负 = %d/%d/%d · q75 显著 %d/75",
                          median(g$seasonal_sen_year), pos, zero, neg, ns)
     )
   ps <- finalize_map(ps) |> add_scalebar() |> add_inset()
@@ -257,8 +256,8 @@ p_stab <- ggplot(stab, aes(indicator, n, fill = sign)) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
   labs(
     title = "季节 Sen 的方向及逐年剔除稳定性",
-    subtitle = "稳定 = 任意删除一年后，全部剩余年份的斜率仍保持同一符号；共155个监测点位",
-    x = NULL, y = "监测点位数", fill = NULL
+    subtitle = "稳定 = 任意删除一年后，全部剩余年份的斜率仍保持同一符号；共75个湖泊",
+    x = NULL, y = "湖泊数", fill = NULL
   ) +
   theme(legend.position = "bottom")
 save_png(p_stab, file.path(out_dir, "fig_stability_A.png"), width = 11.5, height = 6.2, dpi = 220)
@@ -271,13 +270,13 @@ method_map <- c(
   M4_seasonal_MK = "季节MK", M5_Hamed_Rao = "Hamed-Rao"
 )
 ms_s <- read_sci("trend_method_summary.csv") |>
-  filter(scheme == "A", adjustment == "q155") |>
+  filter(scheme == "A", adjustment == "q75") |>
   transmute(indicator, method = unname(method_map[method]), n = n_significant)
 ms_exact <- read_sci("trend_exact_summary.csv") |>
-  filter(adjustment == "q155") |>
+  filter(adjustment == "q75") |>
   transmute(indicator, method = "整年置换", n = n_significant)
 ms_hs <- read_sci("seasonal_HS1984_summary.csv") |>
-  filter(scheme == "A", adjustment == "q155") |>
+  filter(scheme == "A", adjustment == "q75") |>
   transmute(indicator, method = "跨月协方差", n = n_significant)
 method_all <- bind_rows(ms_s, ms_exact, ms_hs) |>
   mutate(
@@ -293,30 +292,30 @@ pa <- ggplot(method_all, aes(method, n, colour = indicator, group = indicator)) 
     WT = "水温 WT", DO = "溶解氧 DO", TN = "总氮 TN", TP = "总磷 TP"
   ))) +
   scale_colour_manual(values = IND_COL, guide = "none") +
-  scale_y_continuous(limits = c(0, 108), breaks = seq(0, 100, 25),
+  scale_y_continuous(limits = c(0, 80), breaks = seq(0, 75, 25),
                      expand = expansion(mult = c(0, 0.03))) +
   labs(
-    title = "(a) 不同趋势检验与多重校正下 q155 < 0.05 的监测点位数",
-    subtitle = "五种MK敏感性方法、整年置换主推断及跨月协方差校正；每指标一个检验族",
-    x = NULL, y = "显著点位数"
+    title = "(a) 不同趋势检验与多重校正下 q75 < 0.05 的湖泊数",
+    subtitle = "五种MK敏感性方法、整年置换及跨月协方差校正；每指标一个检验族（75个湖泊）",
+    x = NULL, y = "显著湖泊数"
   ) +
   theme(axis.text.x = element_text(angle = 32, hjust = 1, size = 8.0),
         strip.text = element_text(size = 9.3))
 
 sens <- read_sci("processing_sensitivity_by_series.csv")
 wide <- sens |>
-  select(Site, indicator, scheme, diff_sd) |>
+  select(waterbody_id, indicator, scheme, diff_sd) |>
   pivot_wider(names_from = scheme, values_from = diff_sd) |>
-  transmute(Site, indicator,
+  transmute(waterbody_id, indicator,
             B = B / A, C_scheme = C / A) |>
   pivot_longer(c(B, C_scheme), names_to = "scheme", values_to = "ratio") |>
   mutate(indicator = factor(indicator, levels = INDS),
          scheme = factor(scheme, levels = c("B", "C_scheme"),
                          labels = c("B方案 / A方案", "C方案 / A方案")))
 med <- sens |>
-  select(Site, indicator, scheme, diff_sd) |>
+  select(waterbody_id, indicator, scheme, diff_sd) |>
   pivot_wider(names_from = scheme, values_from = diff_sd) |>
-  transmute(Site, indicator, B = B / A, C_scheme = C / A) |>
+  transmute(waterbody_id, indicator, B = B / A, C_scheme = C / A) |>
   pivot_longer(c(B, C_scheme), names_to = "scheme", values_to = "ratio") |>
   group_by(indicator, scheme) |>
   summarise(med = median(ratio), .groups = "drop") |>
@@ -332,7 +331,7 @@ pb <- ggplot(wide, aes(indicator, ratio, fill = scheme)) +
                                "C方案 / A方案" = "#8073AC")) +
   labs(
     title = "(b) B/C处理方案对月际差分标准差的影响",
-    subtitle = "逐站比值；菱形为该组中位数；B方案对TN、TP的月际波动压缩更明显",
+    subtitle = "逐湖比值；菱形为该组中位数；B方案对TN、TP的湖泊月际波动压缩更明显",
     x = NULL, y = "相对于A方案的月际差分标准差比值", fill = NULL
   ) +
   theme(axis.text.x = element_text(size = 10.5))
@@ -354,18 +353,18 @@ quad_labels <- c(HH = "高—高（HH）", LL = "低—低（LL）",
 for (j in seq_along(INDS)) {
   ind <- INDS[j]
   g <- lisa |> filter(indicator == ind)
-  g$class <- ifelse(g$q_BH155 < 0.05, g$quadrant, "FDR不显著")
+  g$class <- ifelse(g$q_BH75 < 0.05, g$quadrant, "FDR不显著")
   g$class <- factor(g$class, levels = quad_levels)
-  g$sig <- factor(g$q_BH155 < 0.05, levels = c(FALSE, TRUE))
+  g$sig <- factor(g$q_BH75 < 0.05, levels = c(FALSE, TRUE))
   gs <- pts_sf(g)
   gm_i <- gm |> filter(indicator == ind)
   raw_n <- sum(g$p_conditional < 0.05)
-  fdr_n <- sum(g$q_BH155 < 0.05)
+  fdr_n <- sum(g$q_BH75 < 0.05)
   p_txt <- if (gm_i$permutation_p < 0.001) "P<0.001" else sprintf("P=%.3f", gm_i$permutation_p)
   base <- base_china(label_size = 4.0) +
     geom_sf(data = gs, aes(colour = class), shape = 16,
             size = 1.65, alpha = 0.85) +
-    geom_sf(data = gs |> filter(q_BH155 < 0.05),
+    geom_sf(data = gs |> filter(q_BH75 < 0.05),
             aes(colour = class), shape = 16, size = 3.35) +
     scale_colour_manual(
       values = c("HH" = "#D55E00", "LL" = "#0072B2", "HL" = "#E69F00",
@@ -386,11 +385,11 @@ for (j in seq_along(INDS)) {
       )
     )
   }
-  sig_g <- gs |> filter(q_BH155 < 0.05)
+  sig_g <- gs |> filter(q_BH75 < 0.05)
   if (nrow(sig_g) > 0) {
     xy_lab <- sf::st_coordinates(sig_g)
     lab_df <- data.frame(
-      Site = sf::st_drop_geometry(sig_g)$Site,
+      Site = sf::st_drop_geometry(sig_g)$waterbody_name,
       x = xy_lab[, 1], y = xy_lab[, 2]
     )
     base <- base + ggrepel::geom_text_repel(
@@ -413,19 +412,19 @@ save_png(p_lisa, file.path(out_dir, "fig_lisa_A.png"), width = 14.2, height = 11
 # ===========================================================================
 fit <- read_sci("star_nested_fit.csv")
 k5 <- fit |>
-  filter(weight == "K5", model %in% c("FE_lake", "FE", "AR", "STAR")) |>
-  mutate(model = factor(model, levels = c("FE_lake", "FE", "AR", "STAR")))
+  filter(weight == "K5", model %in% c("FE1", "FE2", "AR", "STAR")) |>
+  mutate(model = factor(model, levels = c("FE1", "FE2", "AR", "STAR")))
 
 pa2 <- ggplot(k5, aes(model, R2_within, colour = indicator, group = indicator)) +
   geom_line(linewidth = 0.55, alpha = 0.8) +
   geom_point(size = 2.3) +
   scale_colour_manual(values = IND_COL, labels = IND_CN, name = NULL) +
-  scale_x_discrete(labels = c(FE_lake = "FE1\n站点", FE = "FE2\n站点+月",
+  scale_x_discrete(labels = c(FE1 = "FE1\n湖泊", FE2 = "FE2\n湖泊+月",
                               AR = "AR(1)", STAR = "STAR(1)")) +
   scale_y_continuous(breaks = seq(0, 1, 0.2), limits = c(-0.02, 1.02)) +
   labs(
     title = "(a) 嵌套模型的组内 R²",
-    subtitle = "B方案完整归一化面板，同一转移集 n=14,725",
+    subtitle = "B方案湖泊完整归一化面板，同一转移集 n=7,125（75个湖泊）",
     x = "逐步加入的结构", y = "组内 R²"
   )
 
@@ -438,7 +437,7 @@ pb2 <- ggplot(delta, aes(indicator, delta, fill = indicator)) +
   geom_col(width = 0.58, show.legend = FALSE) +
   geom_text(aes(label = sprintf("%+.3f", delta)), vjust = -0.3, size = 3.2) +
   scale_fill_manual(values = IND_COL) +
-  scale_y_continuous(limits = c(0, 0.0115), breaks = seq(0, 0.01, 0.005),
+  scale_y_continuous(limits = c(0, 0.0065), breaks = seq(0, 0.006, 0.002),
                      expand = expansion(mult = c(0, 0.04))) +
   labs(
     title = "(b) 加入邻站滞后后的组内 R² 增量",
@@ -446,7 +445,7 @@ pb2 <- ggplot(delta, aes(indicator, delta, fill = indicator)) +
     x = NULL, y = "Δ 组内 R²"
   )
 
-strict <- read_sci("star_strict_validation_155.csv") |>
+strict <- read_sci("star_strict_validation_75.csv") |>
   filter(path == "one_step", model %in% c("AR", "STAR")) |>
   select(indicator, model, R2_overall, R2_within) |>
   pivot_longer(c(R2_overall, R2_within), names_to = "metric", values_to = "R2") |>
@@ -464,7 +463,7 @@ pc2 <- ggplot(strict, aes(indicator, R2, fill = model)) +
   scale_y_continuous(limits = c(-0.52, 1.04), breaks = seq(-0.4, 1, 0.2)) +
   labs(
     title = "(c) 2023年一步条件时间验证",
-    subtitle = "训练期至上端2022年12月；目标用实测值，输入仅按历史信息前向填补；155站固定样本",
+    subtitle = "训练期至上端2022年12月；目标用实测值，输入仅按历史信息前向填补；75湖泊固定样本",
     x = NULL, y = "R²"
   ) +
   theme(legend.position = "bottom")

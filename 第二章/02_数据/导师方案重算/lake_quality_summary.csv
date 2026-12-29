@@ -1,0 +1,5 @@
+﻿indicator,n_lakes,lake_months,A_missing,A_no_observation,A_below_half_coverage,A_valid,B_missing,C_missing
+DO,75,7200,87,86,1,7113,0,0
+TN,75,7200,88,87,1,7112,0,0
+TP,75,7200,105,103,2,7095,0,0
+WT,75,7200,265,262,3,6935,0,0

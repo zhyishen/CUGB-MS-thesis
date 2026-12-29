@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""STAR/AR/FE nested association models and strict 2023 time validation.
+"""Lake-level STAR/AR/FE nested association models and 2023 time validation.
 
 The association panel is the complete B-scheme normalized panel, because the
 STAR design requires a complete time-transition set and is an in-sample
 conditional-association analysis.  The time validation uses only visible
 history: physical-range violations are set to missing, missing inputs are
 causally forward-filled, training targets are restricted to observed values,
-and the 155-site panel is fixed.  Because the 155-site panel itself was chosen
+and the 75-lake panel is fixed.  Because the 75-lake panel itself was chosen
 using the full 2016--2023 record, validation is reported conditional on that
 pre-specified sample and is not a prospective independent test.
 """
@@ -85,7 +85,7 @@ def metrics(y, pred, ids=None):
     if ids is not None:
         ids = np.asarray(ids)[ok]
         sst_within = 0.0
-        r2_by_site = []
+        r2_by_lake = []
         for j in np.unique(ids):
             ii = ids == j
             yy = y[ii]
@@ -94,26 +94,26 @@ def metrics(y, pred, ids=None):
                 continue
             s = float(((yy - yy.mean()) ** 2).sum())
             sst_within += s
-            r2_by_site.append(1 - float(ee @ ee) / s if s > 0 else np.nan)
+            r2_by_lake.append(1 - float(ee @ ee) / s if s > 0 else np.nan)
         out.update(
             {
                 "R2_within": float(1 - (resid @ resid) / sst_within) if sst_within > 0 else np.nan,
-                "median_site_R2": float(np.nanmedian(r2_by_site)),
-                "negative_sites": int(np.sum(np.asarray(r2_by_site) < 0)),
+                "median_lake_R2": float(np.nanmedian(r2_by_lake)),
+                "negative_lakes": int(np.sum(np.asarray(r2_by_lake) < 0)),
             }
         )
     return out
 
 
-def covariance_terms(X, resid, ids, tt, inv, n_sites, n_time):
+def covariance_terms(X, resid, ids, tt, inv, n_lakes, n_time):
     score = X * resid[:, None]
-    by_lake = np.array([score[ids == j].sum(0) for j in range(n_sites)])
+    by_lake = np.array([score[ids == j].sum(0) for j in range(n_lakes)])
     by_time = np.array([score[tt == j].sum(0) for j in range(1, n_time + 1)])
     n, p = X.shape
     meat_lake = by_lake.T @ by_lake
     meat_time = by_time.T @ by_time
     meat_row = score.T @ score
-    cov_lake = inv @ meat_lake @ inv * (n_sites / (n_sites - 1)) * ((n - 1) / (n - p))
+    cov_lake = inv @ meat_lake @ inv * (n_lakes / (n_lakes - 1)) * ((n - 1) / (n - p))
     cov_two = inv @ (meat_lake + meat_time - meat_row) @ inv
     dk = meat_time.copy()
     for lag in range(1, 13):
@@ -124,9 +124,12 @@ def covariance_terms(X, resid, ids, tt, inv, n_sites, n_time):
 
 
 def main():
-    q = pd.read_csv(OUT / "quality_flags_A_B_C.csv", encoding="utf-8-sig")
-    meta = pd.read_csv(OUT / "sample_sites_A.csv", encoding="utf-8-sig").sort_values("Site").reset_index(drop=True)
-    sites = meta["Site"].tolist()
+    q = pd.read_csv(OUT / "quality_flags_lake_A_B_C.csv", encoding="utf-8-sig")
+    meta = pd.read_csv(OUT / "sample_lakes_A.csv", encoding="utf-8-sig").sort_values(
+        "waterbody_id"
+    ).reset_index(drop=True)
+    lakes = meta["waterbody_id"].tolist()
+    lake_names = meta.set_index("waterbody_id")["waterbody_name"].to_dict()
     D = haversine(meta[["Longitude", "Latitude"]].to_numpy())
     W5 = make_weights(D, 5)
     weights = {
@@ -137,39 +140,30 @@ def main():
         "K5_same_basin": make_weights(D, 5, meta["Basin"].to_numpy()),
     }
 
-    # Verify the existing normalized B panel is numerically consistent with
-    # the newly rebuilt B scheme.
-    existing = pd.read_csv(
-        ROOT / "第二章" / "02_数据" / "分析结果" / "standardized_long_dataset.csv",
-        encoding="utf-8-sig",
-    )
-    existing["t"] = (existing["Year"] - 2016) * 12 + (existing["Month"] - 1)
-    max_diff = 0.0
-    for ind in INDS:
-        old = existing.pivot(index="t", columns="Site", values=ind + "_norm").loc[:, sites]
-        new_b = q[q["indicator"] == ind].pivot(index="t", columns="Site", values="B").loc[:, sites]
-        new_norm = (new_b - new_b.min().min()) / (new_b.max().max() - new_b.min().min())
-        max_diff = max(max_diff, float(np.nanmax(np.abs(old.to_numpy() - new_norm.to_numpy()))))
-
     fits = []
     coefs = []
     residual_diag = []
     for ind in INDS:
-        b = q[q["indicator"] == ind].pivot(index="t", columns="Site", values="B").loc[:, sites]
+        b = q[q["indicator"] == ind].pivot(
+            index="t", columns="waterbody_id", values="B"
+        ).loc[:, lakes]
+        if b.isna().any().any():
+            raise RuntimeError("lake-level B scheme is not complete")
         m = ((b - b.min().min()) / (b.max().max() - b.min().min())).to_numpy(dtype=float)
         for wname, W in weights.items():
-            models = ["FE_lake", "FE", "AR", "STAR"] if wname == "K5" else ["STAR"]
+            models = ["FE1", "FE2", "AR", "STAR"] if wname == "K5" else ["STAR"]
             for model in models:
-                design_model = "FE" if model == "FE_lake" else model
+                design_model = "FE" if model in ("FE1", "FE2") else model
+                use_month = model != "FE1"
                 X, y, ids, tt = design_matrix(
-                    m, W, 1, 95, model=design_model, month=(model != "FE_lake")
+                    m, W, 1, 95, model=design_model, month=use_month
                 )
                 beta, resid, inv = ols(X, y)
                 cov_lake, cov_two, cov_hac = covariance_terms(
-                    X, resid, ids, tt, inv, len(sites), 95
+                    X, resid, ids, tt, inv, len(lakes), 95
                 )
                 terms = ["const"]
-                if model != "FE_lake" and model != "FE":
+                if model in ("AR", "STAR"):
                     terms.append("Phi")
                 if model == "STAR":
                     terms.append("Theta")
@@ -202,9 +196,9 @@ def main():
                     }
                 )
                 if wname == "K5" and model == "STAR":
-                    er = resid.reshape(95, len(sites))
-                    l1 = [np.corrcoef(er[:-1, j], er[1:, j])[0, 1] for j in range(len(sites))]
-                    l12 = [np.corrcoef(er[:-12, j], er[12:, j])[0, 1] for j in range(len(sites))]
+                    er = resid.reshape(95, len(lakes))
+                    l1 = [np.corrcoef(er[:-1, j], er[1:, j])[0, 1] for j in range(len(lakes))]
+                    l12 = [np.corrcoef(er[:-12, j], er[12:, j])[0, 1] for j in range(len(lakes))]
                     residual_diag.append(
                         {
                             "indicator": ind,
@@ -221,57 +215,73 @@ def main():
     pd.DataFrame(residual_diag).to_csv(OUT / "star_residual_diagnostics.csv", index=False, encoding="utf-8-sig")
     check = pd.DataFrame(
         [
-            {"check": "max_abs_difference_B_normalized_vs_existing", "value": max_diff},
+            {"check": "n_lakes", "value": len(lakes)},
+            {"check": "n_sites_aggregated", "value": int(meta["n_sites"].sum())},
+            {"check": "B_missing_lake_months", "value": int(q["B"].isna().sum())},
             {"check": "W5_rowsum_max_deviation", "value": float(np.max(np.abs(W5.sum(1) - 1)))},
             {"check": "W5_diag_max", "value": float(np.max(np.abs(np.diag(W5))))},
+            {
+                "check": "same_basin_K5_isolated_lakes",
+                "value": int((weights["K5_same_basin"].sum(axis=1) == 0).sum()),
+            },
         ]
     )
     check.to_csv(OUT / "star_build_checks.csv", index=False, encoding="utf-8-sig")
 
-    # Strict time validation on the fixed 155-site panel.  All preprocessing
-    # uses visible history only; targets are evaluated on actual observations.
+    # 2023 time validation on the fixed 75-lake panel. Inputs are causally
+    # forward-filled; targets are only lake A-scheme observed medians.
     strict_rows = []
     pred_rows = []
     for ind in INDS:
-        z = q[q["indicator"] == ind].sort_values(["Site", "t"])
-        raw_wide = z.pivot(index="t", columns="Site", values="raw").loc[:, sites].copy()
-        phys_wide = z.pivot(index="t", columns="Site", values="physical_anomaly").loc[:, sites].astype(bool)
-        raw_wide = raw_wide.mask(phys_wide)
-        causal = raw_wide.ffill().to_numpy(dtype=float)
-        true_test = raw_wide.to_numpy(dtype=float)[84:96]
+        z = q[q["indicator"] == ind].sort_values(["waterbody_id", "t"])
+        obs_wide = z.pivot(index="t", columns="waterbody_id", values="A").loc[:, lakes]
+        causal_df = obs_wide.ffill()
+        if causal_df.iloc[0].isna().any():
+            raise RuntimeError("missing lake input at the start of the validation series")
+        causal = causal_df.to_numpy(dtype=float)
+        true_test = obs_wide.to_numpy(dtype=float)[84:96]
         target_ok = np.isfinite(true_test)
-        ids_test = np.tile(np.arange(len(sites)), 12)
+        ids_test = np.tile(np.arange(len(lakes)), 12)
 
         preds = {}
         preds["last_month"] = causal[83:95]
         preds["same_month_last_year"] = causal[72:84]
-        for model in ["FE", "AR", "STAR"]:
-            X, y, ids_tr, tt_tr = design_matrix(causal, W5, 1, 83, model=model, month=True)
-            mask = np.isfinite(raw_wide.to_numpy()[1:84]).ravel()
+        for model in ["FE2", "AR", "STAR"]:
+            design_model = "FE" if model == "FE2" else model
+            X, y, ids_tr, tt_tr = design_matrix(
+                causal, W5, 1, 83, model=design_model, month=True
+            )
+            mask = np.isfinite(obs_wide.to_numpy()[1:84]).ravel()
             beta = ols(X[mask], y[mask])[0]
             one = []
             state = causal.copy()
             recursive = []
             for t in range(84, 96):
-                xx, _, _, _ = design_matrix(causal, W5, t, t, model=model, month=True)
+                xx, _, _, _ = design_matrix(
+                    causal, W5, t, t, model=design_model, month=True
+                )
                 one.append(xx @ beta)
-                xr, _, _, _ = design_matrix(state, W5, t, t, model=model, month=True)
+                xr, _, _, _ = design_matrix(
+                    state, W5, t, t, model=design_model, month=True
+                )
                 state[t] = (xr @ beta).ravel()[0]
                 recursive.append(state[t].copy())
-            preds[model] = np.asarray(one).reshape(12, len(sites))
-            rec = np.asarray(recursive).reshape(12, len(sites))
+            preds[model] = np.asarray(one).reshape(12, len(lakes))
+            rec = np.asarray(recursive).reshape(12, len(lakes))
             for path, pp in [("one_step", preds[model]), ("recursive_12", rec)]:
                 met = metrics(true_test.ravel(), pp.ravel(), ids_test)
                 strict_rows.append({"indicator": ind, "model": model, "path": path, **met})
                 for i in range(12):
-                    for j in range(len(sites)):
+                    for j, lake in enumerate(lakes):
                         if target_ok[i, j] and np.isfinite(pp[i, j]):
                             pred_rows.append(
                                 {
                                     "indicator": ind,
                                     "model": model,
                                     "path": path,
-                                    "Site": sites[j],
+                                    "waterbody_id": lake,
+                                    "waterbody_name": lake_names[lake],
+                                    "n_sites": int(meta.loc[j, "n_sites"]),
                                     "month": i + 1,
                                     "observed": true_test[i, j],
                                     "predicted": pp[i, j],
@@ -284,30 +294,32 @@ def main():
             met = metrics(true_test.ravel(), pp.ravel(), ids_test)
             strict_rows.append({"indicator": ind, "model": base_name, "path": "one_step", **met})
             for i in range(12):
-                for j in range(len(sites)):
+                for j, lake in enumerate(lakes):
                     if target_ok[i, j]:
                         pred_rows.append(
                             {
                                 "indicator": ind,
                                 "model": base_name,
                                 "path": "one_step",
-                                "Site": sites[j],
+                                "waterbody_id": lake,
+                                "waterbody_name": lake_names[lake],
+                                "n_sites": int(meta.loc[j, "n_sites"]),
                                 "month": i + 1,
                                 "observed": true_test[i, j],
                                 "predicted": float(pp[i, j]),
                             }
                         )
     pd.DataFrame(strict_rows).to_csv(
-        OUT / "star_strict_validation_155.csv", index=False, encoding="utf-8-sig"
+        OUT / "star_strict_validation_75.csv", index=False, encoding="utf-8-sig"
     )
     pd.DataFrame(pred_rows).to_csv(
-        OUT / "star_strict_predictions_155.csv", index=False, encoding="utf-8-sig"
+        OUT / "star_strict_predictions_75.csv", index=False, encoding="utf-8-sig"
     )
-    print("B normalized max diff vs existing", max_diff)
+    print("lake transitions per indicator", len(lakes) * 95)
     print("\nNested K5 fits:")
     print(
         fit_df.query("weight=='K5'")
-        [["indicator", "model", "n", "R2_overall", "R2_within", "median_site_R2", "negative_sites"]]
+        [["indicator", "model", "n", "R2_overall", "R2_within", "median_lake_R2", "negative_lakes"]]
         .to_string(index=False)
     )
     print("\nSTAR Theta by weight / robust SE:")
@@ -317,7 +329,7 @@ def main():
         .round(4)
         .to_string(index=False)
     )
-    print("\nStrict 155 validation (one-step):")
+    print("\nStrict fixed-75-lake validation (one-step):")
     print(
         pd.DataFrame(strict_rows).query("path=='one_step'")
         [["indicator", "model", "n", "R2_overall", "R2_within", "RMSE", "MAE"]]

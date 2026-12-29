@@ -50,70 +50,24 @@ def diff_std(x):
 
 
 def read_inputs():
-    q = pd.read_csv(OUT / "quality_flags_A_B_C.csv", encoding="utf-8-sig")
-    q = q.sort_values(["Site", "indicator", "t"]).reset_index(drop=True)
-    site_xy = pd.read_csv(OUT / "sample_sites_A.csv", encoding="utf-8-sig")[
-        ["Site", "Longitude", "Latitude"]
-    ]
-    q = q.merge(site_xy, on="Site", how="left", validate="many_to_one")
+    q = pd.read_csv(OUT / "quality_flags_lake_A_B_C.csv", encoding="utf-8-sig")
+    q = q.sort_values(["waterbody_id", "indicator", "t"]).reset_index(drop=True)
+    q_station = pd.read_csv(OUT / "quality_flags_A_B_C.csv", encoding="utf-8-sig")
+    meta = pd.read_csv(OUT / "sample_lakes_A.csv", encoding="utf-8-sig")
     mp = pd.read_csv(MAPPING / "155站_候选水体归属.csv", encoding="utf-8-sig")
-    wb = pd.read_csv(MAPPING / "候选水体汇总.csv", encoding="utf-8-sig")
-    s2w = mp.set_index("监测站点原名")["候选水体ID"]
-    if q["Site"].nunique() != 155 or len(s2w) != 155:
-        raise RuntimeError("expected 155 sites in the A panel and mapping")
-    q["waterbody_id"] = q["Site"].map(s2w)
-    if q["waterbody_id"].isna().any():
-        raise RuntimeError("unmapped A-scheme sites")
-    if wb["候选水体ID"].nunique() != 75:
+    s2w = mp.set_index("监测站点原名")["候选水体ID"].to_dict()
+    if len(meta) != 75 or q["waterbody_id"].nunique() != 75:
         raise RuntimeError("expected 75 candidate waterbodies")
-    meta = wb.rename(
-        columns={
-            "候选水体ID": "waterbody_id",
-            "候选水体名称": "waterbody_name",
-            "入选站数": "n_sites",
-            "省": "Province",
-            "流域": "Basin",
-            "是否多站": "multi_site",
-            "置信度": "confidence",
-            "依据类型": "basis",
-        }
-    )[
-        [
-            "waterbody_id",
-            "waterbody_name",
-            "n_sites",
-            "Province",
-            "Basin",
-            "multi_site",
-            "confidence",
-            "basis",
-        ]
-    ].copy()
-    return q, meta
+    if q_station["Site"].nunique() != 155 or len(s2w) != 155:
+        raise RuntimeError("expected 155 stations in the upstream panel and mapping")
+    return q, meta, q_station, s2w
 
 
 def build_lake_monthly(q):
-    """Return a 75 x 4 x 96 lake-month panel under the >=50% coverage rule."""
-    n_sites = q.groupby("waterbody_id")["Site"].nunique().to_dict()
-    rows = []
-    for (wid, ind, t), g in q.groupby(["waterbody_id", "indicator", "t"], sort=False):
-        n = n_sites[wid]
-        vals = g["A"].dropna().to_numpy(dtype=float)
-        med = float(np.median(vals)) if vals.size >= int(np.ceil(n / 2)) else np.nan
-        rows.append(
-            {
-                "waterbody_id": wid,
-                "indicator": ind,
-                "t": int(t),
-                "value_raw": med,
-                "n_observed_sites": int(vals.size),
-                "n_sites": int(n),
-            }
-        )
-    lake = pd.DataFrame(rows)
-    dates = pd.date_range("2016-01-01", periods=96, freq="MS")
-    date_map = {i: d for i, d in enumerate(dates)}
-    lake["date"] = lake["t"].map(date_map)
+    """Attach dates/normalized values to the 75 x 4 x 96 lake panel."""
+    lake = q.rename(columns={"n_valid_A": "n_observed_sites"}).copy()
+    lake["value_raw"] = lake["A"]
+    lake["date"] = pd.to_datetime(lake["date"])
     lake["Year"] = lake["date"].dt.year
     lake["Month"] = lake["date"].dt.month
     lake["value_norm"] = np.nan
@@ -146,7 +100,6 @@ def lake_features(lake):
 
 def station_feature_sensitivity(q, s2w):
     """Alternative: station features first, then median within each waterbody."""
-    trend = pd.read_csv(OUT / "trend_seasonal_sen_A.csv", encoding="utf-8-sig")
     rows = []
     for ind in INDS:
         z = q[q["indicator"] == ind].copy()
@@ -154,9 +107,7 @@ def station_feature_sensitivity(q, s2w):
         z["norm"] = (z["A"] - lo) / (hi - lo)
         for site, g in z.groupby("Site"):
             g = g.sort_values("t")
-            slope = trend[(trend["Site"] == site) & (trend["indicator"] == ind)][
-                "seasonal_sen_year"
-            ].iloc[0]
+            slope = seasonal_sen(g["A"].to_numpy(dtype=float).reshape(8, 12))
             rows.append(
                 {
                     "waterbody_id": s2w[site],
@@ -191,22 +142,20 @@ def orient_low_high(Z, feature_cols, labels, n_init=200):
 
 
 def main():
-    q, meta = read_inputs()
-    mp = pd.read_csv(MAPPING / "155站_候选水体归属.csv", encoding="utf-8-sig")
-    s2w = mp.set_index("监测站点原名")["候选水体ID"].to_dict()
+    q, meta, q_station, s2w = read_inputs()
     lake = build_lake_monthly(q)
     feat = lake_features(lake)
-    feat = meta[["waterbody_id", "waterbody_name", "n_sites", "Province", "Basin"]].merge(
-        feat, on="waterbody_id", how="left"
-    )
-    # Lake centroids are the median coordinates of their member sites.
-    coords = (
-        q[["waterbody_id", "Longitude", "Latitude"]]
-        .groupby("waterbody_id")
-        .median()
-        .reset_index()
-    )
-    feat = feat.merge(coords, on="waterbody_id", how="left")
+    feat = meta[
+        [
+            "waterbody_id",
+            "waterbody_name",
+            "n_sites",
+            "Province",
+            "Basin",
+            "Longitude",
+            "Latitude",
+        ]
+    ].merge(feat, on="waterbody_id", how="left")
     feature_cols = [f"{ind}_slope" for ind in INDS] + [
         f"{ind}_diff_std" for ind in INDS
     ]
@@ -314,7 +263,7 @@ def main():
     boot_ari = boot_df["ARI_vs_main"].to_numpy()
 
     # Sensitivity: median of station-level features instead of lake-month series.
-    alt = station_feature_sensitivity(q, s2w)
+    alt = station_feature_sensitivity(q_station, s2w)
     alt = alt.rename(
         columns={
             **{f"{i}_slope": f"{i}_slope_site" for i in INDS},

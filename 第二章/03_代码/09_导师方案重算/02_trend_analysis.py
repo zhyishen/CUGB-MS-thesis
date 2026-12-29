@@ -88,16 +88,19 @@ def corr_lag(x, lag=1):
     return float(np.corrcoef(a[ok], b[ok])[0, 1])
 
 
-def bh(p):
+def bh(p, family_size=None):
     p = np.asarray(p, dtype=float)
     q = np.full(len(p), np.nan)
     ok = np.isfinite(p)
     if not ok.any():
         return q
     vals = p[ok]
+    m = len(vals) if family_size is None else int(family_size)
+    if m < len(vals):
+        raise ValueError("family_size cannot be smaller than the number of finite p-values")
     order = np.argsort(vals)
     ranked = np.empty(len(vals), dtype=float)
-    ranked[order] = np.minimum.accumulate((vals[order] * len(vals) / np.arange(1, len(vals) + 1))[::-1])[::-1]
+    ranked[order] = np.minimum.accumulate((vals[order] * m / np.arange(1, len(vals) + 1))[::-1])[::-1]
     ranked = np.clip(ranked, 0, 1)
     q[np.where(ok)[0]] = ranked
     return q
@@ -128,22 +131,16 @@ def hamed_rao_factor(x, detrended, slope):
 
 
 def main():
-    q = pd.read_csv(OUT / "quality_flags_A_B_C.csv", encoding="utf-8-sig")
-    sites = sorted(q["Site"].unique())
-    meta = (
-        q[["Site"]].drop_duplicates().merge(
-            pd.read_csv(OUT / "sample_sites_A.csv", encoding="utf-8-sig"),
-            on="Site",
-            how="left",
-        )
-    )
-    site_info = meta.set_index("Site")
+    q = pd.read_csv(OUT / "quality_flags_lake_A_B_C.csv", encoding="utf-8-sig")
+    meta = pd.read_csv(OUT / "sample_lakes_A.csv", encoding="utf-8-sig")
+    waterbodies = sorted(q["waterbody_id"].unique())
+    wb_names = meta.set_index("waterbody_id")["waterbody_name"].to_dict()
 
     rows = []
     serial = []
     sens = []
     for scheme in SCHEMES:
-        for site, site_group in q.groupby("Site", sort=False):
+        for site, site_group in q.groupby("waterbody_id", sort=False):
             for ind in INDS:
                 z = site_group[site_group["indicator"] == ind].sort_values("t")
                 x = z[scheme].to_numpy(dtype=float)
@@ -178,7 +175,8 @@ def main():
                     rows.append(
                         {
                             "scheme": scheme,
-                            "Site": site,
+                            "waterbody_id": site,
+                            "waterbody_name": wb_names[site],
                             "indicator": ind,
                             "method": method,
                             "n": n,
@@ -199,7 +197,8 @@ def main():
                 if scheme == "B":
                     serial.append(
                         {
-                            "Site": site,
+                            "waterbody_id": site,
+                            "waterbody_name": wb_names[site],
                             "indicator": ind,
                             "r1_raw": r1,
                             "r1_detrend": rdet,
@@ -217,7 +216,8 @@ def main():
                 sens.append(
                     {
                         "scheme": scheme,
-                        "Site": site,
+                        "waterbody_id": site,
+                        "waterbody_name": wb_names[site],
                         "indicator": ind,
                         "ordinary_sen_year": sl * 12,
                         "seasonal_sen_year": ssl,
@@ -230,12 +230,16 @@ def main():
                 )
 
     tr = pd.DataFrame(rows)
-    tr["q155"] = tr.groupby(["scheme", "method", "indicator"])["P"].transform(bh)
-    tr["q620"] = tr.groupby(["scheme", "method"])["P"].transform(bh)
-    tr["BY155"] = np.minimum(1.0, tr["q155"] * sum(1.0 / np.arange(1, 156)))
+    tr["q75"] = tr.groupby(["scheme", "method", "indicator"])["P"].transform(
+        lambda x: bh(x.to_numpy(), 75)
+    )
+    tr["q300"] = tr.groupby(["scheme", "method"])["P"].transform(
+        lambda x: bh(x.to_numpy(), 300)
+    )
+    tr["BY75"] = np.minimum(1.0, tr["q75"] * sum(1.0 / np.arange(1, 76)))
     tr = tr.merge(
-        meta[["Site", "Longitude", "Latitude", "Province", "Basin"]],
-        on="Site",
+        meta[["waterbody_id", "n_sites", "Longitude", "Latitude", "Province", "Basin"]],
+        on="waterbody_id",
         how="left",
     )
     tr.to_csv(OUT / "trend_all_methods.csv", index=False, encoding="utf-8-sig")
@@ -243,7 +247,7 @@ def main():
     # Summary table for method sensitivity
     method_summary = []
     for (scheme, method, ind), z in tr.groupby(["scheme", "method", "indicator"], sort=False):
-        for cutoff in ["P", "q155", "q620", "BY155"]:
+        for cutoff in ["P", "q75", "q300", "BY75"]:
             sig = z[cutoff] < 0.05
             method_summary.append(
                 {
@@ -278,14 +282,14 @@ def main():
 
     sens_df = pd.DataFrame(sens)
     sens_df.to_csv(OUT / "processing_sensitivity_by_series.csv", index=False, encoding="utf-8-sig")
-    a_sens = sens_df[sens_df["scheme"] == "A"].set_index(["Site", "indicator"])
+    a_sens = sens_df[sens_df["scheme"] == "A"].set_index(["waterbody_id", "indicator"])
     ps_rows = []
     for (scheme, ind), z in sens_df.groupby(["scheme", "indicator"], sort=False):
         if scheme == "A":
             sign_diff = 0
             seasonal_sign_diff = 0
         else:
-            idx = pd.MultiIndex.from_frame(z[["Site", "indicator"]])
+            idx = pd.MultiIndex.from_frame(z[["waterbody_id", "indicator"]])
             sign_diff = int(
                 (
                     np.sign(z["ordinary_sen_year"].to_numpy())
@@ -314,8 +318,8 @@ def main():
                     if scheme == "A"
                     else float(
                         np.nanmedian(
-                            z.set_index(["Site", "indicator"])["diff_sd"].to_numpy()
-                            / a_sens.loc[pd.MultiIndex.from_frame(z[["Site", "indicator"]]), "diff_sd"].to_numpy()
+                            z.set_index(["waterbody_id", "indicator"])["diff_sd"].to_numpy()
+                            / a_sens.loc[pd.MultiIndex.from_frame(z[["waterbody_id", "indicator"]]), "diff_sd"].to_numpy()
                         )
                     )
                 ),
@@ -326,7 +330,7 @@ def main():
 
     # A-scheme main trend/stability/exact-permutation analysis
     main_rows = []
-    for (site, ind), z in q.groupby(["Site", "indicator"], sort=False):
+    for (site, ind), z in q.groupby(["waterbody_id", "indicator"], sort=False):
         z = z.sort_values("t")
         x = z["A"].to_numpy(dtype=float)
         mat = x.reshape(8, 12)
@@ -343,7 +347,8 @@ def main():
         omit = np.asarray(omit, dtype=float)
         main_rows.append(
             {
-                "Site": site,
+                "waterbody_id": site,
+                "waterbody_name": wb_names[site],
                 "indicator": ind,
                 "seasonal_sen_year": sen,
                 "S_pair": S_pair,
@@ -360,20 +365,36 @@ def main():
     main = pd.DataFrame(main_rows)
 
     perm_sign = make_permutation_signs()
-    S_mat = np.vstack(main["S_pair"].to_list()).astype(np.float32)  # 620 x 28
+    S_mat = np.vstack(main["S_pair"].to_list()).astype(np.float32)  # 300 x 28
     observed = S_mat.sum(axis=1)
-    null = perm_sign @ S_mat.T  # 40320 x 620
+    null = perm_sign @ S_mat.T  # 40320 x 300
     exact_p = (np.abs(null) >= np.abs(observed)[None, :]).mean(axis=0)
     main["exact_p"] = exact_p
-    main["q155"] = main.groupby("indicator")["exact_p"].transform(bh)
-    main["q620"] = bh(main["exact_p"].to_numpy())
-    main["BY155"] = np.minimum(1.0, main["q155"] * sum(1.0 / np.arange(1, 156)))
+    main["q75"] = main.groupby("indicator")["exact_p"].transform(
+        lambda x: bh(x.to_numpy(), 75)
+    )
+    main["q300"] = bh(main["exact_p"].to_numpy(), 300)
+    main["BY75"] = np.minimum(1.0, main["q75"] * sum(1.0 / np.arange(1, 76)))
+    main = main.merge(
+        meta[
+            [
+                "waterbody_id",
+                "n_sites",
+                "Longitude",
+                "Latitude",
+                "Province",
+                "Basin",
+            ]
+        ],
+        on="waterbody_id",
+        how="left",
+    )
     main.to_csv(OUT / "trend_seasonal_sen_A.csv", index=False, encoding="utf-8-sig")
 
     # Exact-year summary
     exact_summary = []
     for ind, z in main.groupby("indicator", sort=False):
-        for cutoff in ["exact_p", "q155", "q620", "BY155"]:
+        for cutoff in ["exact_p", "q75", "q300", "BY75"]:
             sig = z[cutoff] < 0.05
             exact_summary.append(
                 {
@@ -401,7 +422,7 @@ def main():
     # inference sensitivity, following the audit implementation.
     hs_rows = []
     for scheme in SCHEMES:
-        for (site, ind), z in q.groupby(["Site", "indicator"], sort=False):
+        for (site, ind), z in q.groupby(["waterbody_id", "indicator"], sort=False):
             mat = z.sort_values("t")[scheme].to_numpy(dtype=float).reshape(8, 12)
             rank_df = pd.DataFrame(mat)
             ranks = (rank_df.rank() - (rank_df.notna().sum() + 1) / 2).fillna(0).to_numpy()
@@ -418,7 +439,8 @@ def main():
             hs_rows.append(
                 {
                     "scheme": scheme,
-                    "Site": site,
+                    "waterbody_id": site,
+                    "waterbody_name": wb_names[site],
                     "indicator": ind,
                     "method": "M4_HS1984",
                     "S": st,
@@ -429,12 +451,16 @@ def main():
                 }
             )
     hs = pd.DataFrame(hs_rows)
-    hs["q155"] = hs.groupby(["scheme", "indicator"])["P"].transform(bh)
-    hs["q620"] = hs.groupby("scheme")["P"].transform(bh)
+    hs["q75"] = hs.groupby(["scheme", "indicator"])["P"].transform(
+        lambda x: bh(x.to_numpy(), 75)
+    )
+    hs["q300"] = hs.groupby("scheme")["P"].transform(
+        lambda x: bh(x.to_numpy(), 300)
+    )
     hs.to_csv(OUT / "seasonal_HS1984.csv", index=False, encoding="utf-8-sig")
     hs_summary = []
     for (scheme, ind), z in hs.groupby(["scheme", "indicator"], sort=False):
-        for cutoff in ["P", "q155", "q620"]:
+        for cutoff in ["P", "q75", "q300"]:
             sig = z[cutoff] < 0.05
             hs_summary.append(
                 {
@@ -451,9 +477,9 @@ def main():
     )
 
     print("trend rows", len(tr), "main rows", len(main))
-    print(pd.DataFrame(method_summary).query("scheme=='A' and adjustment=='q155'").to_string(index=False))
+    print(pd.DataFrame(method_summary).query("scheme=='A' and adjustment=='q75'").to_string(index=False))
     print("\nExact-year summary:")
-    print(pd.DataFrame(exact_summary).query("adjustment in ['exact_p','q155','q620','BY155']").to_string(index=False))
+    print(pd.DataFrame(exact_summary).query("adjustment in ['exact_p','q75','q300','BY75']").to_string(index=False))
     print("\nSerial summary:")
     print(serial_summary.to_string(index=False))
     print("\nProcessing sensitivity:")

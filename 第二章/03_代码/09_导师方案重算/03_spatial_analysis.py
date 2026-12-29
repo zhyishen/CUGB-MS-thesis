@@ -99,9 +99,9 @@ def lisa(z, W, permutations=999):
 
 def main():
     trend = pd.read_csv(OUT / "trend_seasonal_sen_A.csv", encoding="utf-8-sig")
-    meta = pd.read_csv(OUT / "sample_sites_A.csv", encoding="utf-8-sig")
-    meta = meta.sort_values("Site").reset_index(drop=True)
-    sites = meta["Site"].tolist()
+    meta = pd.read_csv(OUT / "sample_lakes_A.csv", encoding="utf-8-sig")
+    meta = meta.sort_values("waterbody_id").reset_index(drop=True)
+    lakes = meta["waterbody_id"].tolist()
     D = haversine(meta[["Longitude", "Latitude"]].to_numpy())
     basin = meta["Basin"].to_numpy()
     weights = {
@@ -119,7 +119,7 @@ def main():
         weight_rows.append(
             {
                 "weight": name,
-                "n_sites": len(sites),
+                "n_lakes": len(lakes),
                 "n_directed_edges": int(len(nz)),
                 "median_nearest_distance_km": float(np.median(dist)),
                 "max_nearest_distance_km": float(np.max(dist)),
@@ -134,7 +134,7 @@ def main():
     lisa_rows = []
     lisa_summary = []
     for ind in INDS:
-        ztab = trend[trend["indicator"] == ind].set_index("Site").loc[sites]
+        ztab = trend[trend["indicator"] == ind].set_index("waterbody_id").loc[lakes]
         slope = ztab["seasonal_sen_year"].to_numpy(dtype=float)
         for name, W in weights.items():
             I, p = moran_global(slope, W, permutations=GLOBAL_PERM)
@@ -145,20 +145,21 @@ def main():
         v, lag, local_i, pvals, qvals, quad = lisa(
             slope, weights["K5"], permutations=LISA_PERM
         )
-        for j, site in enumerate(sites):
+        for j, lake in enumerate(lakes):
             lisa_rows.append(
                 {
-                    "Site": site,
+                    "waterbody_id": lake,
+                    "waterbody_name": meta.loc[j, "waterbody_name"],
                     "indicator": ind,
                     "z_slope": v[j],
                     "spatial_lag": lag[j],
                     "local_moran": local_i[j],
                     "p_conditional": pvals[j],
-                    "q_BH155": qvals[j],
+                    "q_BH75": qvals[j],
                     "quadrant": quad[j],
                 }
             )
-        for threshold, label in [("p_conditional", "raw_p<0.05"), ("q_BH155", "q<0.05")]:
+        for threshold, label in [("p_conditional", "raw_p<0.05"), ("q_BH75", "q<0.05")]:
             sig = pvals < 0.05 if threshold == "p_conditional" else qvals < 0.05
             for qd in ["HH", "LL", "HL", "LH"]:
                 lisa_summary.append(
@@ -166,19 +167,21 @@ def main():
                         "indicator": ind,
                         "threshold": label,
                         "quadrant": qd,
-                        "n_sites": int((sig & (quad == qd)).sum()),
+                        "n_lakes": int((sig & (quad == qd)).sum()),
                     }
                 )
     pd.DataFrame(global_rows).to_csv(OUT / "spatial_moran_global.csv", index=False, encoding="utf-8-sig")
     lisa_df = pd.DataFrame(lisa_rows).merge(
-        meta[["Site", "Longitude", "Latitude", "Province", "Basin"]], on="Site", how="left"
+        meta[["waterbody_id", "n_sites", "Longitude", "Latitude", "Province", "Basin"]],
+        on="waterbody_id",
+        how="left",
     )
     lisa_df.to_csv(OUT / "spatial_lisa_K5.csv", index=False, encoding="utf-8-sig")
     pd.DataFrame(lisa_summary).to_csv(OUT / "spatial_lisa_summary.csv", index=False, encoding="utf-8-sig")
 
     # Basin summaries: Yangtze vs other (the mentor-approved main contrast)
     # plus all nine basin codes as descriptive detail.
-    trend_meta = trend.merge(meta[["Site", "Province", "Basin"]], on="Site", how="left")
+    trend_meta = trend.copy()
     region_rows = []
     for ind in INDS:
         zind = trend_meta[trend_meta["indicator"] == ind]
@@ -191,14 +194,14 @@ def main():
                 {
                     "indicator": ind,
                     "region": label,
-                    "n_sites": len(zz),
+                    "n_lakes": len(zz),
                     "n_positive": int((zz["seasonal_sen_year"] > 0).sum()),
                     "n_zero": int((zz["seasonal_sen_year"] == 0).sum()),
                     "n_negative": int((zz["seasonal_sen_year"] < 0).sum()),
                     "median_slope": float(zz["seasonal_sen_year"].median()),
                     "iqr_low": float(zz["seasonal_sen_year"].quantile(0.25)),
                     "iqr_high": float(zz["seasonal_sen_year"].quantile(0.75)),
-                    "n_sig_q155": int((zz["q155"] < 0.05).sum()),
+                    "n_sig_q75": int((zz["q75"] < 0.05).sum()),
                 }
             )
     region_df = pd.DataFrame(region_rows)
@@ -215,9 +218,9 @@ def main():
         test_rows.append(
             {
                 "indicator": ind,
-                "yangtze_negative_prop": a["n_negative"] / a["n_sites"],
-                "other_negative_prop": b["n_negative"] / b["n_sites"],
-                "yangtze_minus_other": a["n_negative"] / a["n_sites"] - b["n_negative"] / b["n_sites"],
+                "yangtze_negative_prop": a["n_negative"] / a["n_lakes"],
+                "other_negative_prop": b["n_negative"] / b["n_lakes"],
+                "yangtze_minus_other": a["n_negative"] / a["n_lakes"] - b["n_negative"] / b["n_lakes"],
                 "fisher_odds_ratio": float(odds) if np.isfinite(odds) else np.nan,
                 "fisher_p": float(p),
             }
@@ -231,7 +234,7 @@ def main():
                 {
                     "indicator": ind,
                     "basin_code": basin,
-                    "n_sites": len(zz),
+                    "n_lakes": len(zz),
                     "n_positive": int((zz["seasonal_sen_year"] > 0).sum()),
                     "n_zero": int((zz["seasonal_sen_year"] == 0).sum()),
                     "n_negative": int((zz["seasonal_sen_year"] < 0).sum()),

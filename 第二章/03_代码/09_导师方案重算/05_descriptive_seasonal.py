@@ -11,7 +11,7 @@ INDS = ["WT", "DO", "TN", "TP"]
 
 
 def main():
-    q = pd.read_csv(OUT / "quality_flags_A_B_C.csv", encoding="utf-8-sig")
+    q = pd.read_csv(OUT / "quality_flags_lake_A_B_C.csv", encoding="utf-8-sig")
     q["Year"] = pd.to_datetime(q["date"]).dt.year
     q["Month"] = pd.to_datetime(q["date"]).dt.month
     series_rows = []
@@ -20,7 +20,7 @@ def main():
     summary = []
     for ind in INDS:
         z = q[q["indicator"] == ind]
-        wide = z.pivot(index="date", columns="Site", values="A")
+        wide = z.pivot(index="date", columns="waterbody_id", values="A")
         dates = pd.to_datetime(wide.index)
         monthly_mean = wide.mean(axis=1)
         q10 = wide.quantile(0.1, axis=1)
@@ -41,8 +41,10 @@ def main():
         ann = monthly_mean.groupby(dates.year).mean()
         for year, val in ann.items():
             annual_rows.append({"indicator": ind, "year": int(year), "mean_A": float(val)})
-        site_clim = z.pivot_table(index=["Site", "Month"], values="A", aggfunc="mean").reset_index()
-        site_amp = site_clim.groupby("Site")["A"].agg(lambda x: x.max() - x.min())
+        lake_clim = z.pivot_table(
+            index=["waterbody_id", "Month"], values="A", aggfunc="mean"
+        ).reset_index()
+        lake_amp = lake_clim.groupby("waterbody_id")["A"].agg(lambda x: x.max() - x.min())
         summary.append(
             {
                 "indicator": ind,
@@ -56,7 +58,7 @@ def main():
                 "trough_value": float(clim.min()),
                 "seasonal_amplitude": float(clim.max() - clim.min()),
                 "mean_10_90_band_width": float((q90 - q10).mean()),
-                "median_site_seasonal_amplitude": float(site_amp.median()),
+                "median_lake_seasonal_amplitude": float(lake_amp.median()),
             }
         )
     pd.DataFrame(series_rows).to_csv(OUT / "monthly_series_A.csv", index=False, encoding="utf-8-sig")

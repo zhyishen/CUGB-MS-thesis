@@ -1,4 +1,7 @@
 ﻿check,value
-max_abs_difference_B_normalized_vs_existing,2.7755575615628914e-16
+n_lakes,75.0
+n_sites_aggregated,155.0
+B_missing_lake_months,0.0
 W5_rowsum_max_deviation,2.220446049250313e-16
 W5_diag_max,0.0
+same_basin_K5_isolated_lakes,2.0

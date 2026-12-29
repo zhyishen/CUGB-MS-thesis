@@ -20,5 +20,5 @@ bootstrap_ari_p05,0.023774454862256898
 bootstrap_ari_p95,1.0
 bootstrap_ari_share_ge_0.75,0.27
 station_feature_median_ari,0.7953465423667194
-station_feature_median_silhouette,0.20480455867441638
+station_feature_median_silhouette,0.20480455867441633
 max_abs_feature_correlation,0.5113979758224111
