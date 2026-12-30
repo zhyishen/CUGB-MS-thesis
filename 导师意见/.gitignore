@@ -1,0 +1,5 @@
+# Bundled Python runtime from the audit process; not tracked in Git.
+Chapter2_Methodological_Audit/Chapter2_Methodological_Audit/logs/model_env/
+
+# The compressed archive is intentionally not tracked in Git.
+Chapter2_Methodological_Audit.zip

@@ -1,0 +1,18 @@
+{
+  "python": "3.12.16 (main, Dec  8 2026, 22:33:02) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1218-836-0_26.1218.836.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "seed": 20261221,
+  "说明": "常规流程使用内置 Python。原模型依赖单独安装在 logs/model_env，完整重跑 MGWR 带宽选择与空间交叉验证。",
+  "初次环境缺项": [
+    "scipy",
+    "statsmodels",
+    "sklearn",
+    "mgwr",
+    "pyproj",
+    "matplotlib"
+  ],
+  "完成情况": "统计环境已独立补齐，详见model_versions.txt及run_*.log。R绘图环境未恢复。"
+}

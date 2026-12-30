@@ -1,0 +1,9 @@
+﻿输入文件,角色,处理程序,输出文件,核查说明
+Lakedata.xlsx,50字段监测汇编,20_preprocess.py,data_revised/standardized_long_dataset.csv,原始CSV缺失，XLSX独立复算数据流程一致
+data_revised/standardized_long_dataset.csv,155×96清洗面板,21/22趋势脚本,trend_matrix.csv,月斜率原量纲，PW95点
+trend_matrix.csv + 面板均值,空间回归目标与同源解释变量,25_mgwr_gwr.py；26_spatial_validation.py,gwr/mgwr_summary；model_compare_spatial,当前定稿口径
+清洗归一面板＋坐标,固定效应动态建模,23_starima.py,starima_*；model_compare_temporal,STAR(1)文件名遗留STARIMA
+Sen×12＋归一化diffSD,8维探索分组,24_cluster.py,cluster_*,k2可复现，非正式类型
+data/,旧版结果,旧分析与绘图程序,旧趋势/空间/聚类结果,不得与data_revised混用
+data_revised + r_inputs,正式R绘图输入,r_plots_v2/02–11,第二章.docx内14张图,独立外部图文件未提供
+开题DOCX与PPTX,设计与汇报,研究内容一/二/三,第二章DOCX,以正式开题DOCX为主，PPTX作交叉补充

@@ -1,0 +1,28 @@
+{
+  "raw_records": 26490,
+  "dedup_records": 25882,
+  "sites_total": 372,
+  "panel_rows_372": 35712,
+  "observed_cells_372": 96250,
+  "missing_cells_372": 46598,
+  "first_year_counts": {
+    "2016": 235,
+    "2021": 136
+  },
+  "last_year_counts": {
+    "2020": 19,
+    "2021": 3,
+    "2022": 2,
+    "2023": 347
+  },
+  "sample_sites": 155,
+  "sample_observed_cells": 58592,
+  "sample_missing_before": 928,
+  "sample_flagged_physical": 1,
+  "sample_flagged_seasonal": 1062,
+  "sample_flagged_total": 1063,
+  "sample_filled_linear": 1991,
+  "sample_missing_after": 0,
+  "fft_12m_share": 0.6790322580645162,
+  "fft_96m_share": 0.17419354838709677
+}

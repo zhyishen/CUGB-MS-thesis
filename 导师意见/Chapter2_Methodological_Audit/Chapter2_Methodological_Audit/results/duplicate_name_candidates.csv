@@ -1,0 +1,5 @@
+﻿Site,保留,排除原因,首月四项实测,末月四项实测,WT_missing,DO_missing,TN_missing,TP_missing,Longitude,Latitude,Province,Basin,Classification,BC,Type,normalized_name
+扎西岛(纳木错),False,"2016-01至少一指标缺失；2023-12至少一指标缺失；缺失超过12月:WT,DO,TN,TP",False,False,96,96,96,96,90.8674,30.7765,Tibet,CTB,L,,Lake,扎西岛(纳木错)
+扎西岛（纳木错）,False,"2016-01至少一指标缺失；2023-12至少一指标缺失；缺失超过12月:WT,DO,TN,TP",False,False,78,71,70,70,90.8674,30.7765,Tibet,CTB,L,Yellow,Lake,扎西岛(纳木错)
+西梁子湖湖心(南北嘴),False,"2016-01至少一指标缺失；缺失超过12月:WT,DO,TN,TP",False,True,60,60,60,60,114.4533,30.2403,Hubei,YTB,L,,Lake,西梁子湖湖心(南北嘴)
+西梁子湖湖心（南北嘴）,False,"2023-12至少一指标缺失；缺失超过12月:WT,DO,TN,TP",True,False,38,38,38,38,114.469,30.24,Hubei,YTB,L,Yangtze,Lake,西梁子湖湖心(南北嘴)

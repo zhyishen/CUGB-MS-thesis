@@ -1,0 +1,15 @@
+﻿文件,行数,来源
+cluster_features.csv,155,原程序复现
+cluster_feature_means.csv,2,原程序复现
+cluster_k_selection.csv,7,原程序复现
+cluster_results.csv,155,原程序复现
+cluster_seed_stability.csv,6,原程序复现
+cluster_stability.csv,10,原程序复现
+fft_features.csv,620,原程序复现
+model_compare_temporal.csv,8,原程序复现
+spatial_W_knn5.csv,155,原程序复现
+standardized_long_dataset.csv,14880,原程序复现
+starima_coefficients.csv,20,原程序复现
+starima_fitted.csv,58900,原程序复现
+starima_r2_by_lake.csv,620,原程序复现
+trend_matrix.csv,620,原程序复现
