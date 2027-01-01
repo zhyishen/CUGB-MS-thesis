@@ -1,17 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Seasonal Sen, direction stability, conditional inference, and sensitivity.
+"""Seasonal Sen, direction stability and conditional inference sensitivity.
 
 Main estimate: seasonal Sen slope on the single observed-data scheme
 (same calendar month across years).
 Inference: exact permutation of the eight annual 12-month vectors, followed by
 within-indicator BH-FDR, as a *conditional* supplement (only 8 years).
-Sensitivity: M1 raw MK, M2 simple pre-whitened MK (old baseline), M3 TFPW-MK,
-M4 Seasonal MK, M5 Hamed-Rao variance correction; method and inference
-sensitivity; BY and whole-family BH adjustments.
+Sensitivity: inference-family and variance choices only (unadjusted permutation,
+BH q75, whole-family BH q300, BY and cross-month covariance correction).
 """
 from pathlib import Path
 import itertools
-import math
 
 import numpy as np
 import pandas as pd
@@ -29,7 +27,7 @@ def p_from_z(z):
     return float(erfc(abs(z) / np.sqrt(2.0)))
 
 
-def mk_sv(x):
+def trend_s_stat(x):
     x = np.asarray(x, dtype=float)
     x = x[np.isfinite(x)]
     n = len(x)
@@ -40,22 +38,11 @@ def mk_sv(x):
     return s, float(v), n
 
 
-def mk_p(s, v):
+def normal_p_from_s(s, v):
     if not np.isfinite(s) or not np.isfinite(v) or v <= 0:
         return np.nan, np.nan
     z = (s - np.sign(s)) / np.sqrt(v)
     return float(z), p_from_z(z)
-
-
-def ordinary_sen_month(x):
-    x = np.asarray(x, dtype=float)
-    t = np.arange(len(x), dtype=float)
-    ok = np.isfinite(x)
-    if ok.sum() < 2:
-        return np.nan
-    xx, tt = x[ok], t[ok]
-    i, j = np.triu_indices(len(xx), 1)
-    return float(np.median((xx[j] - xx[i]) / (tt[j] - tt[i])))
 
 
 def seasonal_sen_from_matrix(mat):
@@ -67,26 +54,6 @@ def seasonal_sen_from_matrix(mat):
 def seasonal_sen_year(x):
     mat = np.asarray(x, dtype=float).reshape(8, 12)
     return seasonal_sen_from_matrix(mat)
-
-
-def seasonal_mk(x):
-    x = np.asarray(x, dtype=float).reshape(8, 12)
-    s = 0.0
-    v = 0.0
-    for m in range(12):
-        ss, vv, _ = mk_sv(x[:, m])
-        s += ss
-        v += vv
-    return s, v
-
-
-def corr_lag(x, lag=1):
-    x = np.asarray(x, dtype=float)
-    a, b = x[:-lag], x[lag:]
-    ok = np.isfinite(a) & np.isfinite(b)
-    if ok.sum() <= 3 or np.std(a[ok]) * np.std(b[ok]) == 0:
-        return 0.0
-    return float(np.corrcoef(a[ok], b[ok])[0, 1])
 
 
 def bh(p, family_size=None):
@@ -113,156 +80,11 @@ def make_permutation_signs():
     return np.sign(perms[:, j] - perms[:, i]).astype(np.float32)
 
 
-def hamed_rao_factor(x, detrended, slope):
-    """Variance-inflation factor following the audit implementation."""
-    nvalid = int(np.isfinite(x).sum())
-    ranks = pd.Series(detrended).rank().to_numpy()
-    ranks = ranks - np.nanmean(ranks)
-    den = np.nansum(ranks**2)
-    ac = []
-    for k in range(1, 96):
-        a, b = ranks[:-k], ranks[k:]
-        ok = np.isfinite(a) & np.isfinite(b)
-        rho = np.nansum(a * b) / den if den > 0 else 0.0
-        if abs(rho) > 1.96 / np.sqrt(nvalid):
-            ac.append((nvalid - k) * (nvalid - k - 1) * (nvalid - k - 2) * rho if k < nvalid else 0.0)
-    if nvalid < 3:
-        return np.nan
-    return 1.0 + 2.0 * sum(ac) / (nvalid * (nvalid - 1) * (nvalid - 2))
-
-
 def main():
     q = pd.read_csv(OUT / "quality_flags_lake_A_B_C.csv", encoding="utf-8-sig")
     meta = pd.read_csv(OUT / "sample_lakes_A.csv", encoding="utf-8-sig")
     waterbodies = sorted(q["waterbody_id"].unique())
     wb_names = meta.set_index("waterbody_id")["waterbody_name"].to_dict()
-
-    rows = []
-    serial = []
-    for scheme in SCHEMES:
-        for site, site_group in q.groupby("waterbody_id", sort=False):
-            for ind in INDS:
-                z = site_group[site_group["indicator"] == ind].sort_values("t")
-                x = z[scheme].to_numpy(dtype=float)
-                t = np.arange(96, dtype=float)
-
-                sl = ordinary_sen_month(x)  # per month
-                mat = x.reshape(8, 12)
-                ssl = seasonal_sen_from_matrix(mat)  # per year
-                r1 = corr_lag(x)
-                detrended = x - sl * t
-                rdet = corr_lag(detrended)
-                monthly_med = pd.Series(detrended).groupby(np.arange(96) % 12).transform("median").to_numpy()
-                deseason = detrended - monthly_med
-
-                s_raw, v_raw, n_raw = mk_sv(x)
-                xp = x[1:] - r1 * x[:-1]
-                s_pw, v_pw, n_pw = mk_sv(xp)
-                x_tf = detrended[1:] - rdet * detrended[:-1] + sl * t[1:]
-                s_tf, v_tf, n_tf = mk_sv(x_tf)
-                s_sm, v_sm = seasonal_mk(x)
-                factor = hamed_rao_factor(x, detrended, sl)
-                v_hr = v_raw * factor if np.isfinite(factor) else np.nan
-
-                for method, s, v, n, slope_year in [
-                    ("M1_raw_MK", s_raw, v_raw, n_raw, sl * 12),
-                    ("M2_simple_PW", s_pw, v_pw, n_pw, sl * 12),
-                    ("M3_TFPW", s_tf, v_tf, n_tf, sl * 12),
-                    ("M4_seasonal_MK", s_sm, v_sm, n_raw, ssl),
-                    ("M5_Hamed_Rao", s_raw, v_hr, n_raw, sl * 12),
-                ]:
-                    zval, pval = mk_p(s, v)
-                    rows.append(
-                        {
-                            "scheme": scheme,
-                            "waterbody_id": site,
-                            "waterbody_name": wb_names[site],
-                            "indicator": ind,
-                            "method": method,
-                            "n": n,
-                            "S": s,
-                            "variance": v,
-                            "Z": zval,
-                            "P": pval,
-                            "slope_year": slope_year,
-                            "direction_conflict": bool(
-                                np.isfinite(zval)
-                                and np.sign(s) != np.sign(slope_year)
-                                and s != 0
-                                and slope_year != 0
-                            ),
-                        }
-                    )
-
-                if scheme == "A":
-                    serial.append(
-                        {
-                            "waterbody_id": site,
-                            "waterbody_name": wb_names[site],
-                            "indicator": ind,
-                            "r1_raw": r1,
-                            "r1_detrend": rdet,
-                            "r1_deseason": corr_lag(deseason),
-                            "r12_raw": corr_lag(x, 12),
-                            "r1_PW": corr_lag(xp),
-                            "r12_PW": corr_lag(xp, 12),
-                            "PW_lag1_exceeds": abs(corr_lag(xp)) > 1.96 / np.sqrt(95),
-                            "PW_lag12_exceeds": abs(corr_lag(xp, 12)) > 1.96 / np.sqrt(95),
-                            "r12_annual_resid": corr_lag(deseason, 12),
-                        }
-                    )
-
-
-    tr = pd.DataFrame(rows)
-    tr["q75"] = tr.groupby(["scheme", "method", "indicator"])["P"].transform(
-        lambda x: bh(x.to_numpy(), 75)
-    )
-    tr["q300"] = tr.groupby(["scheme", "method"])["P"].transform(
-        lambda x: bh(x.to_numpy(), 300)
-    )
-    tr["BY75"] = np.minimum(1.0, tr["q75"] * sum(1.0 / np.arange(1, 76)))
-    tr = tr.merge(
-        meta[["waterbody_id", "n_sites", "Longitude", "Latitude", "Province", "Basin"]],
-        on="waterbody_id",
-        how="left",
-    )
-    tr.to_csv(OUT / "trend_all_methods.csv", index=False, encoding="utf-8-sig")
-
-    # Summary table for method sensitivity
-    method_summary = []
-    for (scheme, method, ind), z in tr.groupby(["scheme", "method", "indicator"], sort=False):
-        for cutoff in ["P", "q75", "q300", "BY75"]:
-            sig = z[cutoff] < 0.05
-            method_summary.append(
-                {
-                    "scheme": scheme,
-                    "method": method,
-                    "indicator": ind,
-                    "adjustment": cutoff,
-                    "n_significant": int(sig.sum()),
-                    "n_positive": int((sig & (z["Z"] > 0)).sum()),
-                    "n_negative": int((sig & (z["Z"] < 0)).sum()),
-                    "n_conflict": int(z["direction_conflict"].sum()),
-                }
-            )
-    pd.DataFrame(method_summary).to_csv(
-        OUT / "trend_method_summary.csv", index=False, encoding="utf-8-sig"
-    )
-
-    serial_df = pd.DataFrame(serial)
-    serial_df.to_csv(OUT / "serial_diagnostics.csv", index=False, encoding="utf-8-sig")
-    serial_summary = (
-        serial_df.groupby("indicator")
-        .agg(
-            r1_raw_median=("r1_raw", "median"),
-            r1_PW_median=("r1_PW", "median"),
-            r12_PW_median=("r12_PW", "median"),
-            PW_lag1_count=("PW_lag1_exceeds", "sum"),
-            PW_lag12_count=("PW_lag12_exceeds", "sum"),
-        )
-        .reset_index()
-    )
-    serial_summary.to_csv(OUT / "serial_summary.csv", index=False, encoding="utf-8-sig")
 
     # A-scheme main trend/stability/exact-permutation analysis
     main_rows = []
@@ -368,17 +190,17 @@ def main():
             C = ranks.T @ ranks
             cov = (K + 4 * C) / 3.0
             for m in range(12):
-                cov[m, m] = mk_sv(mat[:, m])[1]
+                cov[m, m] = trend_s_stat(mat[:, m])[1]
             st = float(diff.sum())
             vv = float(cov.sum())
-            zval, pval = mk_p(st, vv)
+            zval, pval = normal_p_from_s(st, vv)
             hs_rows.append(
                 {
                     "scheme": scheme,
                     "waterbody_id": site,
                     "waterbody_name": wb_names[site],
                     "indicator": ind,
-                    "method": "M4_HS1984",
+                    "method": "HS1984",
                     "S": st,
                     "variance": vv,
                     "Z": zval,
@@ -412,12 +234,10 @@ def main():
         OUT / "seasonal_HS1984_summary.csv", index=False, encoding="utf-8-sig"
     )
 
-    print("trend rows", len(tr), "main rows", len(main))
-    print(pd.DataFrame(method_summary).query("scheme=='A' and adjustment=='q75'").to_string(index=False))
+
+    print("main rows", len(main))
     print("\nExact-year summary:")
     print(pd.DataFrame(exact_summary).query("adjustment in ['exact_p','q75','q300','BY75']").to_string(index=False))
-    print("\nSerial summary:")
-    print(serial_summary.to_string(index=False))
 
 
 if __name__ == "__main__":

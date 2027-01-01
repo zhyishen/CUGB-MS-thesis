@@ -1,8 +1,8 @@
 # 第二章图件 SVG 底稿与重绘说明
 
-本目录同时保存当前湖泊口径图件和 2026-12-20 旧版底稿。当前正文共引用 13 张图：其中 12 张新图在 `svg/导师方案_20261227/`，由 `第二章/03_代码/10_导师方案图件_R/` 的三个脚本生成（7 张主图＋1 张湖泊 MGWR 图＋4 张湖泊聚类图）；另外 1 张保留图是站点图（现为图 2.1），仍使用旧路径。原图 2.1 分析流程图已按作者要求删除；旧的 14 张图仍保留作历史追溯，但当前正文只引用其中这 1 张；旧站点级 MGWR 图与旧站点聚类图均不再引用。
+本目录同时保存当前湖泊口径图件和 2026-12-20 旧版底稿。当前正文共引用 12 张图：其中 11 张新图在 `svg/导师方案_20261227/`，由 `第二章/03_代码/10_导师方案图件_R/` 的三个脚本生成（6 张主图＋1 张湖泊 MGWR 图＋4 张湖泊聚类图）；另外 1 张保留图是站点图（现为图 2.1），仍使用旧路径。原图 2.1 分析流程图已按作者要求删除；旧的 14 张图仍保留作历史追溯，但当前正文只引用其中这 1 张；旧站点级 MGWR 图与旧站点聚类图均不再引用。2027-01-01 已删除 MK 方法敏感性图 `fig_sensitivity_A`。
 
-当前 12 张新图的 PNG 写入 `第二章/04_图件/正式PNG/导师方案_20261227/`，SVG 写入 `第二章/04_图件/可编辑SVG/svg/导师方案_20261227/`。
+当前 11 张新图的 PNG 写入 `第二章/04_图件/正式PNG/导师方案_20261227/`，SVG 写入 `第二章/04_图件/可编辑SVG/svg/导师方案_20261227/`。
 
 ## 当前正文图件对应
 
@@ -13,20 +13,19 @@
 | 2.3 季节变化 | `导师方案_20261227/fig_seasonal_A` | 同上 |
 | 2.4 季节 Sen 空间 | `导师方案_20261227/fig_sen_A` | 同上 |
 | 2.5 方向稳定性 | `导师方案_20261227/fig_stability_A` | 同上 |
-| 2.6 方法、推断与多重校正敏感性 | `导师方案_20261227/fig_sensitivity_A` | 同上 |
-| 2.7 Global Moran 与 LISA | `导师方案_20261227/fig_lisa_A` | 同上 |
-| 2.8 嵌套增量与条件验证 | `导师方案_20261227/fig_star_increment_A` | 同上 |
-| 2.9 附录 C 湖泊 MGWR | `导师方案_20261227/fig_lake_mgwr_4in1` | `10_导师方案图件_R/03_render_lake_mgwr.R` |
-| 2.10 湖泊聚类地图与波动 | `导师方案_20261227/fig_lake_cluster_map` | `10_导师方案图件_R/02_render_lake_cluster_figures.R` |
-| 2.11 湖泊聚类逐月序列 | `导师方案_20261227/fig_lake_cluster_series` | 同上 |
-| 2.12 湖泊聚类季节气候态 | `导师方案_20261227/fig_lake_cluster_seasonal` | 同上 |
-| 2.13 湖泊聚类波动特征散点 | `导师方案_20261227/fig_lake_cluster_scatter` | 同上 |
+| 2.6 Global Moran 与 LISA | `导师方案_20261227/fig_lisa_A` | 同上 |
+| 2.7 嵌套增量与条件验证 | `导师方案_20261227/fig_star_increment_A` | 同上 |
+| 2.8 附录 B 湖泊 MGWR | `导师方案_20261227/fig_lake_mgwr_4in1` | `10_导师方案图件_R/03_render_lake_mgwr.R` |
+| 2.9 湖泊聚类地图与波动 | `导师方案_20261227/fig_lake_cluster_map` | `10_导师方案图件_R/02_render_lake_cluster_figures.R` |
+| 2.10 湖泊聚类逐月序列 | `导师方案_20261227/fig_lake_cluster_series` | 同上 |
+| 2.11 湖泊聚类季节气候态 | `导师方案_20261227/fig_lake_cluster_seasonal` | 同上 |
+| 2.12 湖泊聚类波动特征散点 | `导师方案_20261227/fig_lake_cluster_scatter` | 同上 |
 
 子图路径中的 `.png` 与 `.svg` 扩展名分别对应 `正式PNG/` 与 `可编辑SVG/svg/`；新图路径均在 `导师方案_20261227/` 子目录下。
 
 ## 生成
 
-当前 7 张主分析图，在仓库根目录运行：
+当前 6 张主分析图，在仓库根目录运行：
 
 ```powershell
 $env:R_LIBS_USER = 'C:\Users\zhyis\AppData\Local\R\win-library\4.6'
@@ -75,7 +74,7 @@ $env:R_LIBS_USER='C:\Users\zhyis\AppData\Local\R\win-library\4.6'
 | 2.13 波动特征散点 | `step5_cluster/fig_cluster_scatter.png` | `09_fig_cluster.R` | `step5_cluster/fig_cluster_scatter.svg` |
 | 2.14 同标尺模型比较 | `fig_model_cmp_v2.png` | `10_fig_model_cmp.R` | `fig_model_cmp_v2.svg` |
 
-## 2026-12-20 旧底稿的 R 实现说明（历史；不描述当前 12 张新图）
+## 2026-12-20 旧底稿的 R 实现说明（历史；不描述当前 11 张新图）
 
 - 趋势图按恢复后的 AR(1)-MK＋Sen 结果绘制，不再展示季节 HAC/FDR。
 - MGWR 图以官方 `mgwr 2.2.1` 最终 FDR 显著性和原 Sen 斜率局部系数为准（DO 132、TN 66、TP 85、WT 0 个显著）。

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Export compact per-lake trend/sensitivity tables for appendix B."""
+"""Export the compact per-lake seasonal Sen and stability table."""
 from pathlib import Path
 import pandas as pd
 
@@ -9,18 +9,6 @@ INDS = ["WT", "DO", "TN", "TP"]
 
 
 def main():
-    methods = pd.read_csv(OUT / "trend_all_methods.csv", encoding="utf-8-sig")
-    methods = methods.loc[methods["scheme"] == "A"].copy()
-    cols = [
-        "waterbody_id", "waterbody_name", "n_sites", "indicator", "Province", "Basin",
-        "method", "n", "S", "variance", "Z", "P", "q75", "q300", "BY75", "slope_year",
-        "direction_conflict",
-    ]
-    methods = methods[cols].sort_values(["indicator", "waterbody_id", "method"])
-    methods.to_csv(
-        OUT / "电子附表B_逐湖五法结果.csv", index=False, encoding="utf-8-sig"
-    )
-
     main = pd.read_csv(OUT / "trend_seasonal_sen_A.csv", encoding="utf-8-sig")
     keep = [
         "waterbody_id", "waterbody_name", "n_sites", "indicator", "Province", "Basin",
@@ -31,9 +19,9 @@ def main():
         "crosses_zero_after_omitting_year",
     ]
     main[keep].sort_values(["indicator", "waterbody_id"]).to_csv(
-        OUT / "电子附表B_湖泊季节Sen与稳定性.csv", index=False, encoding="utf-8-sig"
+        OUT / "电子附表_湖泊季节Sen与稳定性.csv", index=False, encoding="utf-8-sig"
     )
-    print("methods", len(methods), "main", len(main))
+    print("main", len(main))
 
 
 if __name__ == "__main__":

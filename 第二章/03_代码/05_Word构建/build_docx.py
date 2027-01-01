@@ -28,6 +28,7 @@ import tex_inline
 ARCHIVE_DOCX = Path(os.environ.get("CH2_TEMPLATE", "第二章/05_说明与校验/历史版本/archive/before_rerun_20261214/第二章.docx"))
 TEX = Path(os.environ.get("CH2_TEX", "第二章/01_论文稿/chap02.tex"))
 OUT = Path(os.environ.get("CH2_OUT", "analysis_output/ch2_regenerated.docx"))
+TEMPLATE_LAYOUT = os.environ.get("CH2_TEMPLATE_LAYOUT", "archive")
 
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -240,6 +241,10 @@ def staticize_toc(body, old_toc_paras, blocks):
 
 
 def main():
+    global TEMPLATE_CITE_ORDER
+    old_tex = os.environ.get("CH2_OLD_TEX")
+    if old_tex:
+        TEMPLATE_CITE_ORDER = citation_order(old_tex)
     cite_order = citation_order(TEX)
     tex_inline.CITE_ORDER = cite_order
     tex_inline.CITE_NUM = {k: i + 1 for i, k in enumerate(cite_order)}
@@ -297,12 +302,17 @@ def main():
                 fig_list.append(ch)
             elif in_tab:
                 tab_list.append(ch)
-    # The 2026-12-29 revision removes Figure 2.1 (analysis-flow diagram).
-    # Drop the corresponding archived figure-list entry before rebuilding the
-    # list from the 13 remaining figures.
-    if len(fig_list) == 14:
-        removed = fig_list.pop(0)
+    # Trim archived figure/table list entries to the current chapter's counts.
+    new_fig_count = sum(1 for b in blocks if b["type"] == "figure")
+    new_tab_count = sum(1 for b in blocks if b["type"] == "table")
+    while len(fig_list) > new_fig_count:
+        removed = fig_list.pop()
         body.remove(removed)
+    while len(tab_list) > new_tab_count:
+        removed = tab_list.pop()
+        body.remove(removed)
+    if len(fig_list) != new_fig_count or len(tab_list) != new_tab_count:
+        raise RuntimeError(f"list template mismatch: figure {len(fig_list)} vs {new_fig_count}, table {len(tab_list)} vs {new_tab_count}")
 
     # ---- templates from old chapter ----
     heads = {}
@@ -337,57 +347,80 @@ def main():
             table_pairs.append((ch, old_chapter[k+1]))
     print("templates heads", heads.keys(), "bodies", bodies.keys(), "eq", len(eq_tpls), "figs", len(figure_pairs), "tables", len(table_pairs))
     assert len(eq_tpls) == 7, len(eq_tpls)
-    assert len(figure_pairs) == 14, len(figure_pairs)
+    if TEMPLATE_LAYOUT == "final20261229":
+        assert len(figure_pairs) == 13, len(figure_pairs)
+    else:
+        assert len(figure_pairs) == 14, len(figure_pairs)
     assert len(table_pairs) == 8, len(table_pairs)
     # The archived template preserves the pre-restructure order.  Section
     # restructuring moves tables/equations between 2.2, 2.3 and the appendices,
     # so templates must be selected by their stable label rather than position.
-    old_eq_labels = [
-        "eq:mk_s", "eq:mk_var", "eq:prewhitening", "eq:sen",
-        "eq:mgwr", "eq:starima", "eq:silhouette",
-    ]
-    old_fig_labels = [
-        "fig:flow", "fig:sites", "fig:preprocess", "fig:ts_all", "fig:mk_all",
-        "fig:sen_all", "fig:mgwr_all", "fig:starima_all", "fig:starima_example",
-        "fig:cluster_map", "fig:cluster_series", "fig:cluster_seasonal",
-        "fig:cluster_scatter", "fig:model_cmp",
-    ]
-    old_tab_labels = [
-        "tab:preprocessing", "tab:mk", "tab:mgwr", "tab:starima", "tab:cluster",
-        "tab:cmp_spatial", "tab:cmp_temporal", "tab:method_compare",
-    ]
+    if TEMPLATE_LAYOUT == "final20261229":
+        old_eq_labels = [
+            "eq:starima", "eq:mk_s", "eq:mk_var", "eq:prewhitening", "eq:sen",
+            "eq:mgwr", "eq:silhouette",
+        ]
+        old_fig_labels = [
+            "fig:sites", "fig:quality", "fig:seasonal", "fig:sen_map", "fig:stability",
+            "fig:sensitivity", "fig:lisa", "fig:star_increment", "fig:mgwr_all",
+            "fig:cluster_map", "fig:cluster_series", "fig:cluster_seasonal",
+            "fig:cluster_scatter",
+        ]
+        old_tab_labels = [
+            "tab:quality", "tab:seasonal_sen", "tab:method_sensitivity", "tab:basin",
+            "tab:star_nested", "tab:mgwr", "tab:cmp_spatial", "tab:cluster",
+        ]
+    else:
+        old_eq_labels = [
+            "eq:mk_s", "eq:mk_var", "eq:prewhitening", "eq:sen",
+            "eq:mgwr", "eq:starima", "eq:silhouette",
+        ]
+        old_fig_labels = [
+            "fig:flow", "fig:sites", "fig:preprocess", "fig:ts_all", "fig:mk_all",
+            "fig:sen_all", "fig:mgwr_all", "fig:starima_all", "fig:starima_example",
+            "fig:cluster_map", "fig:cluster_series", "fig:cluster_seasonal",
+            "fig:cluster_scatter", "fig:model_cmp",
+        ]
+        old_tab_labels = [
+            "tab:preprocessing", "tab:mk", "tab:mgwr", "tab:starima", "tab:cluster",
+            "tab:cmp_spatial", "tab:cmp_temporal", "tab:method_compare",
+        ]
     eq_templates = dict(zip(old_eq_labels, eq_tpls))
     figure_templates_old = dict(zip(old_fig_labels, figure_pairs))
     table_templates_old = dict(zip(old_tab_labels, table_pairs))
     # New figure/table labels in the recalculated chapter are mapped to the
     # archived template slots with the same layout (templates themselves are
     # generic image/table shells; captions and cell content are rebuilt).
-    figure_label_map = {
-        "fig:flow": "fig:flow",
-        "fig:sites": "fig:sites",
-        "fig:quality": "fig:preprocess",
-        "fig:seasonal": "fig:ts_all",
-        "fig:sen_map": "fig:mk_all",
-        "fig:stability": "fig:sen_all",
-        "fig:sensitivity": "fig:starima_all",
-        "fig:lisa": "fig:starima_example",
-        "fig:star_increment": "fig:model_cmp",
-        "fig:mgwr_all": "fig:mgwr_all",
-        "fig:cluster_map": "fig:cluster_map",
-        "fig:cluster_series": "fig:cluster_series",
-        "fig:cluster_seasonal": "fig:cluster_seasonal",
-        "fig:cluster_scatter": "fig:cluster_scatter",
-    }
-    table_label_map = {
-        "tab:quality": "tab:preprocessing",
-        "tab:seasonal_sen": "tab:mk",
-        "tab:method_sensitivity": "tab:starima",
-        "tab:basin": "tab:cmp_temporal",
-        "tab:star_nested": "tab:method_compare",
-        "tab:mgwr": "tab:mgwr",
-        "tab:cmp_spatial": "tab:cmp_spatial",
-        "tab:cluster": "tab:cluster",
-    }
+    if TEMPLATE_LAYOUT == "final20261229":
+        figure_label_map = {label: label for label in old_fig_labels}
+        table_label_map = {label: label for label in old_tab_labels}
+    else:
+        figure_label_map = {
+            "fig:flow": "fig:flow",
+            "fig:sites": "fig:sites",
+            "fig:quality": "fig:preprocess",
+            "fig:seasonal": "fig:ts_all",
+            "fig:sen_map": "fig:mk_all",
+            "fig:stability": "fig:sen_all",
+            "fig:sensitivity": "fig:starima_all",
+            "fig:lisa": "fig:starima_example",
+            "fig:star_increment": "fig:model_cmp",
+            "fig:mgwr_all": "fig:mgwr_all",
+            "fig:cluster_map": "fig:cluster_map",
+            "fig:cluster_series": "fig:cluster_series",
+            "fig:cluster_seasonal": "fig:cluster_seasonal",
+            "fig:cluster_scatter": "fig:cluster_scatter",
+        }
+        table_label_map = {
+            "tab:quality": "tab:preprocessing",
+            "tab:seasonal_sen": "tab:mk",
+            "tab:method_sensitivity": "tab:starima",
+            "tab:basin": "tab:cmp_temporal",
+            "tab:star_nested": "tab:method_compare",
+            "tab:mgwr": "tab:mgwr",
+            "tab:cmp_spatial": "tab:cmp_spatial",
+            "tab:cluster": "tab:cluster",
+        }
     figure_templates = {
         new: figure_templates_old[old] for new, old in figure_label_map.items()
     }
@@ -692,8 +725,8 @@ def main():
     # ---- figure list and table list ----
     figs = [b for b in blocks if b["type"] == "figure"]
     tabs = [b for b in blocks if b["type"] == "table"]
-    assert len(fig_list) == len(figs) == 13, (len(fig_list), len(figs))
-    assert len(tab_list) == len(tabs) == 8, (len(tab_list), len(tabs))
+    assert len(fig_list) == len(figs), (len(fig_list), len(figs))
+    assert len(tab_list) == len(tabs), (len(tab_list), len(tabs))
     # old pages: derive from old list paragraph text (last digits)
     def old_page(p):
         txt = p_text(p).strip()

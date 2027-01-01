@@ -154,49 +154,7 @@ p_stab <- ggplot(stab, aes(indicator, n, fill = sign)) +
 save_png(p_stab, file.path(out_dir, "fig_stability_A.png"), width = 11.5, height = 6.2, dpi = 220)
 
 # ===========================================================================
-# 6. Trend-method and inference sensitivity
-# ===========================================================================
-method_map <- c(
-  M1_raw_MK = "原始MK", M2_simple_PW = "简单PW", M3_TFPW = "TFPW",
-  M4_seasonal_MK = "季节MK", M5_Hamed_Rao = "Hamed-Rao"
-)
-ms_s <- read_sci("trend_method_summary.csv") |>
-  filter(scheme == "A", adjustment == "q75") |>
-  transmute(indicator, method = unname(method_map[method]), n = n_significant)
-ms_exact <- read_sci("trend_exact_summary.csv") |>
-  filter(adjustment == "q75") |>
-  transmute(indicator, method = "整年置换", n = n_significant)
-ms_hs <- read_sci("seasonal_HS1984_summary.csv") |>
-  filter(scheme == "A", adjustment == "q75") |>
-  transmute(indicator, method = "跨月协方差", n = n_significant)
-method_all <- bind_rows(ms_s, ms_exact, ms_hs) |>
-  mutate(
-    indicator = factor(indicator, levels = INDS),
-    method = factor(method, levels = c("原始MK", "简单PW", "TFPW", "季节MK",
-                                       "Hamed-Rao", "整年置换", "跨月协方差"))
-  )
-pa <- ggplot(method_all, aes(method, n, colour = indicator, group = indicator)) +
-  geom_line(linewidth = 0.45, alpha = 0.55) +
-  geom_point(size = 2.1) +
-  geom_text(aes(label = n), vjust = -0.65, size = 2.75, show.legend = FALSE) +
-  facet_wrap(~indicator, nrow = 1, labeller = as_labeller(c(
-    WT = "水温 WT", DO = "溶解氧 DO", TN = "总氮 TN", TP = "总磷 TP"
-  ))) +
-  scale_colour_manual(values = IND_COL, guide = "none") +
-  scale_y_continuous(limits = c(0, 80), breaks = seq(0, 75, 25),
-                     expand = expansion(mult = c(0, 0.03))) +
-  labs(
-    title = "不同趋势检验与多重校正下 q75 < 0.05 的湖泊数",
-    subtitle = "五种MK敏感性方法、整年置换及跨月协方差校正；每指标一个检验族（75个湖泊）",
-    x = NULL, y = "显著湖泊数"
-  ) +
-  theme(axis.text.x = element_text(angle = 32, hjust = 1, size = 8.0),
-        strip.text = element_text(size = 9.3))
-
-save_png(pa, file.path(out_dir, "fig_sensitivity_A.png"), width = 14.5, height = 6.2, dpi = 220)
-
-# ===========================================================================
-# 7. Exploratory LISA maps and global Moran annotation
+# 6. Exploratory LISA maps and global Moran annotation
 # ===========================================================================
 lisa <- read_sci("spatial_lisa_K5.csv") |>
   mutate(indicator = factor(indicator, levels = INDS))
@@ -265,7 +223,7 @@ p_lisa <- wrap_plots(lisa_plots, ncol = 2) +
 save_png(p_lisa, file.path(out_dir, "fig_lisa_A.png"), width = 14.2, height = 11.0, dpi = 220)
 
 # ===========================================================================
-# 8. Nested STAR fit, incremental value, and strict validation
+# 7. Nested STAR fit, incremental value, and strict validation
 # ===========================================================================
 fit <- read_sci("star_nested_fit.csv")
 k5 <- fit |>
